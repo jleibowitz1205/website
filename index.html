@@ -18,12 +18,12 @@ a{color:#5e10bc}a:hover{color:#4b0c98}
 .hw-track{transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .hw-tab{color:#8e889c;transition:color .2s}.hw-tab:hover{color:#f4f2ee}.hw-tab.is-on{color:#f4f2ee}
 .hw-bar>span{width:0;transition:width .5s ease}.hw-tab.is-on .hw-bar>span,.hw-tab.is-done .hw-bar>span{width:100%}.hw-tab.is-done .hw-bar>span{opacity:.45}
-.hw-tab:focus-visible,.hw-nav:focus-visible{outline:2px solid #80e55c;outline-offset:4px;border-radius:8px}.hw-nav{transition:transform .15s,background .15s}.hw-nav:hover{transform:scale(1.06)}
+.hw-tab:focus-visible,.hw-nav:focus-visible{outline:2px solid #80e55c;outline-offset:4px;border-radius:8px}
 .hw-anim{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}.hw-slide.is-on .hw-anim{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rp-bar{transition:none}}
 .rp-select{height:36px;padding:0 32px 0 12px;border-radius:8px;border:1px solid #6f697e;background:#000;color:#f4f2ee;font:500 14px Inter,sans-serif;appearance:none;cursor:pointer}
-.rp-seg{height:30px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#aca7b8;font:500 13px Inter,sans-serif;cursor:pointer}.rp-seg.is-on{background:#5e10bc;color:#fff}.rp-seg:hover{color:#f4f2ee}
-.rp-chip{height:32px;padding:0 14px;border-radius:9999px;border:1px dashed #6f697e;background:transparent;color:#aca7b8;font:500 13px Inter,sans-serif;cursor:pointer}.rp-chip.is-on{border-style:solid;border-color:#9466f0;background:#231b38;color:#d4c9f4}.rp-chip:hover{color:#f4f2ee}
+.rp-seg{height:30px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#aca7b8;font:500 13px Inter,sans-serif;cursor:pointer}.rp-seg.is-on{background:#5e10bc;color:#fff}.rp-seg{transition:background-color .15s,color .15s}.rp-seg:not(.is-on):hover{color:#f4f2ee;background:#24212e}.rp-seg.is-on:hover{background:#7e54d9}
+.rp-chip{height:32px;padding:0 14px;border-radius:9999px;border:1px dashed #6f697e;background:transparent;color:#aca7b8;font:500 13px Inter,sans-serif;cursor:pointer}.rp-chip.is-on{border-style:solid;border-color:#9466f0;background:#231b38;color:#d4c9f4}.rp-chip{transition:border-color .15s,background-color .15s,color .15s}.rp-chip:hover{color:#f4f2ee;border-color:#d4c9f4}.rp-chip.is-on:hover{background:#2d2347}
 .rp-th{display:flex;align-items:center;gap:4px;height:40px;padding:0 6px;border:0;background:transparent;color:#aca7b8;font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;cursor:pointer}.rp-th:hover{color:#f4f2ee}
 .rp-row:hover{background:#24212e}.rp-pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;border:2px solid #1f1c28;box-sizing:content-box}.rp-pt:hover{transform:scale(1.4)}.rp-pt:hover .rp-tip{opacity:1}
 .rp-bar{position:relative;transition:height .45s cubic-bezier(.22,1,.36,1),filter .15s}.rp-bar:hover{filter:brightness(1.2)}
@@ -33,7 +33,7 @@ a{color:#5e10bc}a:hover{color:#4b0c98}
 .spot{transition:box-shadow .2s,background .2s}.spot:hover{background:rgba(128,229,92,.06)!important;box-shadow:inset 0 0 0 2px rgba(128,229,92,.55)}.spot:focus-visible{outline:2px solid #80e55c;outline-offset:-2px}
 .vm-box{animation:vmIn .28s cubic-bezier(.22,1,.36,1) both}@keyframes vmIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 .vm-scrim{animation:vmFade .2s ease both}@keyframes vmFade{from{opacity:0}to{opacity:1}}
-.vm-x:hover{background:#1f1c28!important}.vm-nav:hover{filter:brightness(1.1)}.vm-x:focus-visible,.vm-nav:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
+.vm-x{transition:background-color .18s,border-color .18s,transform .18s}.vm-x:hover{background:#1f1c28!important;border-color:#d4c9f4!important;transform:rotate(90deg)}.vm-x:focus-visible,.vm-nav:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.hw-track,.hw-anim,.hw-bar>span{transition:none!important}}
 @media (max-width:640px){.hw-slide{padding:24px!important}}
 html{scroll-behavior:smooth}section[id],footer[id],article[id]{scroll-margin-top:0}
@@ -72,7 +72,16 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 }
 @media (max-width:400px){.prod-btn{padding:0 10px;gap:8px;font-size:13px}}
 .soc{transition:background .15s,color .15s,transform .15s}.soc:hover{background:#80e55c!important;color:#000!important;transform:translateY(-1px)}.soc:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.side{transition:none!important}}
+/* Buttons: brand-shade swap + slight lift and glow on hover */
+.btn-neon,.btn-electric,.btn-ghost{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.btn-neon:hover{background:#adf792!important;border-color:#adf792!important;box-shadow:0 6px 20px rgba(128,229,92,.3);transform:translateY(-1px)}
+.btn-electric:hover{background:#7e54d9!important;box-shadow:0 6px 22px rgba(126,84,217,.45);transform:translateY(-1px)}
+.btn-ghost:hover{border-color:#d4c9f4!important;background:rgba(212,201,244,.08)!important;box-shadow:0 6px 18px rgba(0,0,0,.45);transform:translateY(-1px)}
+.btn-neon:active,.btn-electric:active,.btn-ghost:active{transform:translateY(0);box-shadow:none}
+.btn-neon svg,.btn-electric svg,.btn-ghost svg{transition:transform .18s ease}
+.btn-electric:hover svg,a.btn-ghost:hover svg,.vm-nav.btn-neon:hover svg{transform:translateX(3px)}
+.btn-neon:focus-visible,.btn-electric:focus-visible,.btn-ghost:focus-visible{outline:2px solid #80e55c;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.side{transition:none!important}.btn-neon,.btn-electric,.btn-ghost,.vm-x,.btn-neon svg,.btn-electric svg,.btn-ghost svg{transition:none!important;transform:none!important}}
 @media (max-width:640px){.vm-wrap{padding:12px!important}.vm-box{padding:16px!important}}
 @media (max-height:600px){.vm-wrap{padding:8px!important}.vm-box{padding:12px 16px!important;gap:10px!important}.vm-video{width:auto!important;max-width:100%;max-height:calc(100vh - 150px);align-self:center}#vm-title{font-size:20px!important;line-height:26px!important}}
 .thread{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 32px);mask-image:linear-gradient(to bottom,transparent 0,#000 32px)}
@@ -106,7 +115,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <div class="mbar" style="position: sticky; top: 0; z-index: 60; flex: 1 1 100%; align-items: center; gap: 8px; height: 60px; padding: 0 16px 0 8px; box-sizing: border-box; background: rgba(0,0,0,0.92); border-bottom: 1px solid #1c1a22; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);">
 <button type="button" class="mbar-btn" ref="{{nav.btnRef}}" aria-label="Open menu" aria-expanded="{{nav.exp}}" aria-controls="site-nav" onClick="{{nav.toggle}}" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <a href="#top" onClick="{{go.home}}" style="display: flex; align-items: center; min-width: 0;"><img src="assets/convergence-logo-white.png" alt="Convergence" style="height: 22px; width: auto; max-width: 100%;"></a>
-<a href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="margin-left: auto; flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none; white-space: nowrap;">Book a demo</a>
+<a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="margin-left: auto; flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none; white-space: nowrap;">Book a demo</a>
 </div>
 <aside id="site-nav" class="side {{nav.cls}}" aria-label="Site navigation" onKeyDown="{{nav.keys}}" style="flex: 1 1 256px; max-width: 100%; background: #000; color: #f4f2ee;">
 <div class="side-sticky" style="position: sticky; top: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 12px; box-sizing: border-box;">
@@ -132,7 +141,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </nav>
 <div class="side-foot" style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #1c1a22;">
 <a class="side-item" href="https://portal.convergenceauto.com" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span style="flex: 1;">Portal log in</span></a>
-<a href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none;">Book a demo</a>
+<a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none;">Book a demo</a>
 <span style="padding: 4px 12px 0; font-size: 12px; line-height: 16px; color: #aca7b8;">(410) 384-6518 · Mon–Fri 9–5 ET</span>
 </div>
 </div>
@@ -148,8 +157,8 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <h1 style="margin: 0; font-family: Rubik, sans-serif; font-weight: 600; font-size: clamp(44px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.02em;">Your data is the fuel. <span style="color: #9466f0;">We're the engine.</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 30px; color: #aca7b8; max-width: 560px;">Convergence turns your DMS and CRM data into personal texts and emails that bring sales and service customers back — answered by our own BDC and booked straight into your CRM and service scheduler.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">
-<a href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 28px; border-radius: 8px; background: #5e10bc; color: #fff; font-weight: 600; font-size: 16px; text-decoration: none;">Book a demo<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a href="#how" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; font-size: 16px; text-decoration: none;">See how it works</a>
+<a class="btn-electric" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 28px; border-radius: 8px; background: #5e10bc; color: #fff; font-weight: 600; font-size: 16px; text-decoration: none;">Book a demo<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn-ghost" href="#how" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; font-size: 16px; text-decoration: none;">See how it works</a>
 </div>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; color: #f4f2ee;">
 <li style="display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Turnkey — we run it for you</li>
@@ -241,8 +250,8 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 <div style="display: flex; align-items: center; gap: 12px;">
 <span aria-live="polite" style="font: 500 14px/20px Rubik, sans-serif; color: #aca7b8; font-variant-numeric: tabular-nums; min-width: 56px; text-align: right;"><span style="color: #f4f2ee;">{{hw.num}}</span> / 04</span>
-<button type="button" class="hw-nav" aria-label="Previous step" onClick="{{hw.prev}}" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-<button type="button" class="hw-nav" aria-label="Next step" onClick="{{hw.next}}" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer; background: #80e55c; border-color: #80e55c; color: #000;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="btn-ghost hw-nav" aria-label="Previous step" onClick="{{hw.prev}}" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="btn-neon hw-nav" aria-label="Next step" onClick="{{hw.next}}" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer; background: #80e55c; border-color: #80e55c; color: #000;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </div>
 <div role="group" aria-label="Steps" style="display: flex; flex-wrap: wrap; gap: 16px 24px;">
@@ -358,7 +367,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Customer re-engagement</span>
 <h2 id="winback-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">We're all about connections.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 28px; color: #aca7b8;">Customers drift to the shop down the street. We find them in your data and give them a reason to come back.</p>
-<a href="#contact" style="align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font-weight: 500; text-decoration: none;">Talk to our team</a>
+<a class="btn-ghost" href="#contact" style="align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font-weight: 500; text-decoration: none;">Talk to our team</a>
 </div>
 <ul style="flex: 1 1 420px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px;">
 <li style="display: flex; gap: 16px; align-items: flex-start; background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px;"><span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #80e55c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span style="display: flex; flex-direction: column; gap: 4px;"><strong style="font: 500 18px/26px Rubik, sans-serif;">Precision timing</strong><span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Messages go out when the customer is most likely to act.</span></span></li>
@@ -375,7 +384,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <h2 id="portal-h" style="margin: 0; font: 600 36px/44px Rubik, sans-serif; letter-spacing: -0.01em;">Track performance. Measure ROI.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 27px; color: #aca7b8;">Every rooftop sees its own program, and dealer groups see them all side by side.</p>
 <p style="margin: 0; font-size: 15px; line-height: 23px; color: #8e889c;">Try it: switch dealerships, change the date range or filter by campaign type.</p>
-<a href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; text-decoration: none;">Portal log in</a>
+<a class="btn-ghost" href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; text-decoration: none;">Portal log in</a>
 </div>
 <div role="region" aria-label="Sample TrafficGauge report" style="flex: 3 1 0; min-width: min(100%, 560px); background: #16141c; border: 1px solid #2b2836; border-radius: 16px; overflow: hidden;">
 <div class="rp-bar-top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px; border-bottom: 1px solid #2b2836;">
@@ -475,7 +484,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <p style="margin: 0; font-size: 18px; line-height: 28px; color: #d4c9f4;">See what a Convergence program could bring back to your store in a 20-minute demo.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
-<a href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 56px; padding: 0 32px; border-radius: 8px; background: #80e55c; color: #000; font-weight: 600; font-size: 17px; text-decoration: none;">Book a demo</a>
+<a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 56px; padding: 0 32px; border-radius: 8px; background: #80e55c; color: #000; font-weight: 600; font-size: 17px; text-decoration: none;">Book a demo</a>
 <a href="tel:4103846518" style="color: #fff; font-weight: 500; font-size: 17px; text-decoration: none;">or call (410) 384-6518</a>
 </div>
 </div>
@@ -521,8 +530,8 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
 <p style="margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 22px; color: #aca7b8;">{{vm.desc}}</p>
 <div style="display: flex; gap: 8px;">
-<button type="button" class="vm-nav" onClick="{{vm.prev}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font: 500 14px/20px Inter, sans-serif; cursor: pointer;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>{{vm.prevName}}</button>
-<button type="button" class="vm-nav" onClick="{{vm.next}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: 8px; border: 0; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; cursor: pointer;">{{vm.nextName}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="btn-ghost vm-nav" onClick="{{vm.prev}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font: 500 14px/20px Inter, sans-serif; cursor: pointer;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>{{vm.prevName}}</button>
+<button type="button" class="btn-neon vm-nav" onClick="{{vm.next}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: 8px; border: 0; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; cursor: pointer;">{{vm.nextName}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </div>
 </div>
