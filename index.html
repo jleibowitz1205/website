@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convergence | Automotive direct messaging for dealerships</title>
+<meta name="description" content="Convergence turns your DMS and CRM data into personal texts and emails that bring sales and service customers back, answered by our own BDC and booked straight into your CRM and service scheduler.">
+<meta property="og:title" content="Convergence | Automotive direct messaging">
+<meta property="og:description" content="Your data is the fuel. We're the engine. Pipelines, Profiles, TouchPoints and TrafficGauge: one customer journey.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600&amp;family=Rubik:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#000}
+a{color:#5e10bc}a:hover{color:#4b0c98}
+.wrap{max-width:none;margin:0;padding:0 clamp(24px,3.5vw,64px);box-sizing:border-box}
+@media (max-width:720px){.wrap{padding:0 20px}}
+.hw-track{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.hw-tab{color:#8e889c;transition:color .2s}.hw-tab:hover{color:#f4f2ee}.hw-tab.is-on{color:#f4f2ee}
+.hw-bar>span{width:0;transition:width .5s ease}.hw-tab.is-on .hw-bar>span,.hw-tab.is-done .hw-bar>span{width:100%}.hw-tab.is-done .hw-bar>span{opacity:.45}
+.hw-tab:focus-visible,.hw-nav:focus-visible{outline:2px solid #80e55c;outline-offset:4px;border-radius:8px}.hw-nav{transition:transform .15s,background .15s}.hw-nav:hover{transform:scale(1.06)}
+.hw-anim{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}.hw-slide.is-on .hw-anim{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rp-bar{transition:none}}
+.rp-select{height:36px;padding:0 32px 0 12px;border-radius:8px;border:1px solid #6f697e;background:#000;color:#f4f2ee;font:500 14px Inter,sans-serif;appearance:none;cursor:pointer}
+.rp-seg{height:30px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#aca7b8;font:500 13px Inter,sans-serif;cursor:pointer}.rp-seg.is-on{background:#5e10bc;color:#fff}.rp-seg:hover{color:#f4f2ee}
+.rp-chip{height:32px;padding:0 14px;border-radius:9999px;border:1px dashed #6f697e;background:transparent;color:#aca7b8;font:500 13px Inter,sans-serif;cursor:pointer}.rp-chip.is-on{border-style:solid;border-color:#9466f0;background:#231b38;color:#d4c9f4}.rp-chip:hover{color:#f4f2ee}
+.rp-th{display:flex;align-items:center;gap:4px;height:40px;padding:0 6px;border:0;background:transparent;color:#aca7b8;font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;cursor:pointer}.rp-th:hover{color:#f4f2ee}
+.rp-row:hover{background:#24212e}.rp-pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;border:2px solid #1f1c28;box-sizing:content-box}.rp-pt:hover{transform:scale(1.4)}.rp-pt:hover .rp-tip{opacity:1}
+.rp-bar{position:relative;transition:height .45s cubic-bezier(.22,1,.36,1),filter .15s}.rp-bar:hover{filter:brightness(1.2)}
+.rp-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);padding:2px 6px;border-radius:4px;background:#f4f2ee;color:#000;font:600 11px Inter,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}.rp-bar:hover .rp-tip{opacity:1}
+.rp-select:focus-visible,.rp-seg:focus-visible,.rp-chip:focus-visible,.rp-th:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.vm-box,.vm-scrim{animation:none}}
+.spot{transition:box-shadow .2s,background .2s}.spot:hover{background:rgba(128,229,92,.06)!important;box-shadow:inset 0 0 0 2px rgba(128,229,92,.55)}.spot:focus-visible{outline:2px solid #80e55c;outline-offset:-2px}
+.vm-box{animation:vmIn .28s cubic-bezier(.22,1,.36,1) both}@keyframes vmIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.vm-scrim{animation:vmFade .2s ease both}@keyframes vmFade{from{opacity:0}to{opacity:1}}
+.vm-x:hover{background:#1f1c28!important}.vm-nav:hover{filter:brightness(1.1)}.vm-x:focus-visible,.vm-nav:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.hw-track,.hw-anim,.hw-bar>span{transition:none!important}}
+@media (max-width:640px){.hw-slide{padding:24px!important}}
+html{scroll-behavior:smooth}section[id],footer[id],article[id]{scroll-margin-top:0}
+.side-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;box-sizing:border-box;border-radius:8px;color:#aca7b8;font:500 14px/20px Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background .12s,color .12s}
+.side-item:hover,.side-sub a:hover{background:#1c1a22;color:#f4f2ee}
+.side-item.is-active,.side-sub a.is-active{background:#5e10bc;color:#fff}.side-item.is-parent{color:#f4f2ee}
+.side-sub a{display:block;height:34px;padding:0 12px;border-radius:6px;color:#aca7b8;font:400 14px/34px Inter,sans-serif;text-decoration:none}.side-sub a.is-active{font-weight:500}
+.side-item:focus-visible,.side-sub a:focus-visible{outline:2px solid #80e55c;outline-offset:-2px}
+@media (max-width:860px){.side-sticky{position:static!important}.side-sub{display:none!important}}
+.stat{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.stat:hover{transform:translateY(-4px);border-color:#7e54d9!important;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.live{animation:live 1.8s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(128,229,92,.7)}70%,100%{box-shadow:0 0 0 8px rgba(128,229,92,0)}}
+@media (prefers-reduced-motion:reduce){.live{animation:none}.stat{transition:none}}
+.m{flex-shrink:0;overflow:hidden;max-height:0;opacity:0;animation:14s ease-out infinite}
+.m>*{margin-top:10px!important}
+.m1{animation-name:m1}.m2{animation-name:m2}.m3{animation-name:m3}.m4{animation-name:m4}.m5{animation-name:m5}.t1{animation-name:t1}.t2{animation-name:t2}
+@keyframes m1{0%,3%{max-height:0;opacity:0}7%,93%{max-height:160px;opacity:1}98%,100%{max-height:160px;opacity:0}}
+@keyframes m2{0%,17%{max-height:0;opacity:0}21%,93%{max-height:160px;opacity:1}98%,100%{max-height:160px;opacity:0}}
+@keyframes m3{0%,33%{max-height:0;opacity:0}37%,93%{max-height:160px;opacity:1}98%,100%{max-height:160px;opacity:0}}
+@keyframes m4{0%,46%{max-height:0;opacity:0}50%,93%{max-height:160px;opacity:1}98%,100%{max-height:160px;opacity:0}}
+@keyframes m5{0%,62%{max-height:0;opacity:0}66%,93%{max-height:160px;opacity:1}98%,100%{max-height:160px;opacity:0}}
+@keyframes t1{0%,24%{max-height:0;opacity:0}26%,32%{max-height:60px;opacity:1}33%,100%{max-height:0;opacity:0}}
+@keyframes t2{0%,53%{max-height:0;opacity:0}55%,61%{max-height:60px;opacity:1}62%,100%{max-height:0;opacity:0}}
+.chip{animation:chip 14s ease-out infinite}
+@keyframes chip{0%,70%{opacity:0;transform:translateY(8px)}74%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+.dot{animation:dot 1s ease-in-out infinite}.dot+.dot{animation-delay:.15s}.dot+.dot+.dot{animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.m,.chip,.dot{animation:none;max-height:none;opacity:1}.t1,.t2{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="color:#f4f2ee;font-family:Inter,sans-serif;padding:40px">This site needs JavaScript. Call Convergence at (410) 384-6518.</p></noscript>
+<script type="text/x-template" id="tpl">
+<div style="width: 100%; display: flex; flex-wrap: wrap; align-items: stretch; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #f4f2ee; background: #000;">
+<aside aria-label="Site navigation" style="flex: 1 1 256px; max-width: 100%; background: #000; color: #f4f2ee;">
+<div class="side-sticky" style="position: sticky; top: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 12px; box-sizing: border-box;">
+<a href="#top" onClick="{{go.home}}" style="display: flex; align-items: center; height: 40px; padding: 0 8px;"><img src="assets/convergence-logo-white.png" alt="Convergence" style="height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left;"></a>
+<nav aria-label="Sections">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;">
+<li><a class="side-item {{act.home}}" href="#top" onClick="{{go.home}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Home</span></a></li>
+<li><a class="side-item {{act.metrics}}" href="#metrics" onClick="{{go.metrics}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">By the numbers</span></a></li>
+<li><a class="side-item {{act.platform}}" href="#platform" onClick="{{go.platform}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Platform</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M6 9l6 6 6-6"/></svg></a></li>
+<li><ul class="side-sub" style="list-style: none; margin: 2px 0 4px; padding: 0 0 0 32px; display: flex; flex-direction: column; gap: 2px;">
+<li><a class="{{act.pipelines}}" href="#platform" onClick="{{vm.open.pipelines}}" style="display: flex; align-items: center; justify-content: space-between;">Pipelines<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a class="{{act.profiles}}" href="#platform" onClick="{{vm.open.profiles}}" style="display: flex; align-items: center; justify-content: space-between;">Profiles<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a class="{{act.touchpoints}}" href="#platform" onClick="{{vm.open.touchpoints}}" style="display: flex; align-items: center; justify-content: space-between;">TouchPoints<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a class="{{act.trafficgauge}}" href="#platform" onClick="{{vm.open.trafficgauge}}" style="display: flex; align-items: center; justify-content: space-between;">TrafficGauge<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+</ul></li>
+<li><a class="side-item {{act.how}}" href="#how" onClick="{{go.how}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">How it works</span></a></li>
+<li><a class="side-item {{act.winback}}" href="#winback" onClick="{{go.winback}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Re-engagement</span></a></li>
+<li><a class="side-item {{act.portal}}" href="#portal" onClick="{{go.portal}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Client portal</span></a></li>
+<li style="padding: 16px 12px 4px; font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Company</li>
+<li><a class="side-item {{act.contact}}" href="#contact" onClick="{{go.contact}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Contact</span></a></li>
+<li><a class="side-item {{act.about}}" href="#about" onClick="{{go.about}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h16"/><path d="M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">About</span></a></li>
+</ul>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #1c1a22;">
+<a class="side-item" href="#portal"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span style="flex: 1;">Portal log in</span></a>
+<a href="#contact" onClick="{{go.contact}}" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none;">Book a demo</a>
+<span style="padding: 4px 12px 0; font-size: 12px; line-height: 16px; color: #aca7b8;">(410) 384-6518 · Mon–Fri 9–5 ET</span>
+</div>
+</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0;">
+
+
+<section id="top" data-spy="home" style="background: #000; color: #f4f2ee; padding: 72px 0 96px;">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px;">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 9999px; background: #1c1a22; color: #80e55c; font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #80e55c;"></span>Automotive direct messaging</span>
+<h1 style="margin: 0; font-family: Rubik, sans-serif; font-weight: 600; font-size: clamp(44px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.02em;">Your data is the fuel. <span style="color: #9466f0;">We're the engine.</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 30px; color: #aca7b8; max-width: 560px;">Convergence turns your DMS and CRM data into personal texts and emails that bring sales and service customers back — answered by our own BDC and booked straight into your CRM and service scheduler.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">
+<a href="#contact" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 28px; border-radius: 8px; background: #5e10bc; color: #fff; font-weight: 600; font-size: 16px; text-decoration: none;">Book a demo<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#how" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; font-size: 16px; text-decoration: none;">See how it works</a>
+</div>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; color: #f4f2ee;">
+<li style="display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Turnkey — we run it for you</li>
+<li style="display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Right message, right time</li>
+<li style="display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Less defection, more retention</li>
+</ul>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center; position: relative; padding: 24px 0;">
+<div style="width: 320px; max-width: 100%; background: #16141c; border: 1px solid #2b2836; border-radius: 36px; padding: 20px 16px 24px; box-sizing: border-box; box-shadow: 0 16px 40px rgba(0,0,0,0.6);">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 4px 16px; border-bottom: 1px solid #2b2836;">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center; color: #fff; font: 600 14px/1 Rubik, sans-serif;">PT</span>
+<span style="display: flex; flex-direction: column;"><span style="font-weight: 600; font-size: 14px; color: #f4f2ee;">Pine Tree Toyota Service</span><span style="font-size: 12px; color: #8e889c;">Text message</span></span>
+</div>
+<div class="thread" role="log" aria-label="Example text conversation" style="margin-top: 6px; height: 276px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; line-height: 20px;">
+<div class="m m1" style="display: flex; flex-direction: column;"><p style="margin: 0; align-self: flex-start; max-width: 85%; background: #2b2836; color: #f4f2ee; padding: 10px 14px; border-radius: 16px 16px 16px 4px;">Hi Maria — your RAV4 is right around 30,000 miles. Want us to hold Thursday at 9am for its service?</p></div>
+<div class="m m2" style="display: flex; flex-direction: column;"><p style="margin: 0; align-self: flex-end; max-width: 75%; background: #5e10bc; color: #fff; padding: 10px 14px; border-radius: 16px 16px 4px 16px;">Can I do Friday instead?</p></div>
+<div class="m t1" style="display: flex; flex-direction: column;"><span aria-hidden="true" style="align-self: flex-start; display: inline-flex; gap: 4px; background: #2b2836; padding: 13px 14px; border-radius: 16px 16px 16px 4px;"><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: #aca7b8;"></span><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: #aca7b8;"></span><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: #aca7b8;"></span></span></div>
+<div class="m m3" style="display: flex; flex-direction: column;"><p style="margin: 0; align-self: flex-start; max-width: 85%; background: #2b2836; color: #f4f2ee; padding: 10px 14px; border-radius: 16px 16px 16px 4px;">Sure! Friday at 8:30 or 11:00 — which works best?</p></div>
+<div class="m m4" style="display: flex; flex-direction: column;"><p style="margin: 0; align-self: flex-end; max-width: 75%; background: #5e10bc; color: #fff; padding: 10px 14px; border-radius: 16px 16px 4px 16px;">8:30 please</p></div>
+<div class="m t2" style="display: flex; flex-direction: column;"><span aria-hidden="true" style="align-self: flex-start; display: inline-flex; gap: 4px; background: #2b2836; padding: 13px 14px; border-radius: 16px 16px 16px 4px;"><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: #aca7b8;"></span><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: #aca7b8;"></span><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: #aca7b8;"></span></span></div>
+<div class="m m5" style="display: flex; flex-direction: column;"><p style="margin: 0; align-self: flex-start; max-width: 85%; background: #2b2836; color: #f4f2ee; padding: 10px 14px; border-radius: 16px 16px 16px 4px;">You're booked for Friday at 8:30. We'll text a reminder the day before.</p></div>
+</div>
+<div class="chip" style="margin-top: 16px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #18290f; color: #80e55c; font-size: 13px; font-weight: 600;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Sent to service scheduler</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="metrics" data-spy="metrics" ref="{{setEl}}" aria-labelledby="metrics-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 80px 0;">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px;">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px;">
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">By the numbers</span>
+<h2 id="metrics-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">Metrics worth mentioning</h2>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #aca7b8;">Running totals across every dealership we work with.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+<article class="stat" style="background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
+<span style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{texts}}</span>
+<span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Text messages exchanged</span>
+<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #9466f0; border-radius: 9999px; width: {{bar.width}};"></span></span>
+</article>
+<article class="stat" style="background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #d4c9f4; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l11 4-4.5 1.5L14 19z"/><path d="M5 3v3M3 5h3M5.5 9.5l-2 2M9.5 5.5l2-2"/></svg></span>
+<span style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{links}}</span>
+<span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Links clicked</span>
+<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #d4c9f4; border-radius: 9999px; width: {{bar.width}};"></span></span>
+</article>
+<article class="stat" style="background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #80e55c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+<span style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{appts}}</span>
+<span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Appointments set</span>
+<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c; border-radius: 9999px; width: {{bar.width}};"></span></span>
+</article>
+<article class="stat" style="background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #f7e74b; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg></span>
+<span style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{cars}}</span>
+<span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Cars sold</span>
+<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #f7e74b; border-radius: 9999px; width: {{bar.width}};"></span></span>
+</article>
+</div>
+</div>
+</section>
+
+<section id="platform" data-spy="platform" aria-labelledby="platform-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 96px 0;">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px;">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px;">
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">The platform</span>
+<h2 id="platform-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">Four products. One customer journey.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #aca7b8;">From the data you already own to the appointment on the books — each piece hands off to the next.</p>
+</div>
+<figure style="position: relative; margin: 0;">
+<div id="journey-lottie" data-keep="1" role="img" aria-label="Animation of the Convergence journey: customer data flows from your DMS into Pipelines, is refined into segments in Profiles, reaches customers by text and email in TouchPoints, and is measured in TrafficGauge." style="width: 100%; aspect-ratio: 1200 / 420;"></div>
+<button type="button" class="spot" aria-label="Learn more about Pipelines: play a 30-second video" onClick="{{vm.open.pipelines}}" style="position: absolute; left: 12.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about Profiles: play a 30-second video" onClick="{{vm.open.profiles}}" style="position: absolute; left: 34.58%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TouchPoints: play a 30-second video" onClick="{{vm.open.touchpoints}}" style="position: absolute; left: 56.25%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TrafficGauge: play a 30-second video" onClick="{{vm.open.trafficgauge}}" style="position: absolute; left: 77.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button>
+</figure>
+</div>
+</section>
+
+<section id="how" data-spy="how" aria-labelledby="how-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 96px 0;">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 36px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px;">
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">How it works</span>
+<h2 id="how-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">You share the data. We handle the conversation.</h2>
+</div>
+<div style="display: flex; align-items: center; gap: 12px;">
+<span aria-live="polite" style="font: 500 14px/20px Rubik, sans-serif; color: #aca7b8; font-variant-numeric: tabular-nums; min-width: 56px; text-align: right;"><span style="color: #f4f2ee;">{{hw.num}}</span> / 04</span>
+<button type="button" class="hw-nav" aria-label="Previous step" onClick="{{hw.prev}}" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="hw-nav" aria-label="Next step" onClick="{{hw.next}}" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer; background: #80e55c; border-color: #80e55c; color: #000;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+<div role="group" aria-label="Steps" style="display: flex; flex-wrap: wrap; gap: 16px 24px;">
+<button type="button" class="hw-tab {{hw.tab.s1}}" aria-pressed="{{hw.sel.s1}}" onClick="{{hw.go.s1}}" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
+<span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
+<span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">01</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">Personal messages</span></span>
+</button>
+<button type="button" class="hw-tab {{hw.tab.s2}}" aria-pressed="{{hw.sel.s2}}" onClick="{{hw.go.s2}}" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
+<span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
+<span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">02</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">Our BDC replies</span></span>
+</button>
+<button type="button" class="hw-tab {{hw.tab.s3}}" aria-pressed="{{hw.sel.s3}}" onClick="{{hw.go.s3}}" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
+<span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
+<span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">03</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">Appointments booked</span></span>
+</button>
+<button type="button" class="hw-tab {{hw.tab.s4}}" aria-pressed="{{hw.sel.s4}}" onClick="{{hw.go.s4}}" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
+<span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
+<span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">04</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">Ongoing engagement</span></span>
+</button>
+</div>
+<div aria-roledescription="carousel" aria-label="How it works" style="border-radius: 16px; background: #16141c; border: 1px solid #2b2836; overflow: hidden;">
+<div class="hw-track" style="display: flex; transform: {{hw.track}};">
+<div class="hw-slide {{hw.cls.s1}}" role="group" aria-roledescription="slide" aria-label="Step 1 of 4: Personal messages" aria-hidden="{{hw.hid.s1}}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<span class="hw-anim" style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Step 1 of 4</span>
+<h3 class="hw-anim" style="margin: 0; font: 600 40px/46px Rubik, sans-serif; letter-spacing: -0.01em; color: #f4f2ee; transition-delay: .06s;">Personal messages</h3>
+<p class="hw-anim" style="margin: 0; font-size: 17px; line-height: 27px; color: #aca7b8; transition-delay: .12s;">Every customer in a profile gets a message written for them: their name, their vehicle, their timing.</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #f4f2ee;"><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.18s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Built from your DMS and CRM data</li><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.24s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Segmented by Profiles</li><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.30s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Sent mostly by text, with email too</li></ul>
+</div>
+<div style="flex: 1 1 380px; min-width: 0;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div class="hw-anim" style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; transition-delay: 0.15s;">
+<div style="display: flex; align-items: center; gap: 10px;"><span style="width: 32px; height: 32px; border-radius: 50%; background: #2b2836; color: #f4f2ee; display: flex; align-items: center; justify-content: center; font: 600 12px/1 Rubik, sans-serif;">MG</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><span style="font-weight: 600; font-size: 14px; color: #f4f2ee;">Maria G.</span><span style="font-size: 12px; color: #8e889c;">2021 RAV4 · 29,400 mi</span></span><span style="height: 22px; padding: 0 8px; border-radius: 9999px; background: #d4c9f4; color: #000; font: 500 12px/22px Inter, sans-serif; white-space: nowrap;">Lapsed service</span></div>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #d4c9f4; background: #16141c; border-radius: 8px; padding: 8px 10px;">"Hi Maria — your RAV4 is right around 30,000 miles. Want us to hold Thursday at 9am?"</p>
+</div>
+<div class="hw-anim" style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; transition-delay: 0.22s;">
+<div style="display: flex; align-items: center; gap: 10px;"><span style="width: 32px; height: 32px; border-radius: 50%; background: #2b2836; color: #f4f2ee; display: flex; align-items: center; justify-content: center; font: 600 12px/1 Rubik, sans-serif;">DR</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><span style="font-weight: 600; font-size: 14px; color: #f4f2ee;">Derek R.</span><span style="font-size: 12px; color: #8e889c;">2019 F-150 · high equity</span></span><span style="height: 22px; padding: 0 8px; border-radius: 9999px; background: #80e55c; color: #000; font: 500 12px/22px Inter, sans-serif; white-space: nowrap;">Equity</span></div>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #d4c9f4; background: #16141c; border-radius: 8px; padding: 8px 10px;">"Derek, your F-150 is worth more than you might think. Want a quick trade-in number?"</p>
+</div>
+<div class="hw-anim" style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; transition-delay: 0.29s;">
+<div style="display: flex; align-items: center; gap: 10px;"><span style="width: 32px; height: 32px; border-radius: 50%; background: #2b2836; color: #f4f2ee; display: flex; align-items: center; justify-content: center; font: 600 12px/1 Rubik, sans-serif;">AL</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><span style="font-weight: 600; font-size: 14px; color: #f4f2ee;">Aisha L.</span><span style="font-size: 12px; color: #8e889c;">2023 Civic lease · ends in 90 days</span></span><span style="height: 22px; padding: 0 8px; border-radius: 9999px; background: #f7e74b; color: #000; font: 500 12px/22px Inter, sans-serif; white-space: nowrap;">Lease-end</span></div>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #d4c9f4; background: #16141c; border-radius: 8px; padding: 8px 10px;">"Aisha, your Civic lease wraps up soon. Want to see your options before then?"</p>
+</div>
+</div>
+</div>
+</div>
+<div class="hw-slide {{hw.cls.s2}}" role="group" aria-roledescription="slide" aria-label="Step 2 of 4: Our BDC replies" aria-hidden="{{hw.hid.s2}}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<span class="hw-anim" style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Step 2 of 4</span>
+<h3 class="hw-anim" style="margin: 0; font: 600 40px/46px Rubik, sans-serif; letter-spacing: -0.01em; color: #f4f2ee; transition-delay: .06s;">Our BDC replies</h3>
+<p class="hw-anim" style="margin: 0; font-size: 17px; line-height: 27px; color: #aca7b8; transition-delay: .12s;">AI and human agents act as your dealership's customer service arm, answering every reply so your team stays on the floor.</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #f4f2ee;"><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.18s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>AI answers instantly, 24/7</li><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.24s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Humans step in when it matters</li><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.30s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Your store's voice, every time</li></ul>
+</div>
+<div style="flex: 1 1 380px; min-width: 0;">
+<div style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+<div class="hw-anim" style="align-self: flex-end; max-width: 82%; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; transition-delay: 0.15s;"><span style="font-size: 11px; color: #8e889c;">Maria G. · customer</span><p style="margin: 0; background: #2b2836; color: #f4f2ee; padding: 10px 14px; border-radius: 16px 16px 4px 16px; font-size: 14px; line-height: 20px;">Do you guys have any loaners? I can only come in if I have a car.</p></div>
+<div class="hw-anim" style="align-self: flex-start; max-width: 82%; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; transition-delay: 0.25s;"><span style="font-size: 11px; color: #8e889c;">AI agent · replied in 4 seconds</span><p style="margin: 0; background: #5e10bc; color: #fff; padding: 10px 14px; border-radius: 16px 16px 16px 4px; font-size: 14px; line-height: 20px;">We do! I can reserve a loaner with your Friday 8:30 visit. Anything else I can help with?</p></div>
+<div class="hw-anim" style="align-self: flex-end; max-width: 82%; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; transition-delay: 0.35s;"><span style="font-size: 11px; color: #8e889c;">Maria G. · customer</span><p style="margin: 0; background: #2b2836; color: #f4f2ee; padding: 10px 14px; border-radius: 16px 16px 4px 16px; font-size: 14px; line-height: 20px;">Actually, can someone check on my warranty too?</p></div>
+<div class="hw-anim" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #16141c; border: 1px dashed #57535f; font-size: 13px; color: #aca7b8; transition-delay: .45s;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #80e55c; flex: none;"></span>Handed to Dana, BDC specialist, with the full conversation</div>
+</div>
+</div>
+</div>
+<div class="hw-slide {{hw.cls.s3}}" role="group" aria-roledescription="slide" aria-label="Step 3 of 4: Appointments booked" aria-hidden="{{hw.hid.s3}}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<span class="hw-anim" style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Step 3 of 4</span>
+<h3 class="hw-anim" style="margin: 0; font: 600 40px/46px Rubik, sans-serif; letter-spacing: -0.01em; color: #f4f2ee; transition-delay: .06s;">Appointments booked</h3>
+<p class="hw-anim" style="margin: 0; font-size: 17px; line-height: 27px; color: #aca7b8; transition-delay: .12s;">Sales appointments go straight to your CRM; service appointments go straight to your scheduler.</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #f4f2ee;"><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.18s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>No double entry for your team</li><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.24s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Confirmations and reminders included</li><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.30s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Every booking tracked in TrafficGauge</li></ul>
+</div>
+<div style="flex: 1 1 380px; min-width: 0;">
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div class="hw-anim" style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 18px; display: flex; gap: 14px; align-items: flex-start; transition-delay: 0.15s;">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 17px/24px Rubik, sans-serif; color: #f4f2ee;">Sales appointment</span><span style="font-size: 14px; color: #aca7b8;">Sat 10:30am · Derek R. · trade-in appraisal</span></span>
+<span style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 9999px; background: #18290f; color: #80e55c; font: 500 12px/26px Inter, sans-serif; white-space: nowrap;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>In your CRM</span>
+</div>
+<div class="hw-anim" style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 18px; display: flex; gap: 14px; align-items: flex-start; transition-delay: 0.25s;">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 17px/24px Rubik, sans-serif; color: #f4f2ee;">Service appointment</span><span style="font-size: 14px; color: #aca7b8;">Fri 8:30am · Maria G. · 30K service + loaner</span></span>
+<span style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 9999px; background: #18290f; color: #80e55c; font: 500 12px/26px Inter, sans-serif; white-space: nowrap;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>In your scheduler</span>
+</div>
+<p class="hw-anim" style="margin: 4px 0 0; font-size: 13px; color: #8e889c; transition-delay: .35s;">No re-keying: appointments land where your team already works.</p>
+</div>
+</div>
+</div>
+<div class="hw-slide {{hw.cls.s4}}" role="group" aria-roledescription="slide" aria-label="Step 4 of 4: Ongoing engagement" aria-hidden="{{hw.hid.s4}}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<span class="hw-anim" style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Step 4 of 4</span>
+<h3 class="hw-anim" style="margin: 0; font: 600 40px/46px Rubik, sans-serif; letter-spacing: -0.01em; color: #f4f2ee; transition-delay: .06s;">Ongoing engagement</h3>
+<p class="hw-anim" style="margin: 0; font-size: 17px; line-height: 27px; color: #aca7b8; transition-delay: .12s;">We stay with each customer through the whole ownership journey, not just one campaign.</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #f4f2ee;"><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.18s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Milestone-based follow-ups</li><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.24s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Equity and lease-end timing</li><li class="hw-anim" style="display: flex; gap: 10px; align-items: center; transition-delay: 0.30s;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M5 12l5 5L20 7"/></svg>Reporting on every touch</li></ul>
+</div>
+<div style="flex: 1 1 380px; min-width: 0;">
+<div style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 28px 18px 22px; display: flex; flex-direction: column; gap: 20px;">
+<div style="position: relative;">
+<span aria-hidden="true" style="position: absolute; left: 10%; right: 10%; top: 6px; height: 2px; background: linear-gradient(90deg, #80e55c 0%, #80e55c 60%, #2b2836 60%);"></span>
+<ol style="position: relative; margin: 0; padding: 0; list-style: none; display: flex; gap: 8px;">
+<li class="hw-anim" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition-delay: 0.12s;"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid; box-sizing: border-box; background: #80e55c; border-color: #80e55c;"></span><span style="font: 500 14px/20px Rubik, sans-serif; color: #f4f2ee;">Purchase</span><span style="font-size: 12px; line-height: 16px; color: #8e889c;">Welcome series</span></li><li class="hw-anim" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition-delay: 0.18s;"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid; box-sizing: border-box; background: #80e55c; border-color: #80e55c;"></span><span style="font: 500 14px/20px Rubik, sans-serif; color: #f4f2ee;">First service</span><span style="font-size: 12px; line-height: 16px; color: #8e889c;">Reminder + booking</span></li><li class="hw-anim" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition-delay: 0.24s;"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid; box-sizing: border-box; background: #80e55c; border-color: #80e55c;"></span><span style="font: 500 14px/20px Rubik, sans-serif; color: #f4f2ee;">30K service</span><span style="font-size: 12px; line-height: 16px; color: #8e889c;">Win-back if lapsed</span></li><li class="hw-anim" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition-delay: 0.3s;"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid; box-sizing: border-box; background: #16141c; border-color: #aca7b8;"></span><span style="font: 500 14px/20px Rubik, sans-serif; color: #f4f2ee;">Equity</span><span style="font-size: 12px; line-height: 16px; color: #8e889c;">Trade-in offer</span></li><li class="hw-anim" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition-delay: 0.36s;"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid; box-sizing: border-box; background: #16141c; border-color: #aca7b8;"></span><span style="font: 500 14px/20px Rubik, sans-serif; color: #f4f2ee;">Lease-end</span><span style="font-size: 12px; line-height: 16px; color: #8e889c;">Renewal options</span></li>
+</ol>
+</div>
+<p class="hw-anim" style="margin: 0; font-size: 13px; color: #8e889c; text-align: center; transition-delay: .42s;">Every milestone triggers the next conversation. No customer goes quiet.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="winback" data-spy="winback" aria-labelledby="winback-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 96px 0;">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px;">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Customer re-engagement</span>
+<h2 id="winback-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">We're all about connections.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #aca7b8;">Customers drift to the shop down the street. We find them in your data and give them a reason to come back.</p>
+<a href="#contact" style="align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font-weight: 500; text-decoration: none;">Talk to our team</a>
+</div>
+<ul style="flex: 1 1 420px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px;">
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px;"><span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #80e55c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span style="display: flex; flex-direction: column; gap: 4px;"><strong style="font: 500 18px/26px Rubik, sans-serif;">Precision timing</strong><span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Messages go out when the customer is most likely to act.</span></span></li>
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px;"><span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #d4c9f4; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span style="display: flex; flex-direction: column; gap: 4px;"><strong style="font: 500 18px/26px Rubik, sans-serif;">Automated, but personal</strong><span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Scale without the form-letter feel — every message reads like it came from your store.</span></span></li>
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px;"><span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #f7e74b; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span style="display: flex; flex-direction: column; gap: 4px;"><strong style="font: 500 18px/26px Rubik, sans-serif;">Measurable results</strong><span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Every text, click and appointment is tracked back to the program.</span></span></li>
+</ul>
+</div>
+</section>
+
+<section id="portal" data-spy="portal" aria-labelledby="portal-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 96px 0;">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px;">
+<div style="flex: 1 1 0; min-width: 240px; display: flex; flex-direction: column; gap: 16px;">
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Client portal</span>
+<h2 id="portal-h" style="margin: 0; font: 600 36px/44px Rubik, sans-serif; letter-spacing: -0.01em;">Track performance. Measure ROI.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 27px; color: #aca7b8;">Every rooftop sees its own program, and dealer groups see them all side by side.</p>
+<p style="margin: 0; font-size: 15px; line-height: 23px; color: #8e889c;">Try it: switch dealerships, change the date range or filter by campaign type.</p>
+<a href="#portal" style="align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; text-decoration: none;">Portal log in</a>
+</div>
+<div role="region" aria-label="Sample TrafficGauge report" style="flex: 3 1 0; min-width: min(100%, 560px); background: #16141c; border: 1px solid #2b2836; border-radius: 16px; overflow: hidden;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px; border-bottom: 1px solid #2b2836;">
+<label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #aca7b8;">Client
+<span style="position: relative; display: inline-flex;"><select class="rp-select" onChange="{{rep.onClient}}" value="{{rep.client}}" aria-label="Choose client">
+<option value="all">All clients</option>
+<optgroup label="Apex Auto Group"><option value="g:Apex Auto Group">All Apex Auto Group</option><option value="lt">Lakeview Toyota</option><option value="lh">Lakeview Honda</option><option value="sf">Summit Ford</option></optgroup>
+<optgroup label="Bayline Motors"><option value="g:Bayline Motors">All Bayline Motors</option><option value="hk">Harbor Kia</option><option value="hh">Harbor Hyundai</option></optgroup>
+<optgroup label="Independent"><option value="pt">Pine Tree Toyota</option></optgroup>
+</select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aca7b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 10px; top: 10px; pointer-events: none;"><path d="M6 9l6 6 6-6"/></svg></span></label>
+<div role="group" aria-label="Date range" style="display: inline-flex; padding: 3px; border-radius: 8px; background: #000; border: 1px solid #2b2836;"><button type="button" class="rp-seg {{rep.rangeCls.r6}}" aria-pressed="{{rep.rangeSel.r6}}" onClick="{{rep.setRange.r6}}">6 months</button><button type="button" class="rp-seg {{rep.rangeCls.r12}}" aria-pressed="{{rep.rangeSel.r12}}" onClick="{{rep.setRange.r12}}">12 months</button><button type="button" class="rp-seg {{rep.rangeCls.r24}}" aria-pressed="{{rep.rangeSel.r24}}" onClick="{{rep.setRange.r24}}">24 months</button></div>
+<div role="group" aria-label="Campaign type" style="display: flex; flex-wrap: wrap; gap: 8px;"><button type="button" class="rp-chip {{rep.typeCls.all}}" aria-pressed="{{rep.typeSel.all}}" onClick="{{rep.setType.all}}">All types</button><button type="button" class="rp-chip {{rep.typeCls.service}}" aria-pressed="{{rep.typeSel.service}}" onClick="{{rep.setType.service}}">Service</button><button type="button" class="rp-chip {{rep.typeCls.sales}}" aria-pressed="{{rep.typeSel.sales}}" onClick="{{rep.setType.sales}}">Sales</button><button type="button" class="rp-chip {{rep.typeCls.equity}}" aria-pressed="{{rep.typeSel.equity}}" onClick="{{rep.setType.equity}}">Equity</button></div>
+<span style="margin-left: auto; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; background: #2a2610; color: #f7e74b; font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;">Sample data</span>
+</div>
+
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<div style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+<span style="font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Messages sent</span>
+<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{rep.kpi.sent.v}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span style="color: {{rep.kpi.sent.c}}; font-weight: 600;">{{rep.kpi.sent.d}}</span> vs prior period</span>
+</div><div style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+<span style="font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Reply rate</span>
+<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{rep.kpi.rate.v}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span style="color: {{rep.kpi.rate.c}}; font-weight: 600;">{{rep.kpi.rate.d}}</span> vs prior period</span>
+</div><div style="background: #5e10bc; border: 1px solid #5e10bc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+<span style="font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #d4c9f4;">Appointments</span>
+<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{rep.kpi.appts.v}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #f4f2ee;"><span style="color: #ffffff; font-weight: 600;">{{rep.kpi.appts.d}}</span> vs prior period</span>
+</div><div style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+<span style="font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Cars sold</span>
+<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{rep.kpi.sold.v}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span style="color: {{rep.kpi.sold.c}}; font-weight: 600;">{{rep.kpi.sold.d}}</span> vs prior period</span>
+</div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #1f1c28; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 16px;">
+<span style="font: 500 16px/24px Rubik, sans-serif;">Appointments by campaign type</span>
+<div role="img" aria-label="{{rep.mixLabel}}" style="display: flex; height: 14px; border-radius: 9999px; overflow: hidden; background: #2b2836;"><sc-for list="{{rep.mix}}" as="t" hint-placeholder-count="3"><span style="width: {{t.w}}; background: {{t.c}};"></span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 12px;"><sc-for list="{{rep.mix}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{t.c}};"></span><span style="flex: 1; color: #f4f2ee;">{{t.name}}</span><span style="font-variant-numeric: tabular-nums; color: #f4f2ee; font-weight: 600;">{{t.v}}</span><span style="width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #8e889c;">{{t.p}}</span></div>
+</sc-for></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+<div style="flex: 1 1 260px; min-width: 0; background: #1f1c28; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;"><span style="font: 500 16px/24px Rubik, sans-serif;">Appointments over time</span><span style="font-size: 12px; color: #8e889c;">{{rep.bucketLabel}}</span></div>
+<div style="display: flex; gap: 10px;">
+<div aria-hidden="true" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px; font-size: 11px; color: #8e889c; text-align: right; min-width: 28px; font-variant-numeric: tabular-nums;"><span>{{rep.axisMax}}</span><span>{{rep.axisMid}}</span><span>0</span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div role="img" aria-label="{{rep.chartLabel}}" style="position: relative; height: 180px; border-bottom: 1px solid #2b2836; background: repeating-linear-gradient(to top, transparent 0, transparent 89px, #24212e 89px, #24212e 90px);">
+<svg aria-hidden="true" viewBox="0 0 1000 180" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;">
+<path d="{{rep.line.area}}" fill="#9466f0" fill-opacity="0.14"></path>
+<path d="{{rep.line.d}}" fill="none" stroke="#9466f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<sc-for list="{{rep.pts}}" as="b" hint-placeholder-count="12">
+<span class="rp-pt" style="left: {{b.x}}; bottom: {{b.y}}; background: {{b.c}};"><span class="rp-tip">{{b.l}} · {{b.v}}</span></span>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: relative; height: 16px; font-size: 11px; color: #8e889c; font-variant-numeric: tabular-nums;"><sc-for list="{{rep.pts}}" as="b" hint-placeholder-count="12"><span style="position: absolute; left: {{b.x}}; transform: translateX(-50%); white-space: nowrap;">{{b.tick}}</span></sc-for></div>
+</div>
+</div>
+</div>
+<div style="flex: 1.6 1 380px; min-width: 0; background: #1f1c28; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px;"><span style="font: 500 16px/24px Rubik, sans-serif;">Campaigns</span><span style="font-size: 12px; color: #8e889c;">{{rep.count}} · click a column to sort</span></div>
+<div style="overflow-x: auto; flex: 1;">
+<div role="table" aria-label="Campaign results" style="min-width: 400px;">
+<div role="row" style="display: grid; grid-template-columns: minmax(120px, 2fr) repeat(5, minmax(50px, 1fr)); padding: 0 18px; background: #100e15; border-top: 1px solid #2b2836; border-bottom: 1px solid #2b2836;">
+<button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.name}}" onClick="{{rep.sortBy.name}}" style="justify-content: flex-start;">Campaign<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.name}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.sent}}" onClick="{{rep.sortBy.sent}}" style="justify-content: flex-end;">Sent<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.sent}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.replies}}" onClick="{{rep.sortBy.replies}}" style="justify-content: flex-end;">Replies<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.replies}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.rate}}" onClick="{{rep.sortBy.rate}}" style="justify-content: flex-end;">Reply rate<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.rate}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.appts}}" onClick="{{rep.sortBy.appts}}" style="justify-content: flex-end;">Appts<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.appts}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.sold}}" onClick="{{rep.sortBy.sold}}" style="justify-content: flex-end;">Sold<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.sold}}</span></button>
+</div>
+<sc-for list="{{rep.rows}}" as="r" hint-placeholder-count="6">
+<div role="row" class="rp-row" style="display: grid; grid-template-columns: minmax(120px, 2fr) repeat(5, minmax(50px, 1fr)); align-items: center; padding: 0 18px; min-height: 42px; border-bottom: 1px solid #24212e; font-size: 13px;">
+<span role="cell" title="{{r.client}}" style="color: #f4f2ee; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 12px;">{{r.name}}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{r.sentF}}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{r.repliesF}}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{r.rateF}}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums; color: #f4f2ee; font-weight: 600;">{{r.apptsF}}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{r.soldF}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{rep.hasMore}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 18px 14px;"><button type="button" class="rp-chip is-on" onClick="{{rep.toggleMore}}">{{rep.moreLabel}}</button></div></sc-if>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" data-spy="contact" style="background: #5e10bc; color: #fff; padding: 0;">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding-top: 72px; padding-bottom: 72px;">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px;">
+<h2 style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">Put your data to work.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #d4c9f4;">See what a Convergence program could bring back to your store in a 20-minute demo.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+<a href="#contact" style="display: inline-flex; align-items: center; height: 56px; padding: 0 32px; border-radius: 8px; background: #80e55c; color: #000; font-weight: 600; font-size: 17px; text-decoration: none;">Book a demo</a>
+<a href="tel:4103846518" style="color: #fff; font-weight: 500; font-size: 17px; text-decoration: none;">or call (410) 384-6518</a>
+</div>
+</div>
+</section>
+
+<footer id="about" data-spy="about" style="background: #000; color: #aca7b8; padding: 64px 0 32px;">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px;">
+<img src="assets/convergence-logo-white.png" alt="Convergence" style="height: 32px; width: auto; align-self: flex-start;">
+<p style="margin: 0; font-size: 14px; line-height: 22px; max-width: 300px;">Automotive direct messaging for dealerships and dealer groups.</p>
+</div>
+<nav aria-label="Footer" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f4f2ee;">Company</span>
+<a href="#about" style="color: #aca7b8; text-decoration: none;">About</a><a href="#how" style="color: #aca7b8; text-decoration: none;">How it works</a><a href="#contact" style="color: #aca7b8; text-decoration: none;">Knowledge base</a><a href="#portal" style="color: #aca7b8; text-decoration: none;">Portal log in</a>
+</nav>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px;">
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f4f2ee;">Contact</span>
+<span>11350 McCormick Road, EP2 Suite 701<br>Hunt Valley, MD 21031</span>
+<a href="tel:4103846518" style="color: #aca7b8; text-decoration: none;">(410) 384-6518</a>
+<span>Mon–Fri, 9:00am–5:00pm ET</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #2b2836; font-size: 13px;">
+<span>© 2026 Convergence. All rights reserved.</span>
+<span style="display: flex; gap: 20px;"><a href="#about" style="color: #aca7b8; text-decoration: none;">LinkedIn</a><a href="#about" style="color: #aca7b8; text-decoration: none;">YouTube</a></span>
+</div>
+</div>
+</footer>
+</main>
+<sc-if value="{{vm.show}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
+<button type="button" class="vm-scrim" aria-label="Close video" onClick="{{vm.close}}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.78); cursor: pointer;"></button>
+<div class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title" tabIndex="-1" ref="{{vm.focus}}" onKeyDown="{{vm.keys}}" style="position: relative; width: 100%; max-width: 980px; max-height: 100%; overflow: auto; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.5); outline: none;">
+<div style="display: flex; align-items: center; gap: 16px;">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">{{vm.step}}</span>
+<h3 id="vm-title" style="margin: 0; font: 600 24px/32px Rubik, sans-serif; color: #f4f2ee;">{{vm.title}}</h3>
+</div>
+<button type="button" class="vm-x" aria-label="Close video" onClick="{{vm.close}}" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2b2836; background: transparent; color: #f4f2ee; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<video src="{{vm.src}}" controls="{{vm.yes}}" autoPlay="{{vm.yes}}" muted="{{vm.yes}}" playsInline="{{vm.yes}}" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000;"></video>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
+<p style="margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 22px; color: #aca7b8;">{{vm.desc}}</p>
+<div style="display: flex; gap: 8px;">
+<button type="button" class="vm-nav" onClick="{{vm.prev}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font: 500 14px/20px Inter, sans-serif; cursor: pointer;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>{{vm.prevName}}</button>
+<button type="button" class="vm-nav" onClick="{{vm.next}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: 8px; border: 0; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; cursor: pointer;">{{vm.nextName}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</script>
+<script src="vendor/morphdom.min.js"></script>
+<script src="vendor/lottie.min.js"></script>
+<script src="runtime.js"></script>
+<script src="component.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
