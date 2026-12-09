@@ -35,7 +35,7 @@ class Component extends DCLogic {
   pick(id) {
     this.lock = true; clearTimeout(this.lockT);
     this.lockT = setTimeout(() => { this.lock = false; }, 900);
-    this.setState({ active: id });
+    this.setState({ active: id, nav: false });
   }
   stepTo(i) {
     this.setState({ step: (i + 4) % 4 });
@@ -189,7 +189,27 @@ class Component extends DCLogic {
       open: {}
     };
     VIDS.forEach((v) => { vm.open[v.k] = () => this.openVideo(v.k); });
+    const navOpen = !!(this.state && this.state.nav);
+    if (!this.navRefs) {
+      this.navRefs = true;
+      this.btnRef = (el) => { this.btnEl = el; };
+      // Focus moves into the drawer when it opens, so Esc and Tab work there.
+      this.xRef = (el) => {
+        const open = !!(this.state && this.state.nav);
+        if (el && open && !this.navFocused) { this.navFocused = true; setTimeout(() => el.focus(), 30); }
+        if (!open) this.navFocused = false;
+      };
+    }
+    const closeNav = (back) => { this.setState({ nav: false }); if (back && this.btnEl) this.btnEl.focus(); };
+    const nav = {
+      cls: navOpen ? 'is-open' : '', exp: navOpen ? 'true' : 'false',
+      btnRef: this.btnRef, xRef: this.xRef,
+      toggle: () => this.setState({ nav: !navOpen }),
+      close: () => closeNav(true),
+      keys: (e) => { if (e.key === 'Escape') closeNav(true); }
+    };
     return {
+      nav: nav,
       rep: this.report(),
       vm: vm,
       hw: hw,
