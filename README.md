@@ -6,6 +6,8 @@ The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt
 | --- | --- |
 | `app/pages/index.vue` | The homepage: markup, page titles and social tags, and the journey animation |
 | `app/logic/home.js` | Page logic: scroll-spy nav, metric counters, "How it works" stepper, intro video, sample TrafficGauge report, product video modal |
+| `app/analytics/tracker.js` | Analytics tracker: visitors, sessions, page views, clicks, calls, forms, scroll, video (see "Analytics") |
+| `app/plugins/analytics.client.ts` | Starts the tracker in the browser and reports route changes |
 | `app/components/InquiryModal.vue` | "Talk to our team" inquiry form (modal), opened from the re-engagement section and the sidebar's Company list |
 | `app/logic/dclogic.js` | Small base class that makes the page logic's `setState()` reactive |
 | `app/assets/css/site.css` | Homepage styles |
@@ -20,6 +22,28 @@ All report figures in the Client portal section are sample data.
 "Talk to our team" opens `InquiryModal.vue`. Answers are saved to the shared form **Convergence Website** in Convergence Base (database.convergenceauto.ai) through its website-only endpoint `POST /api/public/website-inquiry` (`server/api/public/website-inquiry.ts` in `convergence-base`), keyed by each form field's key (`first_name`, `email`…). Each response becomes a record in that form's table, and any automation on "When a form is submitted" runs as usual. The endpoint accepts only this site's domains (and its Vercel previews). To add a field, add it to the form in Convergence Base, then to the modal with the same key.
 
 The consent text links to the privacy and SMS policies on the current www.convergenceauto.com; bring those pages over before the domain moves.
+
+## Analytics
+
+`app/analytics/tracker.js` (started by `app/plugins/analytics.client.ts`) records how people use the site and sends it in small batches to Convergence Base's `POST /api/public/website-events` (`server/api/public/website-events.ts` in `convergence-base`), which saves one row per event in Supabase's `public.website_events` and adds the visitor's country, region and city. The `public.website_sessions` view rolls events up to one row per visit. Both are queryable from Convergence Base Reports and Metabase.
+
+| Event | When |
+| --- | --- |
+| `page_view` | Each page load or route change, with the referrer |
+| `click` | Any link or button (text, section, `data-track` label) |
+| `phone_click` / `email_click` | `tel:` / `mailto:` links |
+| `outbound_click` / `file_download` | Links to other sites / to PDFs, docs, videos |
+| `form_start` / `form_submit` | First field focused / form submitted: which fields were filled, never their values |
+| `inquiry_submitted` | The "Talk to our team" form saved (its `dataLayer.push`) |
+| `scroll_depth` | 25, 50, 75, 90, 100% of the page |
+| `page_exit` | Leaving or hiding the page: engaged time and deepest scroll (can repeat if they come back; use the latest per `page_view_id`) |
+| `video_play` / `video_complete` | Product videos people start (not the muted autoplay intro) |
+
+Every event carries the visitor id (first-party, in `localStorage`, no cookies), session id and number, the session's source (UTM tags, ad click id, referrer, and a `channel`: paid_search, paid_social, organic_search, social, email, sms, campaign, referral, direct), the visitor's first touch, and browser/device details. A session ends after 30 minutes without activity or when someone arrives from a new campaign link.
+
+- **Custom events**: `useNuxtApp().$track('event_name', { detail: 'value' })`, `window.cvTrack(...)`, or `window.dataLayer.push({ event: 'event_name', ... })`. Names are snake_case. Add `data-track="label"` to an element to name its clicks.
+- **Leave yourself out**: open the site once with `?cv_optout=1` (per browser; `?cv_optout=0` undoes it). Worth doing on the team's own browsers.
+- **Local dev** only logs events to the console. Set `analyticsInDev: true` in `nuxt.config.ts` to send them (localhost is an allowed origin).
 
 ## Convergence UI
 
