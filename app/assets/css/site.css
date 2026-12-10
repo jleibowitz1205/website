@@ -137,3 +137,14 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
   .side-item{height:var(--side-row)}
   .side-sub a{height:var(--side-sub);line-height:var(--side-sub)}
 }
+
+/* Website scrollbars (the window's and every ScrollArea's): near-black and thinner than the library default.
+   Pure black would vanish on the black page, so the thumb uses the site's border color, lighter on hover.
+   The thumb is 3px wide (5px strip, 1px clear on each side). Firefox can't go thinner than its "thin" size,
+   so there only the color changes. Overrides the library's variables, so other apps keep the default. */
+.cv-scroll,html.cv-scroll-page,.cv-scroll--tone-nav,html.cv-scroll-page--tone-nav{
+  --cv-scroll-thumb:#2b2836;
+  --cv-scroll-thumb-hover:#4a4558;
+  --cv-scroll-size:5px
+}
+.cv-scroll::-webkit-scrollbar-thumb,html.cv-scroll-page::-webkit-scrollbar-thumb{border-width:1px}
