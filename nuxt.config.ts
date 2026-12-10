@@ -16,7 +16,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en', 'data-theme': 'dark' },
+      htmlAttrs: { lang: 'en', 'data-theme': 'dark', class: 'cv-scroll-page cv-scroll-page--tone-auto' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#000000' },

@@ -58,7 +58,7 @@ import { Button, Scorecard } from '@jleibowitz1205/ui-components'
 </template>
 ```
 
-Anything on the site that scrolls (the sidebar on short windows and in the phone menu, the campaign table, the video and inquiry dialogs) is a `ScrollArea` from the library, so every scrollbar is the branded one. Don't add a bare `overflow: auto`; wrap the content in `<ScrollArea>` instead.
+Anything on the site that scrolls (the sidebar on short windows and in the phone menu, the campaign table, the video and inquiry dialogs) is a `ScrollArea` from the library, so every scrollbar is the branded one. The browser window's own scrollbar gets the same look from `<ScrollArea page />` in `app/app.vue` (plus its class on `<html>` in `nuxt.config.ts`, so it shows on first paint). Don't add a bare `overflow: auto`; wrap the content in `<ScrollArea>` instead.
 
 The package is private, so installing needs `NPM_TOKEN` (a classic GitHub token with `read:packages`). On Vercel it's a team-shared environment variable linked to this project. Locally, set it in your shell before `npm install`. The `.npmrc` here reads it; never commit the token.
 
