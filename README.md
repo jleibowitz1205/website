@@ -37,7 +37,7 @@ The consent text links to the privacy and SMS policies on the current www.conver
 | `inquiry_submitted` | The "Talk to our team" form saved (its `dataLayer.push`) |
 | `scroll_depth` | 25, 50, 75, 90, 100% of the page |
 | `page_exit` | Leaving or hiding the page: engaged time and deepest scroll (can repeat if they come back; use the latest per `page_view_id`) |
-| `video_play` / `video_complete` | Product videos people start (not the muted autoplay intro) |
+| `video_play` / `video_complete` | Videos with player controls, i.e. the product videos (not the intro) |
 
 Every event carries the visitor id (first-party, in `localStorage`, no cookies), session id and number, the session's source (UTM tags, ad click id, referrer, and a `channel`: paid_search, paid_social, organic_search, social, email, sms, campaign, referral, direct), the visitor's first touch, and browser/device details. A session ends after 30 minutes without activity or when someone arrives from a new campaign link.
 

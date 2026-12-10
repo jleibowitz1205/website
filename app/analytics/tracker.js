@@ -8,9 +8,10 @@
 // Captured automatically: page_view, click (links and buttons), phone_click (tel:),
 // email_click (mailto:), outbound_click, file_download, form_start, form_submit (which
 // fields were filled, never their values), scroll_depth (25/50/75/90/100), page_exit
-// (engaged time, deepest scroll), video_play / video_complete (videos people start, not
-// the muted autoplay intro), and anything pushed to window.dataLayer with a snake_case
-// `event` (e.g. inquiry_submitted from the "Talk to our team" form).
+// (engaged time, deepest scroll), video_play / video_complete (videos with player
+// controls, i.e. the product videos, not the intro), and anything pushed to
+// window.dataLayer with a snake_case `event` (e.g. inquiry_submitted from the
+// "Talk to our team" form).
 // Custom events: window.cvTrack('name', { ...details }) or useNuxtApp().$track(...).
 //
 // Visitor id: first-party, in localStorage (no cookies). A session ends after 30 minutes
@@ -401,7 +402,8 @@ export function createTracker(options) {
 
   function onMedia(e) {
     const v = e.target
-    if (!(v instanceof HTMLVideoElement) || (v.autoplay && (v.muted || v.defaultMuted) && !v.controls)) return
+    // Only players people control (the product videos); the intro and background videos have no controls.
+    if (!(v instanceof HTMLVideoElement) || !v.controls) return
     const src = clip((v.currentSrc || v.src || '').split('/').pop(), 120)
     if (e.type === 'play' && !v.__cvPlayed) { v.__cvPlayed = true; track('video_play', { video: src }) }
     if (e.type === 'ended') { v.__cvPlayed = false; track('video_complete', { video: src, duration_s: Math.round(v.duration || 0) }) }
