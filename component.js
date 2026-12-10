@@ -2,6 +2,7 @@
 class Component extends DCLogic {
   componentDidMount() {
     this.p = 1;
+    this.introStart();
     this.spy();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
@@ -17,7 +18,59 @@ class Component extends DCLogic {
       this.count();
     }
   }
+  introStart() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onIntroKey = (e) => { if (e.key === 'Escape') this.introFly(); };
+    this.onIntroResize = () => this.setState({ vw: window.innerWidth });
+    if (reduce) { this.setState({ intro: 'done', go: true, landed: true }); return; }
+    if (window.innerHeight < 2400) document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', this.onIntroKey);
+    window.addEventListener('resize', this.onIntroResize);
+  }
+  introFly() {
+    if (this.flying) return;
+    this.flying = true;
+    this.setState({ flying: true });
+    const fly = () => {
+      const v = this.introVid, w = this.introWrap, t = this.thumbEl;
+      const done = () => this.introDone();
+      if (!v || !w || !t || !v.animate) { done(); return; }
+      try { v.pause(); v.currentTime = 0; } catch (e) {}
+      const a = v.getBoundingClientRect(), b = t.getBoundingClientRect();
+      const onScreen = b.width > 0 && b.top >= 0 && b.bottom <= window.innerHeight;
+      w.animate([{ backgroundColor: 'rgba(0,0,0,1)' }, { backgroundColor: 'rgba(0,0,0,0)' }], { duration: 700, easing: 'ease-out', fill: 'forwards' });
+      if (!onScreen) {
+        w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }).onfinish = done;
+        return;
+      }
+      const s = b.width / a.width;
+      v.animate([
+        { transform: 'none', borderRadius: '0px' },
+        { transform: 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + s + ')', borderRadius: (14 / s) + 'px ' + (14 / s) + 'px ' + (14 / s) + 'px ' + (4 / s) + 'px' }
+      ], { duration: 950, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).onfinish = done;
+    };
+    // the first message needs a moment to open up in the thread before the video lands in it
+    if (this.state && this.state.go) fly(); else { this.setState({ go: true }); setTimeout(fly, 650); }
+  }
+  introDone() {
+    this.flying = false;
+    document.documentElement.style.overflow = '';
+    document.removeEventListener('keydown', this.onIntroKey);
+    window.removeEventListener('resize', this.onIntroResize);
+    this.setState({ intro: 'done', landed: true, flying: false, go: true });
+  }
+  introReplay() {
+    if (this.flying) return;
+    this.introVid = null;
+    if (window.innerHeight < 2400) document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', this.onIntroKey);
+    window.addEventListener('resize', this.onIntroResize);
+    this.setState({ intro: 'play', landed: false, flying: false });
+  }
   componentWillUnmount() {
+    document.documentElement.style.overflow = '';
+    if (this.onIntroKey) document.removeEventListener('keydown', this.onIntroKey);
+    if (this.onIntroResize) window.removeEventListener('resize', this.onIntroResize);
     if (this.io) this.io.disconnect();
     if (this.spyIo) this.spyIo.disconnect();
     clearTimeout(this.lockT);
@@ -208,7 +261,44 @@ class Component extends DCLogic {
       close: () => closeNav(true),
       keys: (e) => { if (e.key === 'Escape') closeNav(true); }
     };
+    // ----- intro video -----
+    const st = this.state || {};
+    if (!this.introRefs) {
+      this.introRefs = true;
+      this.introWrapRef = (el) => { this.introWrap = el; };
+      this.thumbRef = (el) => { this.thumbEl = el; };
+      this.introVidRef = (el) => {
+        if (!el || el === this.introVid) return;
+        this.introVid = el;
+        el.addEventListener('timeupdate', () => {
+          // open the first message just before the video ends, so it is ready to receive it
+          if (!(this.state && this.state.go) && el.duration && el.currentTime > el.duration - 0.8) this.setState({ go: true });
+        });
+        el.addEventListener('ended', () => this.introFly());
+        const pr = el.play && el.play();
+        if (pr && pr.catch) pr.catch(() => this.introFly());   // autoplay refused: go straight to the phone
+      };
+    }
+    const reduceIntro = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ih = typeof window !== 'undefined' ? window.innerHeight : 900;
+    const iw = typeof window !== 'undefined' ? (document.documentElement.clientWidth || window.innerWidth) : 1440;
+    if (ih > 2400) ih = 900;   // design canvas: the frame is the whole page tall, so cover just the first screen
+    const vidW = Math.round(Math.min(iw, ih * 16 / 9)), vidH = Math.round(vidW * 9 / 16);
+    const soundOn = !!st.sound;
+    const intro = {
+      on: !reduceIntro && st.intro !== 'done', hideCtl: !!st.flying, yes: true,
+      h: ih, w: vidW, vh: vidH, muted: !soundOn,
+      go: (reduceIntro || st.go) ? 'go' : '',
+      thumb: (reduceIntro || st.landed) ? '' : 'is-landing',
+      wrapRef: this.introWrapRef, vidRef: this.introVidRef, thumbRef: this.thumbRef,
+      soundOn: soundOn ? 'true' : 'false', soundLabel: soundOn ? 'Sound on' : 'Sound off',
+      soundPath: soundOn ? 'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13' : 'M16 9l5 6M21 9l-5 6',
+      sound: () => { const on = !soundOn; if (this.introVid) this.introVid.muted = !on; this.setState({ sound: on }); },
+      skip: () => this.introFly(),
+      replay: () => this.introReplay()
+    };
     return {
+      intro: intro,
       nav: nav,
       rep: this.report(),
       vm: vm,
