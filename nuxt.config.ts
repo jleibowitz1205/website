@@ -38,6 +38,10 @@ export default defineNuxtConfig({
     public: {
       // Convergence Base endpoint that saves "Talk to our team" inquiries (website-only CORS)
       inquiryEndpoint: 'https://database.convergenceauto.ai/api/public/website-inquiry',
+      // Convergence Base endpoint that saves analytics events to Supabase (public.website_events).
+      // See app/analytics/tracker.js. Local dev only logs events unless analyticsInDev is true.
+      analyticsEndpoint: 'https://database.convergenceauto.ai/api/public/website-events',
+      analyticsInDev: false,
     },
   },
 
