@@ -8,4 +8,22 @@ Static site for convergenceauto.com (redesign, Direction A). No build step: open
 - `main.js` — starts the app and loads the journey Lottie (`assets/convergence-journey-dark.json`, played with `vendor/lottie.min.js`)
 - `assets/video/` — the four 30-second product overview videos
 
-Hosted with GitHub Pages from the `main` branch. All report figures in the Client portal section are sample data.
+All report figures in the Client portal section are sample data.
+
+## Hosting and workflow
+
+Hosted on Vercel (team: Convergence, project: `website`), deployed straight from this repo.
+
+| Branch | Where it shows up | Who can see it |
+| --- | --- | --- |
+| `main` | https://website.convergenceauto.ai (live site) | Everyone |
+| `staging` | https://website-git-staging-convergence10.vercel.app | Convergence Vercel team members only |
+| any other branch | its own `website-git-<branch>-convergence10.vercel.app` preview | Convergence Vercel team members only |
+
+1. Push edits to `staging` (or a feature branch). Vercel builds a preview link in about a minute.
+2. Review the preview in the browser.
+3. Merge into `main`. Vercel publishes it to the live site.
+
+Preview links are hidden from search engines automatically. To undo a bad release, use **Instant Rollback** on the deployment in the Vercel dashboard.
+
+convergenceauto.com will move to this project later; until then the live site is website.convergenceauto.ai.
