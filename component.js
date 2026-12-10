@@ -1,4 +1,20 @@
 /* Page logic: state, scroll-spy, counters, stepper, sample report and video modal. */
+// Intro videos, rotated one per visit (each with its opening frame as the thumbnail)
+const INTROS = [
+  { src: 'assets/video/intro.mp4', poster: 'assets/intro-poster.jpg', dur: '0:11' },
+  { src: 'assets/video/intro-car.mp4', poster: 'assets/intro-car-poster.jpg', dur: '0:10' },
+  { src: 'assets/video/intro-ferrari.mp4', poster: 'assets/intro-ferrari-poster.jpg', dur: '0:17' },
+  { src: 'assets/video/intro-lambo.mp4', poster: 'assets/intro-lambo-poster.jpg', dur: '0:14' },
+  { src: 'assets/video/intro-speedometer.mp4', poster: 'assets/intro-speedometer-poster.jpg', dur: '0:15' }
+];
+function pickIntro() {
+  try {
+    const last = parseInt(window.localStorage.getItem('cv-intro'), 10);
+    const next = isNaN(last) ? Math.floor(Math.random() * INTROS.length) : (last + 1) % INTROS.length;
+    window.localStorage.setItem('cv-intro', String(next));
+    return next;
+  } catch (e) { return Math.floor(Math.random() * INTROS.length); }
+}
 class Component extends DCLogic {
   componentDidMount() {
     this.p = 1;
@@ -275,8 +291,15 @@ class Component extends DCLogic {
           if (!(this.state && this.state.go) && el.duration && el.currentTime > el.duration - 0.8) this.setState({ go: true });
         });
         el.addEventListener('ended', () => this.introFly());
+        // Sound is on by default. Browsers refuse unmuted autoplay until the visitor has interacted with the site,
+        // so if that happens play muted and ask for a tap; only skip if even muted autoplay is refused.
         const pr = el.play && el.play();
-        if (pr && pr.catch) pr.catch(() => this.introFly());   // autoplay refused: go straight to the phone
+        if (pr && pr.catch) pr.catch(() => {
+          el.muted = true;
+          this.setState({ sound: false, askSound: true });
+          const p2 = el.play();
+          if (p2 && p2.catch) p2.catch(() => this.introFly());
+        });
       };
     }
     const reduceIntro = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -284,16 +307,20 @@ class Component extends DCLogic {
     const iw = typeof window !== 'undefined' ? (document.documentElement.clientWidth || window.innerWidth) : 1440;
     if (ih > 2400) ih = 900;   // design canvas: the frame is the whole page tall, so cover just the first screen
     const vidW = Math.round(Math.min(iw, ih * 16 / 9)), vidH = Math.round(vidW * 9 / 16);
-    const soundOn = !!st.sound;
+    if (this.introIdx === undefined) this.introIdx = typeof window !== 'undefined' ? pickIntro() : 0;
+    const clip = INTROS[this.introIdx];
+    const soundOn = st.sound !== false;
     const intro = {
       on: !reduceIntro && st.intro !== 'done', hideCtl: !!st.flying, yes: true,
       h: ih, w: vidW, vh: vidH, muted: !soundOn,
       go: (reduceIntro || st.go) ? 'go' : '',
       thumb: (reduceIntro || st.landed) ? '' : 'is-landing',
       wrapRef: this.introWrapRef, vidRef: this.introVidRef, thumbRef: this.thumbRef,
-      soundOn: soundOn ? 'true' : 'false', soundLabel: soundOn ? 'Sound on' : 'Sound off',
+      src: clip.src, poster: clip.poster, dur: clip.dur,
+      askCls: (!soundOn && st.askSound) ? 'is-ask' : '',
+      soundOn: soundOn ? 'true' : 'false', soundLabel: soundOn ? 'Sound on' : (st.askSound ? 'Tap for sound' : 'Sound off'),
       soundPath: soundOn ? 'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13' : 'M16 9l5 6M21 9l-5 6',
-      sound: () => { const on = !soundOn; if (this.introVid) this.introVid.muted = !on; this.setState({ sound: on }); },
+      sound: () => { const on = !soundOn; if (this.introVid) this.introVid.muted = !on; this.setState({ sound: on, askSound: false }); },
       skip: () => this.introFly(),
       replay: () => this.introReplay()
     };
