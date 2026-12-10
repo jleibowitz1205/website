@@ -1,11 +1,16 @@
 <script setup>
 // Homepage. The markup below was converted from the original page template; the logic lives in ~/logic/home.js.
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
+import { ScrollArea } from '@jleibowitz1205/ui-components'
 import { Component } from '~/logic/home.js'
 
 const comp = new Component()
 const v = computed(() => comp.renderVals())
 const mounted = computed(() => !!comp.state.mounted)
+
+// Every box that can scroll is a Convergence UI ScrollArea, so its scrollbar is the branded one.
+// The video dialog's focus hook needs the element, not the component; a stable function keeps Vue from re-running it each render.
+const vmBoxRef = (c) => v.value.vm.focus(c ? c.$el : null)
 
 // "Talk to our team" inquiry form (components/InquiryModal.vue)
 const inquiry = ref(false)
@@ -62,7 +67,7 @@ onBeforeUnmount(() => {
 <a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="margin-left: auto; flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none; white-space: nowrap;">Book a demo</a>
 </div>
 <aside id="site-nav" :class="`side ${v.nav.cls}`" aria-label="Site navigation" @keydown="v.nav.keys" style="flex: 1 1 256px; max-width: 100%; background: #000; color: #f4f2ee;">
-<div class="side-sticky" style="position: sticky; top: 0; display: flex; flex-direction: column; gap: var(--side-gap, 16px); padding: var(--side-pad, 16px) 12px; box-sizing: border-box;">
+<ScrollArea class="side-sticky" tone="nav" fade label="Site navigation" style="position: sticky; top: 0; display: flex; flex-direction: column; gap: var(--side-gap, 16px); padding: var(--side-pad, 16px) 12px; box-sizing: border-box;">
 <div style="display: flex; align-items: center; gap: 8px;"><a href="#top" @click="v.go.home" style="flex: 1; min-width: 0; display: flex; align-items: center; height: var(--side-logo, 40px); padding: 0 8px;"><img src="/assets/convergence-logo-white.png" alt="Convergence" style="height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left;"></a><button type="button" class="side-x" :ref="v.nav.xRef" aria-label="Close menu" @click="v.nav.close" style="flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav aria-label="Sections">
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;">
@@ -89,7 +94,7 @@ onBeforeUnmount(() => {
 <a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; height: var(--side-btn, 44px); border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none;">Book a demo</a>
 <span style="padding: 4px 12px 0; font-size: 12px; line-height: 16px; color: #aca7b8;">(410) 384-6518 · Mon–Fri 9–5 ET</span>
 </div>
-</div>
+</ScrollArea>
 </aside>
 <button type="button" :class="`nav-scrim ${v.nav.cls}`" aria-label="Close menu" tabIndex="-1" @click="v.nav.close" style="position: fixed; inset: 0; z-index: 65; border: 0; background: rgba(0,0,0,0.6); cursor: pointer;"></button>
 <main style="flex: 999 1 560px; min-width: 0;">
@@ -402,7 +407,7 @@ onBeforeUnmount(() => {
 </div>
 <div style="flex: 1.6 1 380px; min-width: 0; background: #1f1c28; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px;"><span style="font: 500 16px/24px Rubik, sans-serif;">Campaigns</span><span style="font-size: 12px; color: #8e889c;">{{ v.rep.count }} · click a column to sort</span></div>
-<div style="overflow-x: auto; flex: 1;">
+<ScrollArea direction="horizontal" fade label="Campaign table" style="flex: 1;">
 <div role="table" aria-label="Campaign results" style="min-width: 540px;">
 <div role="row" style="display: grid; grid-template-columns: minmax(120px, 2fr) repeat(5, minmax(50px, 1fr)); padding: 0 18px; background: #100e15; border-top: 1px solid #2b2836; border-bottom: 1px solid #2b2836;">
 <button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.name" @click="v.rep.sortBy.name" style="justify-content: flex-start;">Campaign<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.name }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.sent" @click="v.rep.sortBy.sent" style="justify-content: flex-end;">Sent<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.sent }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.replies" @click="v.rep.sortBy.replies" style="justify-content: flex-end;">Replies<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.replies }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.rate" @click="v.rep.sortBy.rate" style="justify-content: flex-end;">Reply rate<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.rate }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.appts" @click="v.rep.sortBy.appts" style="justify-content: flex-end;">Appts<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.appts }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.sold" @click="v.rep.sortBy.sold" style="justify-content: flex-end;">Sold<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.sold }}</span></button>
@@ -418,7 +423,7 @@ onBeforeUnmount(() => {
 </div>
 </template>
 </div>
-</div>
+</ScrollArea>
 <template v-if="v.rep.hasMore"><div style="padding: 10px 18px 14px;"><button type="button" class="rp-chip is-on" @click="v.rep.toggleMore">{{ v.rep.moreLabel }}</button></div></template>
 </div>
 </div>
@@ -470,7 +475,7 @@ onBeforeUnmount(() => {
 <template v-if="v.vm.show">
 <div class="vm-wrap" style="position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
 <button type="button" class="vm-scrim" aria-label="Close video" @click="v.vm.close" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.78); cursor: pointer;"></button>
-<div class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title" tabIndex="-1" :ref="v.vm.focus" @keydown="v.vm.keys" style="position: relative; width: 100%; max-width: 980px; max-height: 100%; overflow: auto; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.5); outline: none;">
+<ScrollArea class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title" tabindex="-1" :ref="vmBoxRef" @keydown="v.vm.keys" style="position: relative; width: 100%; max-width: 980px; max-height: 100%; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.5); outline: none;">
 <div style="display: flex; align-items: center; gap: 16px;">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">{{ v.vm.step }}</span>
@@ -486,7 +491,7 @@ onBeforeUnmount(() => {
 <button type="button" class="btn-neon vm-nav" @click="v.vm.next" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: 8px; border: 0; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; cursor: pointer;">{{ v.vm.nextName }}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </div>
-</div>
+</ScrollArea>
 </div>
 </template>
 </div>

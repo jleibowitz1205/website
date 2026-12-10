@@ -6,7 +6,7 @@
 // each form field's key. Fields come from Convergence UI, which in the dark theme
 // uses the same colors as the site.
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
-import { Checkbox, TextArea, TextField } from '@jleibowitz1205/ui-components'
+import { Checkbox, ScrollArea, TextArea, TextField } from '@jleibowitz1205/ui-components'
 
 const props = defineProps({ modelValue: { type: Boolean, default: false } })
 const emit = defineEmits(['update:modelValue'])
@@ -24,7 +24,8 @@ const honeypot = ref('') // left empty by people; bots fill it in
 const errors = reactive({})
 const status = ref('idle') // idle | sending | sent
 const serverError = ref('')
-const box = ref(null)
+const boxCmp = ref(null)
+const box = computed(() => boxCmp.value?.$el ?? null)
 let restoreFocus = null
 
 const digits = (s) => String(s || '').replace(/\D/g, '')
@@ -123,7 +124,7 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <div v-if="modelValue" class="vm-wrap inq-wrap">
       <button type="button" class="vm-scrim inq-scrim" aria-label="Close" tabindex="-1" @click="close" />
-      <div ref="box" class="vm-box inq-box" role="dialog" aria-modal="true" aria-labelledby="inq-title" tabindex="-1">
+      <ScrollArea ref="boxCmp" class="vm-box inq-box" role="dialog" aria-modal="true" aria-labelledby="inq-title" tabindex="-1">
         <div class="inq-head">
           <div class="inq-titles">
             <span class="inq-over">Talk to our team</span>
@@ -178,7 +179,7 @@ onBeforeUnmount(() => {
             <span class="inq-note">Prefer the phone? <a href="tel:+14103846518">(410) 384-6518</a></span>
           </div>
         </form>
-      </div>
+      </ScrollArea>
     </div>
   </Teleport>
 </template>
@@ -186,7 +187,7 @@ onBeforeUnmount(() => {
 <style>
 .inq-wrap { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
 .inq-scrim { position: absolute; inset: 0; border: 0; background: rgba(0, 0, 0, 0.78); cursor: pointer; }
-.inq-box { position: relative; width: 100%; max-width: 640px; max-height: 100%; overflow: auto; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.5); color: #f4f2ee; outline: none; }
+.inq-box { position: relative; width: 100%; max-width: 640px; max-height: 100%; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.5); color: #f4f2ee; outline: none; }
 .inq-head { display: flex; align-items: flex-start; gap: 16px; }
 .inq-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .inq-over { font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c; }
