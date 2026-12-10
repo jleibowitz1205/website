@@ -77,11 +77,14 @@ class Component extends DCLogic {
   }
   introReplay() {
     if (this.flying) return;
+    // the page keeps the same player elements, so clear the finished fade / shrink animations or it replays invisibly
+    [this.introWrap, this.introVid].forEach((el) => { if (el && el.getAnimations) el.getAnimations().forEach((an) => an.cancel()); });
+    if (this.introVid) { try { this.introVid.currentTime = 0; this.introVid.muted = false; } catch (e) {} }
     this.introVid = null;
     if (window.innerHeight < 2400) document.documentElement.style.overflow = 'hidden';
     document.addEventListener('keydown', this.onIntroKey);
     window.addEventListener('resize', this.onIntroResize);
-    this.setState({ intro: 'play', landed: false, flying: false });
+    this.setState({ intro: 'play', landed: false, flying: false, sound: true, askSound: false });
   }
   componentWillUnmount() {
     document.documentElement.style.overflow = '';
