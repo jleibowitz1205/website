@@ -78,7 +78,8 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 .live{animation:live 1.8s ease-out infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(128,229,92,.7)}70%,100%{box-shadow:0 0 0 8px rgba(128,229,92,0)}}
 @media (prefers-reduced-motion:reduce){.live{animation:none}.stat{transition:none}}
-.m{flex-shrink:0;overflow:hidden;max-height:0;opacity:0;animation:24s ease-out infinite}
+/* Longhand on purpose: the build minifier mangles an `animation` shorthand that has no name (the name comes from .go .cN) */
+.m{flex-shrink:0;overflow:hidden;max-height:0;opacity:0;animation-duration:24s;animation-timing-function:ease-out;animation-iteration-count:infinite}
 .m>*{margin-top:10px!important}
 /* the conversation starts once the intro video lands in the phone (.go) */
 .go .c0{animation-name:c0}.go .c1{animation-name:c1}.go .c2{animation-name:c2}.go .c3{animation-name:c3}.go .c4{animation-name:c4}.go .c5{animation-name:c5}.go .c6{animation-name:c6}.go .c7{animation-name:c7}.go .c8{animation-name:c8}.go .c9{animation-name:c9}.go .c10{animation-name:c10}.go .c11{animation-name:c11}.go .c12{animation-name:c12}
