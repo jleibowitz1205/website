@@ -1,0 +1,39 @@
+// Convergence website (Nuxt). Every page is pre-rendered to plain HTML at build time (`npm run generate`),
+// so Google reads the full content and Vercel serves static files.
+export default defineNuxtConfig({
+  compatibilityDate: '2026-12-01',
+  ssr: true,
+  devtools: { enabled: false },
+
+  css: [
+    // Convergence UI brand tokens (--primary, --surface, --space-4 ...). Dark theme matches the site.
+    // When a page starts using <cv-*> components, also add '@jleibowitz1205/ui-components/styles.css' here
+    // and import the components it uses from '@jleibowitz1205/ui-components' (only those get bundled).
+    '@jleibowitz1205/ui-components/tokens.css',
+    '~/assets/css/site.css',
+  ],
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en', 'data-theme': 'dark' },
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#000000' },
+      ],
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Rubik:wght@500;600;700&display=swap' },
+      ],
+      // Without JavaScript the intro never plays, so don't cover the page.
+      noscript: [{ innerHTML: '<style>.intro-cover{display:none}</style>' }],
+    },
+  },
+
+  nitro: {
+    prerender: { routes: ['/'], crawlLinks: true },
+  },
+})

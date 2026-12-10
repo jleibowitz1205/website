@@ -1,14 +1,42 @@
 # Convergence website
 
-Static site for convergenceauto.com (redesign, Direction A). No build step: open `index.html` or serve the folder.
+The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt.com). Every page is pre-rendered to plain HTML at build time, so search engines read the full content and Vercel serves static files.
 
-- `index.html` — page template (inside `#tpl`) and styles
-- `component.js` — page logic: scroll-spy nav, metric counters, "How it works" stepper, sample TrafficGauge report, product video modal
-- `runtime.js` — small renderer that fills the template and patches the DOM (uses `vendor/morphdom.min.js`)
-- `main.js` — starts the app and loads the journey Lottie (`assets/convergence-journey-dark.json`, played with `vendor/lottie.min.js`)
-- `assets/video/` — the four 30-second product overview videos
+| Path | What |
+| --- | --- |
+| `app/pages/index.vue` | The homepage: markup, page titles and social tags, and the journey animation |
+| `app/logic/home.js` | Page logic: scroll-spy nav, metric counters, "How it works" stepper, intro video, sample TrafficGauge report, product video modal |
+| `app/logic/dclogic.js` | Small base class that makes the page logic's `setState()` reactive |
+| `app/assets/css/site.css` | Homepage styles |
+| `public/` | Files served as-is: logo, intro and product videos, the journey Lottie, favicons, `robots.txt`, `sitemap.xml` |
+| `nuxt.config.ts` | Site-wide head (fonts, favicons, dark theme), Convergence UI tokens, pre-rendering |
+| `vercel.json` | Build settings and the no-index rule for the temporary domains |
 
 All report figures in the Client portal section are sample data.
+
+## Convergence UI
+
+The shared component library [`@jleibowitz1205/ui-components`](https://github.com/jleibowitz1205/UI-Components) is installed, and its brand tokens are loaded (`--primary`, `--surface`, `--space-4` ...) with the dark theme. To use a component on a page, import just that component (only imported components end up in the download) and add the component styles in `nuxt.config.ts`:
+
+```vue
+<script setup>
+import { Button, Scorecard } from '@jleibowitz1205/ui-components'
+</script>
+<template>
+  <Button variant="primary">Book a demo</Button>
+</template>
+```
+
+The package is private, so installing needs `NPM_TOKEN` (a classic GitHub token with `read:packages`). On Vercel it's a team-shared environment variable linked to this project. Locally, set it in your shell before `npm install`. The `.npmrc` here reads it; never commit the token.
+
+## Working on it
+
+```
+export NPM_TOKEN=...     # read:packages token
+npm install
+npm run dev              # local site with live reload
+npm run generate         # pre-render into .output/public (what Vercel deploys)
+```
 
 ## Hosting and workflow
 
@@ -24,10 +52,10 @@ Hosted on Vercel (team: Convergence, project: `website`), deployed straight from
 2. Review the preview in the browser.
 3. Merge into `main`. Vercel publishes it to the live site.
 
-Preview links are hidden from search engines automatically. To undo a bad release, use **Instant Rollback** on the deployment in the Vercel dashboard.
+To undo a bad release, use **Instant Rollback** on the deployment in the Vercel dashboard.
 
 convergenceauto.com will move to this project later; until then the live site is website.convergenceauto.ai.
 
 ## Search engines
 
-`vercel.json` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai and every `*.vercel.app` address, so nothing is indexed before the move. The rule matches by host name, so once convergenceauto.com is added to the project it is indexable with no further change. Don't add a `robots.txt` that blocks crawling: Google has to be able to fetch a page to see its noindex header.
+`vercel.json` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai and every `*.vercel.app` address, so nothing is indexed before the move. The rule matches by host name, so once convergenceauto.com is added to the project it is indexable with no further change. The page's canonical tag, `robots.txt` and `sitemap.xml` already point at convergenceauto.com. Don't make `robots.txt` block crawling: Google has to be able to fetch a page to see its noindex header.

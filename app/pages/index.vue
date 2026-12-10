@@ -1,169 +1,79 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Convergence | Automotive direct messaging for dealerships</title>
-<meta name="description" content="Convergence turns your DMS and CRM data into personal texts and emails that bring sales and service customers back, answered by our own BDC and booked straight into your CRM and service scheduler.">
-<meta property="og:title" content="Convergence | Automotive direct messaging">
-<meta property="og:description" content="Your data is the fuel. We're the engine. Pipelines, Profiles, TouchPoints and TrafficGauge: one customer journey.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600&amp;family=Rubik:wght@500;600;700&amp;display=swap">
-<style>
-body{margin:0;background:#000}
-a{color:#5e10bc}a:hover{color:#4b0c98}
-.wrap{max-width:none;margin:0;padding:0 clamp(24px,3.5vw,64px);box-sizing:border-box}
-@media (max-width:720px){.wrap{padding:0 20px}}
-.hw-track{transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.hw-tab{color:#8e889c;transition:color .2s}.hw-tab:hover{color:#f4f2ee}.hw-tab.is-on{color:#f4f2ee}
-.hw-bar>span{width:0;transition:width .5s ease}.hw-tab.is-on .hw-bar>span,.hw-tab.is-done .hw-bar>span{width:100%}.hw-tab.is-done .hw-bar>span{opacity:.45}
-.hw-tab:focus-visible,.hw-nav:focus-visible{outline:2px solid #80e55c;outline-offset:4px;border-radius:8px}
-.hw-anim{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}.hw-slide.is-on .hw-anim{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rp-bar{transition:none}}
-.rp-select{height:36px;padding:0 32px 0 12px;border-radius:8px;border:1px solid #6f697e;background:#000;color:#f4f2ee;font:500 14px Inter,sans-serif;appearance:none;cursor:pointer}
-.rp-seg{height:30px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#aca7b8;font:500 13px Inter,sans-serif;cursor:pointer}.rp-seg.is-on{background:#5e10bc;color:#fff}.rp-seg{transition:background-color .15s,color .15s}.rp-seg:not(.is-on):hover{color:#f4f2ee;background:#24212e}.rp-seg.is-on:hover{background:#7e54d9}
-.rp-chip{height:32px;padding:0 14px;border-radius:9999px;border:1px dashed #6f697e;background:transparent;color:#aca7b8;font:500 13px Inter,sans-serif;cursor:pointer}.rp-chip.is-on{border-style:solid;border-color:#9466f0;background:#231b38;color:#d4c9f4}.rp-chip{transition:border-color .15s,background-color .15s,color .15s}.rp-chip:hover{color:#f4f2ee;border-color:#d4c9f4}.rp-chip.is-on:hover{background:#2d2347}
-.rp-th{display:flex;align-items:center;gap:4px;height:40px;padding:0 6px;border:0;background:transparent;color:#aca7b8;font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;cursor:pointer}.rp-th:hover{color:#f4f2ee}
-.rp-row:hover{background:#24212e}.rp-pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;border:2px solid #1f1c28;box-sizing:content-box}.rp-pt:hover{transform:scale(1.4)}.rp-pt:hover .rp-tip{opacity:1}
-.rp-bar{position:relative;transition:height .45s cubic-bezier(.22,1,.36,1),filter .15s}.rp-bar:hover{filter:brightness(1.2)}
-.rp-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);padding:2px 6px;border-radius:4px;background:#f4f2ee;color:#000;font:600 11px Inter,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}.rp-bar:hover .rp-tip{opacity:1}
-.rp-select:focus-visible,.rp-seg:focus-visible,.rp-chip:focus-visible,.rp-th:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.vm-box,.vm-scrim{animation:none}}
-.spot{transition:box-shadow .2s,background .2s}.spot:hover{background:rgba(128,229,92,.06)!important;box-shadow:inset 0 0 0 2px rgba(128,229,92,.55)}.spot:focus-visible{outline:2px solid #80e55c;outline-offset:-2px}
-.vm-box{animation:vmIn .28s cubic-bezier(.22,1,.36,1) both}@keyframes vmIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-.vm-scrim{animation:vmFade .2s ease both}@keyframes vmFade{from{opacity:0}to{opacity:1}}
-.vm-x{transition:background-color .18s,border-color .18s,transform .18s}.vm-x:hover{background:#1f1c28!important;border-color:#d4c9f4!important;transform:rotate(90deg)}.vm-x:focus-visible,.vm-nav:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.hw-track,.hw-anim,.hw-bar>span{transition:none!important}}
-@media (max-width:640px){.hw-slide{padding:24px!important}}
-html{scroll-behavior:smooth}section[id],footer[id],article[id]{scroll-margin-top:0}
-.side-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;box-sizing:border-box;border-radius:8px;color:#aca7b8;font:500 14px/20px Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background .12s,color .12s}
-.side-item:hover,.side-sub a:hover{background:#1c1a22;color:#f4f2ee}
-.side-item.is-active,.side-sub a.is-active{background:#5e10bc;color:#fff}.side-item.is-parent{color:#f4f2ee}
-.side-sub a{display:block;height:34px;padding:0 12px;border-radius:6px;color:#aca7b8;font:400 14px/34px Inter,sans-serif;text-decoration:none}.side-sub a.is-active{font-weight:500}
-.side-item:focus-visible,.side-sub a:focus-visible{outline:2px solid #80e55c;outline-offset:-2px}
-/* App shell: full-height sidebar on desktop, top bar + slide-in drawer below 1024px */
-.side{border-right:1px solid #1c1a22}
-.side-foot{margin-top:auto}
-@media (min-width:1024px){.side-sticky{min-height:100vh;max-height:100vh;overflow-y:auto}}
-.mbar,.nav-scrim,.side-x,.prod-btns{display:none}
-.mbar-btn:hover,.side-x:hover{background:#1c1a22!important}.mbar-btn:focus-visible,.side-x:focus-visible,.prod-btn:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
-.prod-btn{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border:1px solid #2b2836;border-radius:10px;background:#16141c;color:#f4f2ee;font:600 14px/20px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}.prod-btn:hover{border-color:#7e54d9;background:#1c1a22}
-@media (max-width:1023px){
-.mbar{display:flex}.side-x{display:flex}
-.side{position:fixed;top:0;left:0;bottom:0;z-index:70;width:min(300px,86vw);max-width:none!important;flex:none!important;overflow-y:auto;overscroll-behavior:contain;border-right:1px solid #2b2836;transform:translateX(-100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s}
-.side.is-open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.22,1,.36,1)}
-.side-sticky{position:static!important;min-height:100%}
-.nav-scrim.is-open{display:block}
-section[id],footer[id]{scroll-margin-top:60px}
-.prod-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media (max-width:1199px) and (min-width:1024px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media (max-width:640px){
-main h2{font-size:32px!important;line-height:38px!important}
-main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bottom:64px!important}
-#top{padding:40px 0 56px!important}
-#contact>.wrap{padding-top:56px!important;padding-bottom:56px!important}
-.prod-btns{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hw-tab{flex-basis:130px!important}
-.stat-grid{gap:12px!important}.stat{padding:16px!important;gap:10px!important}.stat-num{font-size:28px!important;line-height:32px!important}
-.rp-body{padding:12px!important}.rp-bar-top{padding:14px!important}
-}
-@media (max-width:400px){.prod-btn{padding:0 10px;gap:8px;font-size:13px}}
-.soc{transition:background .15s,color .15s,transform .15s}.soc:hover{background:#80e55c!important;color:#000!important;transform:translateY(-1px)}.soc:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
-/* Buttons: brand-shade swap + slight lift and glow on hover */
-.btn-neon,.btn-electric,.btn-ghost{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
-.btn-neon:hover{background:#adf792!important;border-color:#adf792!important;box-shadow:0 6px 20px rgba(128,229,92,.3);transform:translateY(-1px)}
-.btn-electric:hover{background:#7e54d9!important;box-shadow:0 6px 22px rgba(126,84,217,.45);transform:translateY(-1px)}
-.btn-ghost:hover{border-color:#d4c9f4!important;background:rgba(212,201,244,.08)!important;box-shadow:0 6px 18px rgba(0,0,0,.45);transform:translateY(-1px)}
-.btn-neon:active,.btn-electric:active,.btn-ghost:active{transform:translateY(0);box-shadow:none}
-.btn-neon svg,.btn-electric svg,.btn-ghost svg{transition:transform .18s ease}
-.btn-electric:hover svg,a.btn-ghost:hover svg,.vm-nav.btn-neon:hover svg{transform:translateX(3px)}
-.btn-neon:focus-visible,.btn-electric:focus-visible,.btn-ghost:focus-visible{outline:2px solid #80e55c;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.side{transition:none!important}.btn-neon,.btn-electric,.btn-ghost,.vm-x,.btn-neon svg,.btn-electric svg,.btn-ghost svg{transition:none!important;transform:none!important}}
-@media (max-width:640px){.vm-wrap{padding:12px!important}.vm-box{padding:16px!important}}
-@media (max-height:600px){.vm-wrap{padding:8px!important}.vm-box{padding:12px 16px!important;gap:10px!important}.vm-video{width:auto!important;max-width:100%;max-height:calc(100vh - 150px);align-self:center}#vm-title{font-size:20px!important;line-height:26px!important}}
-.thread{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 32px);mask-image:linear-gradient(to bottom,transparent 0,#000 32px)}
-.stat{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.stat:hover{transform:translateY(-4px);border-color:#7e54d9!important;box-shadow:0 16px 40px rgba(0,0,0,.6)}
-.live{animation:live 1.8s ease-out infinite}
-@keyframes live{0%{box-shadow:0 0 0 0 rgba(128,229,92,.7)}70%,100%{box-shadow:0 0 0 8px rgba(128,229,92,0)}}
-@media (prefers-reduced-motion:reduce){.live{animation:none}.stat{transition:none}}
-.m{flex-shrink:0;overflow:hidden;max-height:0;opacity:0;animation:24s ease-out infinite}
-.m>*{margin-top:10px!important}
-/* the conversation starts once the intro video lands in the phone (.go) */
-.go .c0{animation-name:c0}.go .c1{animation-name:c1}.go .c2{animation-name:c2}.go .c3{animation-name:c3}.go .c4{animation-name:c4}.go .c5{animation-name:c5}.go .c6{animation-name:c6}.go .c7{animation-name:c7}.go .c8{animation-name:c8}.go .c9{animation-name:c9}.go .c10{animation-name:c10}.go .c11{animation-name:c11}.go .c12{animation-name:c12}
-@keyframes c0{0%{max-height:0;opacity:0}2.5%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c1{0%,9.17%{max-height:0;opacity:0}11.67%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c2{0%,17.5%{max-height:0;opacity:0}20.0%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c3{0%,22.92%{max-height:0;opacity:0}25.42%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c4{0%,28.75%{max-height:0;opacity:0}31.25%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c5{0%,37.08%{max-height:0;opacity:0}39.58%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c6{0%,40.0%{max-height:0;opacity:0}42.5%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c7{0%,45.0%{max-height:0;opacity:0}47.5%,50.42%{max-height:60px;opacity:1}51.67%,100%{max-height:0;opacity:0}}
-@keyframes c8{0%,50.83%{max-height:0;opacity:0}53.33%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c9{0%,57.92%{max-height:0;opacity:0}60.42%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c10{0%,62.08%{max-height:0;opacity:0}64.58%,67.5%{max-height:60px;opacity:1}68.75%,100%{max-height:0;opacity:0}}
-@keyframes c11{0%,67.92%{max-height:0;opacity:0}70.42%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-@keyframes c12{0%,72.92%{max-height:0;opacity:0}75.42%,92.92%{max-height:220px;opacity:1}97.92%,100%{max-height:220px;opacity:0}}
-.chip{opacity:0}.go .chip{animation:chip 24s ease-out infinite}
-@keyframes chip{0%,77.08%{opacity:0;transform:translateY(8px)}79.58%,92.92%{opacity:1;transform:none}97.92%,100%{opacity:0}}
-/* Intro video: plays full screen on arrival, then shrinks into the phone as the first message */
-.intro{position:fixed;left:0;top:0;width:100%;z-index:200;display:flex;align-items:center;justify-content:center;background:#000}
-.intro video{display:block;background:#000;transform-origin:0 0}.intro [hidden]{display:none!important}
-.intro-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(244,242,238,.35);background:rgba(0,0,0,.55);color:#f4f2ee;font:600 13px/18px Inter,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .18s,border-color .18s,transform .18s}
-.intro-btn.is-ask{background:#80e55c;border-color:#80e55c;color:#000;animation:askPulse 1.6s ease-in-out infinite}@keyframes askPulse{0%,100%{box-shadow:0 0 0 0 rgba(128,229,92,.6)}50%{box-shadow:0 0 0 8px rgba(128,229,92,0)}}
-.intro-btn:hover{background:rgba(94,16,188,.85);border-color:#7e54d9;transform:translateY(-1px)}.intro-btn:focus-visible{outline:2px solid #80e55c;outline-offset:3px}
-.vmsg{transition:transform .18s}.vmsg:hover{transform:scale(1.02)}.vmsg:focus-visible{outline:2px solid #80e55c;outline-offset:3px}
-.vmsg.is-landing{visibility:hidden}
-.dot{animation:dot 1s ease-in-out infinite}.dot+.dot{animation-delay:.15s}.dot+.dot+.dot{animation-delay:.3s}
-@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
-@media (prefers-reduced-motion:reduce){.phone .m,.phone .chip,.dot{animation:none!important;max-height:none!important;opacity:1!important}.tdots{display:none}}
-</style>
-</head>
-<body>
-<div id="app"></div>
-<noscript><p style="color:#f4f2ee;font-family:Inter,sans-serif;padding:40px">This site needs JavaScript. Call Convergence at (410) 384-6518.</p></noscript>
-<script type="text/x-template" id="tpl">
+<script setup>
+// Homepage. The markup below was converted from the original page template; the logic lives in ~/logic/home.js.
+import { computed, onMounted, onBeforeUnmount } from 'vue'
+import { Component } from '~/logic/home.js'
+
+const comp = new Component()
+const v = computed(() => comp.renderVals())
+const mounted = computed(() => !!comp.state.mounted)
+
+useSeoMeta({
+  title: 'Convergence | Automotive direct messaging for dealerships',
+  description: 'Convergence turns your DMS and CRM data into personal texts and emails that bring sales and service customers back, answered by our own BDC and booked straight into your CRM and service scheduler.',
+  ogTitle: 'Convergence | Automotive direct messaging',
+  ogDescription: "Your data is the fuel. We're the engine. Pipelines, Profiles, TouchPoints and TrafficGauge: one customer journey.",
+  ogType: 'website',
+  ogUrl: 'https://convergenceauto.com/',
+  ogSiteName: 'Convergence',
+  twitterCard: 'summary',
+})
+useHead({ link: [{ rel: 'canonical', href: 'https://convergenceauto.com/' }] })
+
+let anim = null
+onMounted(async () => {
+  comp.setState({ mounted: true })
+  comp.componentDidMount()
+  // Journey animation (Lottie), loaded only in the browser
+  const el = document.getElementById('journey-lottie')
+  if (!el) return
+  const { default: lottie } = await import('lottie-web/build/player/lottie_light')
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: !reduce, autoplay: !reduce, path: '/assets/convergence-journey-dark.json' })
+  if (reduce) anim.addEventListener('DOMLoaded', () => anim.goToAndStop(395, true))
+})
+onBeforeUnmount(() => {
+  comp.componentWillUnmount()
+  anim?.destroy()
+})
+</script>
+
+<template>
+<div v-if="!mounted" class="intro-cover" aria-hidden="true"></div>
 <div style="width: 100%; display: flex; flex-wrap: wrap; align-items: stretch; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #f4f2ee; background: #000;">
-<sc-if value="{{intro.on}}">
-<div class="intro" ref="{{intro.wrapRef}}" role="dialog" aria-label="Convergence intro video" style="height: {{intro.h}}px;">
-<video ref="{{intro.vidRef}}" src="{{intro.src}}" poster="{{intro.poster}}" autoPlay="{{intro.yes}}" muted="{{intro.muted}}" playsInline="{{intro.yes}}" preload="auto" style="width: {{intro.w}}px; height: {{intro.vh}}px;"></video>
-<div hidden="{{intro.hideCtl}}" style="position: absolute; right: 24px; bottom: 24px; display: flex; gap: 8px;">
-<button type="button" class="intro-btn {{intro.askCls}}" onClick="{{intro.sound}}" aria-pressed="{{intro.soundOn}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="{{intro.soundPath}}"/></svg>{{intro.soundLabel}}</button>
-<button type="button" class="intro-btn" onClick="{{intro.skip}}">Skip intro<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<template v-if="v.intro.on">
+<div class="intro" :ref="v.intro.wrapRef" role="dialog" aria-label="Convergence intro video" :style="`height: ${v.intro.h}px;`">
+<video :ref="v.intro.vidRef" :src="v.intro.src" :poster="v.intro.poster" :autoplay="v.intro.yes" :muted="v.intro.muted" :playsinline="v.intro.yes" preload="auto" :style="`width: ${v.intro.w}px; height: ${v.intro.vh}px;`"></video>
+<div :hidden="v.intro.hideCtl" style="position: absolute; right: 24px; bottom: 24px; display: flex; gap: 8px;">
+<button type="button" :class="`intro-btn ${v.intro.askCls}`" @click="v.intro.sound" :aria-pressed="v.intro.soundOn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path :d="v.intro.soundPath"/></svg>{{ v.intro.soundLabel }}</button>
+<button type="button" class="intro-btn" @click="v.intro.skip">Skip intro<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </div>
-</sc-if>
+</template>
 <div class="mbar" style="position: sticky; top: 0; z-index: 60; flex: 1 1 100%; align-items: center; gap: 8px; height: 60px; padding: 0 16px 0 8px; box-sizing: border-box; background: rgba(0,0,0,0.92); border-bottom: 1px solid #1c1a22; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);">
-<button type="button" class="mbar-btn" ref="{{nav.btnRef}}" aria-label="Open menu" aria-expanded="{{nav.exp}}" aria-controls="site-nav" onClick="{{nav.toggle}}" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a href="#top" onClick="{{go.home}}" style="display: flex; align-items: center; min-width: 0;"><img src="assets/convergence-logo-white.png" alt="Convergence" style="height: 22px; width: auto; max-width: 100%;"></a>
+<button type="button" class="mbar-btn" :ref="v.nav.btnRef" aria-label="Open menu" :aria-expanded="v.nav.exp" aria-controls="site-nav" @click="v.nav.toggle" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a href="#top" @click="v.go.home" style="display: flex; align-items: center; min-width: 0;"><img src="/assets/convergence-logo-white.png" alt="Convergence" style="height: 22px; width: auto; max-width: 100%;"></a>
 <a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="margin-left: auto; flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none; white-space: nowrap;">Book a demo</a>
 </div>
-<aside id="site-nav" class="side {{nav.cls}}" aria-label="Site navigation" onKeyDown="{{nav.keys}}" style="flex: 1 1 256px; max-width: 100%; background: #000; color: #f4f2ee;">
+<aside id="site-nav" :class="`side ${v.nav.cls}`" aria-label="Site navigation" @keydown="v.nav.keys" style="flex: 1 1 256px; max-width: 100%; background: #000; color: #f4f2ee;">
 <div class="side-sticky" style="position: sticky; top: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 12px; box-sizing: border-box;">
-<div style="display: flex; align-items: center; gap: 8px;"><a href="#top" onClick="{{go.home}}" style="flex: 1; min-width: 0; display: flex; align-items: center; height: 40px; padding: 0 8px;"><img src="assets/convergence-logo-white.png" alt="Convergence" style="height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left;"></a><button type="button" class="side-x" ref="{{nav.xRef}}" aria-label="Close menu" onClick="{{nav.close}}" style="flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="display: flex; align-items: center; gap: 8px;"><a href="#top" @click="v.go.home" style="flex: 1; min-width: 0; display: flex; align-items: center; height: 40px; padding: 0 8px;"><img src="/assets/convergence-logo-white.png" alt="Convergence" style="height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left;"></a><button type="button" class="side-x" :ref="v.nav.xRef" aria-label="Close menu" @click="v.nav.close" style="flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav aria-label="Sections">
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;">
-<li><a class="side-item {{act.home}}" href="#top" onClick="{{go.home}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Home</span></a></li>
-<li><a class="side-item {{act.metrics}}" href="#metrics" onClick="{{go.metrics}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">By the numbers</span></a></li>
-<li><a class="side-item {{act.platform}}" href="#platform" onClick="{{go.platform}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Platform</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M6 9l6 6 6-6"/></svg></a></li>
+<li><a :class="`side-item ${v.act.home}`" href="#top" @click="v.go.home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Home</span></a></li>
+<li><a :class="`side-item ${v.act.metrics}`" href="#metrics" @click="v.go.metrics"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">By the numbers</span></a></li>
+<li><a :class="`side-item ${v.act.platform}`" href="#platform" @click="v.go.platform"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Platform</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M6 9l6 6 6-6"/></svg></a></li>
 <li><ul class="side-sub" style="list-style: none; margin: 2px 0 4px; padding: 0 0 0 32px; display: flex; flex-direction: column; gap: 2px;">
-<li><a class="{{act.pipelines}}" href="#platform" onClick="{{vm.open.pipelines}}" style="display: flex; align-items: center; justify-content: space-between;">Pipelines<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
-<li><a class="{{act.profiles}}" href="#platform" onClick="{{vm.open.profiles}}" style="display: flex; align-items: center; justify-content: space-between;">Profiles<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
-<li><a class="{{act.touchpoints}}" href="#platform" onClick="{{vm.open.touchpoints}}" style="display: flex; align-items: center; justify-content: space-between;">TouchPoints<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
-<li><a class="{{act.trafficgauge}}" href="#platform" onClick="{{vm.open.trafficgauge}}" style="display: flex; align-items: center; justify-content: space-between;">TrafficGauge<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a :class="v.act.pipelines" href="#platform" @click="v.vm.open.pipelines" style="display: flex; align-items: center; justify-content: space-between;">Pipelines<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a :class="v.act.profiles" href="#platform" @click="v.vm.open.profiles" style="display: flex; align-items: center; justify-content: space-between;">Profiles<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a :class="v.act.touchpoints" href="#platform" @click="v.vm.open.touchpoints" style="display: flex; align-items: center; justify-content: space-between;">TouchPoints<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a :class="v.act.trafficgauge" href="#platform" @click="v.vm.open.trafficgauge" style="display: flex; align-items: center; justify-content: space-between;">TrafficGauge<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
 </ul></li>
-<li><a class="side-item {{act.how}}" href="#how" onClick="{{go.how}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">How it works</span></a></li>
-<li><a class="side-item {{act.winback}}" href="#winback" onClick="{{go.winback}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Re-engagement</span></a></li>
-<li><a class="side-item {{act.portal}}" href="#portal" onClick="{{go.portal}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Client portal</span></a></li>
+<li><a :class="`side-item ${v.act.how}`" href="#how" @click="v.go.how"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">How it works</span></a></li>
+<li><a :class="`side-item ${v.act.winback}`" href="#winback" @click="v.go.winback"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Re-engagement</span></a></li>
+<li><a :class="`side-item ${v.act.portal}`" href="#portal" @click="v.go.portal"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Client portal</span></a></li>
 <li style="padding: 16px 12px 4px; font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Company</li>
-<li><a class="side-item {{act.contact}}" href="#contact" onClick="{{go.contact}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Contact</span></a></li>
-<li><a class="side-item {{act.about}}" href="#about" onClick="{{go.about}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h16"/><path d="M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">About</span></a></li>
+<li><a :class="`side-item ${v.act.contact}`" href="#contact" @click="v.go.contact"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Contact</span></a></li>
+<li><a :class="`side-item ${v.act.about}`" href="#about" @click="v.go.about"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h16"/><path d="M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">About</span></a></li>
 <li><a class="side-item" href="https://portal.convergenceauto.com" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span style="flex: 1;">Portal log in</span></a></li>
 </ul>
 </nav>
@@ -173,7 +83,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 </div>
 </aside>
-<button type="button" class="nav-scrim {{nav.cls}}" aria-label="Close menu" tabIndex="-1" onClick="{{nav.close}}" style="position: fixed; inset: 0; z-index: 65; border: 0; background: rgba(0,0,0,0.6); cursor: pointer;"></button>
+<button type="button" :class="`nav-scrim ${v.nav.cls}`" aria-label="Close menu" tabIndex="-1" @click="v.nav.close" style="position: fixed; inset: 0; z-index: 65; border: 0; background: rgba(0,0,0,0.6); cursor: pointer;"></button>
 <main style="flex: 999 1 560px; min-width: 0;">
 
 
@@ -195,13 +105,13 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 
 <div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center; position: relative; padding: 24px 0;">
-<div class="phone {{intro.go}}" style="width: 320px; max-width: 100%; background: #16141c; border: 1px solid #2b2836; border-radius: 36px; padding: 20px 16px 24px; box-sizing: border-box; box-shadow: 0 16px 40px rgba(0,0,0,0.6);">
+<div :class="`phone ${v.intro.go}`" style="width: 320px; max-width: 100%; background: #16141c; border: 1px solid #2b2836; border-radius: 36px; padding: 20px 16px 24px; box-sizing: border-box; box-shadow: 0 16px 40px rgba(0,0,0,0.6);">
 <div style="display: flex; align-items: center; gap: 10px; padding: 4px 4px 16px; border-bottom: 1px solid #2b2836;">
 <span style="width: 36px; height: 36px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center; color: #fff; font: 600 14px/1 Rubik, sans-serif;">PT</span>
 <span style="display: flex; flex-direction: column;"><span style="font-weight: 600; font-size: 14px; color: #f4f2ee;">Pine Tree Toyota Service</span><span style="font-size: 12px; color: #8e889c;">Text message</span></span>
 </div>
 <div class="thread" role="log" aria-label="Example text conversation" style="margin-top: 6px; height: 340px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; line-height: 20px;">
-<div class="m c0" style="display: flex; flex-direction: column;"><button type="button" class="vmsg {{intro.thumb}}" ref="{{intro.thumbRef}}" onClick="{{intro.replay}}" aria-label="Video message from Pine Tree Toyota. Play it again" style="align-self: flex-start; position: relative; width: 210px; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 14px 14px 14px 4px; overflow: hidden; background: #000; cursor: pointer;"><img src="{{intro.poster}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: rgba(244,242,238,0.92); display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="#5e10bc"><path d="M8 5v14l11-7z"/></svg></span><span aria-hidden="true" style="position: absolute; left: 8px; bottom: 8px; padding: 1px 6px; border-radius: 4px; background: rgba(0,0,0,0.65); color: #f4f2ee; font-size: 11px; line-height: 16px; font-weight: 600;">{{intro.dur}}</span></button></div>
+<div class="m c0" style="display: flex; flex-direction: column;"><button type="button" :class="`vmsg ${v.intro.thumb}`" :ref="v.intro.thumbRef" @click="v.intro.replay" aria-label="Video message from Pine Tree Toyota. Play it again" style="align-self: flex-start; position: relative; width: 210px; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 14px 14px 14px 4px; overflow: hidden; background: #000; cursor: pointer;"><img :src="v.intro.poster" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: rgba(244,242,238,0.92); display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="#5e10bc"><path d="M8 5v14l11-7z"/></svg></span><span aria-hidden="true" style="position: absolute; left: 8px; bottom: 8px; padding: 1px 6px; border-radius: 4px; background: rgba(0,0,0,0.65); color: #f4f2ee; font-size: 11px; line-height: 16px; font-weight: 600;">{{ v.intro.dur }}</span></button></div>
 <div class="m c1" style="display: flex; flex-direction: column;"><div style="margin: 0; align-self: flex-start; max-width: 85%; background: #2b2836; color: #f4f2ee; padding: 10px 14px; border-radius: 16px 16px 16px 4px; display: flex; flex-direction: column; gap: 8px;"><span>Hi Maria — your RAV4 is right around 30,000 miles. Grab a service time here:</span><span style="display: flex; flex-direction: column; padding: 8px 10px; border-radius: 10px; background: #1c1a22; border-left: 3px solid #80e55c;"><span style="font-size: 11px; line-height: 16px; color: #8e889c;">pinetreetoyota.com</span><span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #d4c9f4; text-decoration: underline; text-underline-offset: 2px;">Book your 30K service</span></span></div></div>
 <div class="m c2" style="display: flex; flex-direction: column;"><span style="align-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #1c1a22; color: #d4c9f4; font-size: 12px; line-height: 16px;"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>Maria opened the booking link</span></div>
 <div class="m c3" style="display: flex; flex-direction: column;"><div style="align-self: stretch; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #1c1a22; border: 1px solid #2b2836;"><span style="flex: none; width: 32px; height: 32px; border-radius: 8px; background: #5e10bc; color: #fff; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><span style="font-size: 11px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: #aca7b8;">Service appointment</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #f4f2ee;">Thursday · 9:00 AM</span><span style="font-size: 12px; line-height: 16px; color: #8e889c;">RAV4 · 30K service</span></span><span style="flex: none; align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: #18290f; color: #80e55c; font-size: 11px; line-height: 16px; font-weight: 600;">Booked</span></div></div>
@@ -221,7 +131,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 </section>
 
-<section id="metrics" data-spy="metrics" ref="{{setEl}}" aria-labelledby="metrics-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 80px 0;">
+<section id="metrics" data-spy="metrics" :ref="v.setEl" aria-labelledby="metrics-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 80px 0;">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 40px;">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px;">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px;">
@@ -233,27 +143,27 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <div class="stat-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;">
 <article class="stat" style="background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
 <span style="width: 44px; height: 44px; border-radius: 12px; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
-<span class="stat-num" style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{texts}}</span>
+<span class="stat-num" style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{ v.texts }}</span>
 <span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Text messages exchanged</span>
-<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #9466f0; border-radius: 9999px; width: {{bar.width}};"></span></span>
+<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span :style="`display: block; height: 100%; background: #9466f0; border-radius: 9999px; width: ${v.bar.width};`"></span></span>
 </article>
 <article class="stat" style="background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
 <span style="width: 44px; height: 44px; border-radius: 12px; background: #d4c9f4; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l11 4-4.5 1.5L14 19z"/><path d="M5 3v3M3 5h3M5.5 9.5l-2 2M9.5 5.5l2-2"/></svg></span>
-<span class="stat-num" style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{links}}</span>
+<span class="stat-num" style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{ v.links }}</span>
 <span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Links clicked</span>
-<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #d4c9f4; border-radius: 9999px; width: {{bar.width}};"></span></span>
+<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span :style="`display: block; height: 100%; background: #d4c9f4; border-radius: 9999px; width: ${v.bar.width};`"></span></span>
 </article>
 <article class="stat" style="background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
 <span style="width: 44px; height: 44px; border-radius: 12px; background: #80e55c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
-<span class="stat-num" style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{appts}}</span>
+<span class="stat-num" style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{ v.appts }}</span>
 <span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Appointments set</span>
-<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c; border-radius: 9999px; width: {{bar.width}};"></span></span>
+<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span :style="`display: block; height: 100%; background: #80e55c; border-radius: 9999px; width: ${v.bar.width};`"></span></span>
 </article>
 <article class="stat" style="background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
 <span style="width: 44px; height: 44px; border-radius: 12px; background: #f7e74b; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg></span>
-<span class="stat-num" style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{cars}}</span>
+<span class="stat-num" style="font: 600 36px/40px Rubik, sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f4f2ee; white-space: nowrap;">{{ v.cars }}</span>
 <span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Cars sold</span>
-<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #f7e74b; border-radius: 9999px; width: {{bar.width}};"></span></span>
+<span aria-hidden="true" style="height: 4px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span :style="`display: block; height: 100%; background: #f7e74b; border-radius: 9999px; width: ${v.bar.width};`"></span></span>
 </article>
 </div>
 </div>
@@ -268,9 +178,9 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 <figure style="position: relative; margin: 0;">
 <div id="journey-lottie" data-keep="1" role="img" aria-label="Animation of the Convergence journey: customer data flows from your DMS into Pipelines, is refined into segments in Profiles, reaches customers by text and email in TouchPoints and turns into replies, link clicks, inbound calls and sales and service appointments, and is measured in TrafficGauge." style="width: 100%; aspect-ratio: 1200 / 420;"></div>
-<button type="button" class="spot" aria-label="Learn more about Pipelines: play a 30-second video" onClick="{{vm.open.pipelines}}" style="position: absolute; left: 12.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about Profiles: play a 30-second video" onClick="{{vm.open.profiles}}" style="position: absolute; left: 34.58%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TouchPoints: play a 30-second video" onClick="{{vm.open.touchpoints}}" style="position: absolute; left: 56.25%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TrafficGauge: play a 30-second video" onClick="{{vm.open.trafficgauge}}" style="position: absolute; left: 77.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button>
+<button type="button" class="spot" aria-label="Learn more about Pipelines: play a 30-second video" @click="v.vm.open.pipelines" style="position: absolute; left: 12.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about Profiles: play a 30-second video" @click="v.vm.open.profiles" style="position: absolute; left: 34.58%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TouchPoints: play a 30-second video" @click="v.vm.open.touchpoints" style="position: absolute; left: 56.25%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TrafficGauge: play a 30-second video" @click="v.vm.open.trafficgauge" style="position: absolute; left: 77.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button>
 </figure>
-<div class="prod-btns" role="group" aria-label="Watch a 30-second product overview" style="gap: 10px;"><button type="button" class="prod-btn" onClick="{{vm.open.pipelines}}" aria-label="Play the 30-second Pipelines overview"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Pipelines</span></button><button type="button" class="prod-btn" onClick="{{vm.open.profiles}}" aria-label="Play the 30-second Profiles overview"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Profiles</span></button><button type="button" class="prod-btn" onClick="{{vm.open.touchpoints}}" aria-label="Play the 30-second TouchPoints overview"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">TouchPoints</span></button><button type="button" class="prod-btn" onClick="{{vm.open.trafficgauge}}" aria-label="Play the 30-second TrafficGauge overview"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">TrafficGauge</span></button></div>
+<div class="prod-btns" role="group" aria-label="Watch a 30-second product overview" style="gap: 10px;"><button type="button" class="prod-btn" @click="v.vm.open.pipelines" aria-label="Play the 30-second Pipelines overview"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Pipelines</span></button><button type="button" class="prod-btn" @click="v.vm.open.profiles" aria-label="Play the 30-second Profiles overview"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Profiles</span></button><button type="button" class="prod-btn" @click="v.vm.open.touchpoints" aria-label="Play the 30-second TouchPoints overview"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">TouchPoints</span></button><button type="button" class="prod-btn" @click="v.vm.open.trafficgauge" aria-label="Play the 30-second TrafficGauge overview"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5e10bc; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">TrafficGauge</span></button></div>
 </div>
 </section>
 
@@ -282,32 +192,32 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <h2 id="how-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">You share the data. We handle the conversation.</h2>
 </div>
 <div style="display: flex; align-items: center; gap: 12px;">
-<span aria-live="polite" style="font: 500 14px/20px Rubik, sans-serif; color: #aca7b8; font-variant-numeric: tabular-nums; min-width: 56px; text-align: right;"><span style="color: #f4f2ee;">{{hw.num}}</span> / 04</span>
-<button type="button" class="btn-ghost hw-nav" aria-label="Previous step" onClick="{{hw.prev}}" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-<button type="button" class="btn-neon hw-nav" aria-label="Next step" onClick="{{hw.next}}" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer; background: #80e55c; border-color: #80e55c; color: #000;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<span aria-live="polite" style="font: 500 14px/20px Rubik, sans-serif; color: #aca7b8; font-variant-numeric: tabular-nums; min-width: 56px; text-align: right;"><span style="color: #f4f2ee;">{{ v.hw.num }}</span> / 04</span>
+<button type="button" class="btn-ghost hw-nav" aria-label="Previous step" @click="v.hw.prev" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="btn-neon hw-nav" aria-label="Next step" @click="v.hw.next" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer; background: #80e55c; border-color: #80e55c; color: #000;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </div>
 <div role="group" aria-label="Steps" style="display: flex; flex-wrap: wrap; gap: 16px 24px;">
-<button type="button" class="hw-tab {{hw.tab.s1}}" aria-pressed="{{hw.sel.s1}}" onClick="{{hw.go.s1}}" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
+<button type="button" :class="`hw-tab ${v.hw.tab.s1}`" :aria-pressed="v.hw.sel.s1" @click="v.hw.go.s1" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
 <span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
 <span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">01</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">Personal messages</span></span>
 </button>
-<button type="button" class="hw-tab {{hw.tab.s2}}" aria-pressed="{{hw.sel.s2}}" onClick="{{hw.go.s2}}" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
+<button type="button" :class="`hw-tab ${v.hw.tab.s2}`" :aria-pressed="v.hw.sel.s2" @click="v.hw.go.s2" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
 <span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
 <span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">02</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">Our BDC replies</span></span>
 </button>
-<button type="button" class="hw-tab {{hw.tab.s3}}" aria-pressed="{{hw.sel.s3}}" onClick="{{hw.go.s3}}" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
+<button type="button" :class="`hw-tab ${v.hw.tab.s3}`" :aria-pressed="v.hw.sel.s3" @click="v.hw.go.s3" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
 <span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
 <span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">03</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">Appointments booked</span></span>
 </button>
-<button type="button" class="hw-tab {{hw.tab.s4}}" aria-pressed="{{hw.sel.s4}}" onClick="{{hw.go.s4}}" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
+<button type="button" :class="`hw-tab ${v.hw.tab.s4}`" :aria-pressed="v.hw.sel.s4" @click="v.hw.go.s4" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
 <span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
 <span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">04</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">Ongoing engagement</span></span>
 </button>
 </div>
 <div aria-roledescription="carousel" aria-label="How it works" style="border-radius: 16px; background: #16141c; border: 1px solid #2b2836; overflow: hidden;">
-<div class="hw-track" style="display: flex; transform: {{hw.track}};">
-<div class="hw-slide {{hw.cls.s1}}" role="group" aria-roledescription="slide" aria-label="Step 1 of 4: Personal messages" aria-hidden="{{hw.hid.s1}}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+<div class="hw-track" :style="`display: flex; transform: ${v.hw.track};`">
+<div :class="`hw-slide ${v.hw.cls.s1}`" role="group" aria-roledescription="slide" aria-label="Step 1 of 4: Personal messages" :aria-hidden="v.hw.hid.s1" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
 <span class="hw-anim" style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Step 1 of 4</span>
 <h3 class="hw-anim" style="margin: 0; font: 600 40px/46px Rubik, sans-serif; letter-spacing: -0.01em; color: #f4f2ee; transition-delay: .06s;">Personal messages</h3>
@@ -331,7 +241,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 </div>
 </div>
-<div class="hw-slide {{hw.cls.s2}}" role="group" aria-roledescription="slide" aria-label="Step 2 of 4: Our BDC replies" aria-hidden="{{hw.hid.s2}}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+<div :class="`hw-slide ${v.hw.cls.s2}`" role="group" aria-roledescription="slide" aria-label="Step 2 of 4: Our BDC replies" :aria-hidden="v.hw.hid.s2" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
 <span class="hw-anim" style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Step 2 of 4</span>
 <h3 class="hw-anim" style="margin: 0; font: 600 40px/46px Rubik, sans-serif; letter-spacing: -0.01em; color: #f4f2ee; transition-delay: .06s;">Our BDC replies</h3>
@@ -347,7 +257,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 </div>
 </div>
-<div class="hw-slide {{hw.cls.s3}}" role="group" aria-roledescription="slide" aria-label="Step 3 of 4: Appointments booked" aria-hidden="{{hw.hid.s3}}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+<div :class="`hw-slide ${v.hw.cls.s3}`" role="group" aria-roledescription="slide" aria-label="Step 3 of 4: Appointments booked" :aria-hidden="v.hw.hid.s3" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
 <span class="hw-anim" style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Step 3 of 4</span>
 <h3 class="hw-anim" style="margin: 0; font: 600 40px/46px Rubik, sans-serif; letter-spacing: -0.01em; color: #f4f2ee; transition-delay: .06s;">Appointments booked</h3>
@@ -370,7 +280,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 </div>
 </div>
-<div class="hw-slide {{hw.cls.s4}}" role="group" aria-roledescription="slide" aria-label="Step 4 of 4: Ongoing engagement" aria-hidden="{{hw.hid.s4}}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+<div :class="`hw-slide ${v.hw.cls.s4}`" role="group" aria-roledescription="slide" aria-label="Step 4 of 4: Ongoing engagement" :aria-hidden="v.hw.hid.s4" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
 <span class="hw-anim" style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Step 4 of 4</span>
 <h3 class="hw-anim" style="margin: 0; font: 600 40px/46px Rubik, sans-serif; letter-spacing: -0.01em; color: #f4f2ee; transition-delay: .06s;">Ongoing engagement</h3>
@@ -422,14 +332,14 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <div role="region" aria-label="Sample TrafficGauge report" style="flex: 3 1 0; min-width: min(100%, 560px); background: #16141c; border: 1px solid #2b2836; border-radius: 16px; overflow: hidden;">
 <div class="rp-bar-top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px; border-bottom: 1px solid #2b2836;">
 <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #aca7b8;">Client
-<span style="position: relative; display: inline-flex;"><select class="rp-select" onChange="{{rep.onClient}}" value="{{rep.client}}" aria-label="Choose client">
+<span style="position: relative; display: inline-flex;"><select class="rp-select" @change="v.rep.onClient" :value="v.rep.client" aria-label="Choose client">
 <option value="all">All clients</option>
 <optgroup label="Apex Auto Group"><option value="g:Apex Auto Group">All Apex Auto Group</option><option value="lt">Lakeview Toyota</option><option value="lh">Lakeview Honda</option><option value="sf">Summit Ford</option></optgroup>
 <optgroup label="Bayline Motors"><option value="g:Bayline Motors">All Bayline Motors</option><option value="hk">Harbor Kia</option><option value="hh">Harbor Hyundai</option></optgroup>
 <optgroup label="Independent"><option value="pt">Pine Tree Toyota</option></optgroup>
 </select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aca7b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 10px; top: 10px; pointer-events: none;"><path d="M6 9l6 6 6-6"/></svg></span></label>
-<div role="group" aria-label="Date range" style="display: inline-flex; padding: 3px; border-radius: 8px; background: #000; border: 1px solid #2b2836;"><button type="button" class="rp-seg {{rep.rangeCls.r6}}" aria-pressed="{{rep.rangeSel.r6}}" onClick="{{rep.setRange.r6}}">6 months</button><button type="button" class="rp-seg {{rep.rangeCls.r12}}" aria-pressed="{{rep.rangeSel.r12}}" onClick="{{rep.setRange.r12}}">12 months</button><button type="button" class="rp-seg {{rep.rangeCls.r24}}" aria-pressed="{{rep.rangeSel.r24}}" onClick="{{rep.setRange.r24}}">24 months</button></div>
-<div role="group" aria-label="Campaign type" style="display: flex; flex-wrap: wrap; gap: 8px;"><button type="button" class="rp-chip {{rep.typeCls.all}}" aria-pressed="{{rep.typeSel.all}}" onClick="{{rep.setType.all}}">All types</button><button type="button" class="rp-chip {{rep.typeCls.service}}" aria-pressed="{{rep.typeSel.service}}" onClick="{{rep.setType.service}}">Service</button><button type="button" class="rp-chip {{rep.typeCls.sales}}" aria-pressed="{{rep.typeSel.sales}}" onClick="{{rep.setType.sales}}">Sales</button><button type="button" class="rp-chip {{rep.typeCls.equity}}" aria-pressed="{{rep.typeSel.equity}}" onClick="{{rep.setType.equity}}">Equity</button></div>
+<div role="group" aria-label="Date range" style="display: inline-flex; padding: 3px; border-radius: 8px; background: #000; border: 1px solid #2b2836;"><button type="button" :class="`rp-seg ${v.rep.rangeCls.r6}`" :aria-pressed="v.rep.rangeSel.r6" @click="v.rep.setRange.r6">6 months</button><button type="button" :class="`rp-seg ${v.rep.rangeCls.r12}`" :aria-pressed="v.rep.rangeSel.r12" @click="v.rep.setRange.r12">12 months</button><button type="button" :class="`rp-seg ${v.rep.rangeCls.r24}`" :aria-pressed="v.rep.rangeSel.r24" @click="v.rep.setRange.r24">24 months</button></div>
+<div role="group" aria-label="Campaign type" style="display: flex; flex-wrap: wrap; gap: 8px;"><button type="button" :class="`rp-chip ${v.rep.typeCls.all}`" :aria-pressed="v.rep.typeSel.all" @click="v.rep.setType.all">All types</button><button type="button" :class="`rp-chip ${v.rep.typeCls.service}`" :aria-pressed="v.rep.typeSel.service" @click="v.rep.setType.service">Service</button><button type="button" :class="`rp-chip ${v.rep.typeCls.sales}`" :aria-pressed="v.rep.typeSel.sales" @click="v.rep.setType.sales">Sales</button><button type="button" :class="`rp-chip ${v.rep.typeCls.equity}`" :aria-pressed="v.rep.typeSel.equity" @click="v.rep.setType.equity">Equity</button></div>
 <span style="margin-left: auto; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; background: #2a2610; color: #f7e74b; font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;">Sample data</span>
 </div>
 
@@ -438,70 +348,70 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <div style="flex: 1 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
 <div style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
 <span style="font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Messages sent</span>
-<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{rep.kpi.sent.v}}</span>
-<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span style="color: {{rep.kpi.sent.c}}; font-weight: 600;">{{rep.kpi.sent.d}}</span> vs prior period</span>
+<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{ v.rep.kpi.sent.v }}</span>
+<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span :style="`color: ${v.rep.kpi.sent.c}; font-weight: 600;`">{{ v.rep.kpi.sent.d }}</span> vs prior period</span>
 </div><div style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
 <span style="font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Reply rate</span>
-<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{rep.kpi.rate.v}}</span>
-<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span style="color: {{rep.kpi.rate.c}}; font-weight: 600;">{{rep.kpi.rate.d}}</span> vs prior period</span>
+<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{ v.rep.kpi.rate.v }}</span>
+<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span :style="`color: ${v.rep.kpi.rate.c}; font-weight: 600;`">{{ v.rep.kpi.rate.d }}</span> vs prior period</span>
 </div><div style="background: #5e10bc; border: 1px solid #5e10bc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
 <span style="font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #d4c9f4;">Appointments</span>
-<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{rep.kpi.appts.v}}</span>
-<span style="font-size: 12px; line-height: 16px; color: #f4f2ee;"><span style="color: #ffffff; font-weight: 600;">{{rep.kpi.appts.d}}</span> vs prior period</span>
+<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{ v.rep.kpi.appts.v }}</span>
+<span style="font-size: 12px; line-height: 16px; color: #f4f2ee;"><span style="color: #ffffff; font-weight: 600;">{{ v.rep.kpi.appts.d }}</span> vs prior period</span>
 </div><div style="background: #1f1c28; border: 1px solid #2b2836; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
 <span style="font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Cars sold</span>
-<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{rep.kpi.sold.v}}</span>
-<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span style="color: {{rep.kpi.sold.c}}; font-weight: 600;">{{rep.kpi.sold.d}}</span> vs prior period</span>
+<span style="font: 600 30px/36px Rubik, sans-serif; font-variant-numeric: tabular-nums; color: #fff;">{{ v.rep.kpi.sold.v }}</span>
+<span style="font-size: 12px; line-height: 16px; color: #aca7b8;"><span :style="`color: ${v.rep.kpi.sold.c}; font-weight: 600;`">{{ v.rep.kpi.sold.d }}</span> vs prior period</span>
 </div>
 </div>
 <div style="flex: 1 1 280px; min-width: 0; background: #1f1c28; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 16px;">
 <span style="font: 500 16px/24px Rubik, sans-serif;">Appointments by campaign type</span>
-<div role="img" aria-label="{{rep.mixLabel}}" style="display: flex; height: 14px; border-radius: 9999px; overflow: hidden; background: #2b2836;"><sc-for list="{{rep.mix}}" as="t" hint-placeholder-count="3"><span style="width: {{t.w}}; background: {{t.c}};"></span></sc-for></div>
-<div style="display: flex; flex-direction: column; gap: 12px;"><sc-for list="{{rep.mix}}" as="t" hint-placeholder-count="3">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 14px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{t.c}};"></span><span style="flex: 1; color: #f4f2ee;">{{t.name}}</span><span style="font-variant-numeric: tabular-nums; color: #f4f2ee; font-weight: 600;">{{t.v}}</span><span style="width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #8e889c;">{{t.p}}</span></div>
-</sc-for></div>
+<div role="img" :aria-label="v.rep.mixLabel" style="display: flex; height: 14px; border-radius: 9999px; overflow: hidden; background: #2b2836;"><template v-for="(t, $index) in v.rep.mix" :key="$index"><span :style="`width: ${t.w}; background: ${t.c};`"></span></template></div>
+<div style="display: flex; flex-direction: column; gap: 12px;"><template v-for="(t, $index) in v.rep.mix" :key="$index">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px;"><span :style="`width: 10px; height: 10px; border-radius: 3px; background: ${t.c};`"></span><span style="flex: 1; color: #f4f2ee;">{{ t.name }}</span><span style="font-variant-numeric: tabular-nums; color: #f4f2ee; font-weight: 600;">{{ t.v }}</span><span style="width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #8e889c;">{{ t.p }}</span></div>
+</template></div>
 </div>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 20px;">
 <div style="flex: 1 1 260px; min-width: 0; background: #1f1c28; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px;">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;"><span style="font: 500 16px/24px Rubik, sans-serif;">Appointments over time</span><span style="font-size: 12px; color: #8e889c;">{{rep.bucketLabel}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;"><span style="font: 500 16px/24px Rubik, sans-serif;">Appointments over time</span><span style="font-size: 12px; color: #8e889c;">{{ v.rep.bucketLabel }}</span></div>
 <div style="display: flex; gap: 10px;">
-<div aria-hidden="true" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px; font-size: 11px; color: #8e889c; text-align: right; min-width: 28px; font-variant-numeric: tabular-nums;"><span>{{rep.axisMax}}</span><span>{{rep.axisMid}}</span><span>0</span></div>
+<div aria-hidden="true" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px; font-size: 11px; color: #8e889c; text-align: right; min-width: 28px; font-variant-numeric: tabular-nums;"><span>{{ v.rep.axisMax }}</span><span>{{ v.rep.axisMid }}</span><span>0</span></div>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-right: 22px;">
-<div role="img" aria-label="{{rep.chartLabel}}" style="position: relative; height: 180px; border-bottom: 1px solid #2b2836; background: repeating-linear-gradient(to top, transparent 0, transparent 89px, #24212e 89px, #24212e 90px);">
+<div role="img" :aria-label="v.rep.chartLabel" style="position: relative; height: 180px; border-bottom: 1px solid #2b2836; background: repeating-linear-gradient(to top, transparent 0, transparent 89px, #24212e 89px, #24212e 90px);">
 <svg aria-hidden="true" viewBox="0 0 1000 180" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;">
-<path d="{{rep.line.area}}" fill="#9466f0" fill-opacity="0.14"></path>
-<path d="{{rep.line.d}}" fill="none" stroke="#9466f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path :d="v.rep.line.area" fill="#9466f0" fill-opacity="0.14"></path>
+<path :d="v.rep.line.d" fill="none" stroke="#9466f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
 </svg>
-<sc-for list="{{rep.pts}}" as="b" hint-placeholder-count="12">
-<span class="rp-pt" style="left: {{b.x}}; bottom: {{b.y}}; background: {{b.c}};"><span class="rp-tip">{{b.l}} · {{b.v}}</span></span>
-</sc-for>
+<template v-for="(b, $index) in v.rep.pts" :key="$index">
+<span class="rp-pt" :style="`left: ${b.x}; bottom: ${b.y}; background: ${b.c};`"><span class="rp-tip">{{ b.l }} · {{ b.v }}</span></span>
+</template>
 </div>
-<div aria-hidden="true" style="position: relative; height: 16px; font-size: 11px; color: #8e889c; font-variant-numeric: tabular-nums;"><sc-for list="{{rep.pts}}" as="b" hint-placeholder-count="12"><span style="position: absolute; left: {{b.x}}; transform: translateX(-50%); white-space: nowrap;">{{b.tick}}</span></sc-for></div>
+<div aria-hidden="true" style="position: relative; height: 16px; font-size: 11px; color: #8e889c; font-variant-numeric: tabular-nums;"><template v-for="(b, $index) in v.rep.pts" :key="$index"><span :style="`position: absolute; left: ${b.x}; transform: translateX(-50%); white-space: nowrap;`">{{ b.tick }}</span></template></div>
 </div>
 </div>
 </div>
 <div style="flex: 1.6 1 380px; min-width: 0; background: #1f1c28; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px;"><span style="font: 500 16px/24px Rubik, sans-serif;">Campaigns</span><span style="font-size: 12px; color: #8e889c;">{{rep.count}} · click a column to sort</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px;"><span style="font: 500 16px/24px Rubik, sans-serif;">Campaigns</span><span style="font-size: 12px; color: #8e889c;">{{ v.rep.count }} · click a column to sort</span></div>
 <div style="overflow-x: auto; flex: 1;">
 <div role="table" aria-label="Campaign results" style="min-width: 540px;">
 <div role="row" style="display: grid; grid-template-columns: minmax(120px, 2fr) repeat(5, minmax(50px, 1fr)); padding: 0 18px; background: #100e15; border-top: 1px solid #2b2836; border-bottom: 1px solid #2b2836;">
-<button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.name}}" onClick="{{rep.sortBy.name}}" style="justify-content: flex-start;">Campaign<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.name}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.sent}}" onClick="{{rep.sortBy.sent}}" style="justify-content: flex-end;">Sent<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.sent}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.replies}}" onClick="{{rep.sortBy.replies}}" style="justify-content: flex-end;">Replies<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.replies}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.rate}}" onClick="{{rep.sortBy.rate}}" style="justify-content: flex-end;">Reply rate<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.rate}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.appts}}" onClick="{{rep.sortBy.appts}}" style="justify-content: flex-end;">Appts<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.appts}}</span></button><button type="button" class="rp-th" role="columnheader" aria-sort="{{rep.aria.sold}}" onClick="{{rep.sortBy.sold}}" style="justify-content: flex-end;">Sold<span aria-hidden="true" style="width: 10px; text-align: center;">{{rep.arrow.sold}}</span></button>
+<button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.name" @click="v.rep.sortBy.name" style="justify-content: flex-start;">Campaign<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.name }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.sent" @click="v.rep.sortBy.sent" style="justify-content: flex-end;">Sent<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.sent }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.replies" @click="v.rep.sortBy.replies" style="justify-content: flex-end;">Replies<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.replies }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.rate" @click="v.rep.sortBy.rate" style="justify-content: flex-end;">Reply rate<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.rate }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.appts" @click="v.rep.sortBy.appts" style="justify-content: flex-end;">Appts<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.appts }}</span></button><button type="button" class="rp-th" role="columnheader" :aria-sort="v.rep.aria.sold" @click="v.rep.sortBy.sold" style="justify-content: flex-end;">Sold<span aria-hidden="true" style="width: 10px; text-align: center;">{{ v.rep.arrow.sold }}</span></button>
 </div>
-<sc-for list="{{rep.rows}}" as="r" hint-placeholder-count="6">
+<template v-for="(r, $index) in v.rep.rows" :key="$index">
 <div role="row" class="rp-row" style="display: grid; grid-template-columns: minmax(120px, 2fr) repeat(5, minmax(50px, 1fr)); align-items: center; padding: 0 18px; min-height: 42px; border-bottom: 1px solid #24212e; font-size: 13px;">
-<span role="cell" title="{{r.client}}" style="color: #f4f2ee; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 12px;">{{r.name}}</span>
-<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{r.sentF}}</span>
-<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{r.repliesF}}</span>
-<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{r.rateF}}</span>
-<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums; color: #f4f2ee; font-weight: 600;">{{r.apptsF}}</span>
-<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{r.soldF}}</span>
+<span role="cell" :title="r.client" style="color: #f4f2ee; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 12px;">{{ r.name }}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{ r.sentF }}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{ r.repliesF }}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{ r.rateF }}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums; color: #f4f2ee; font-weight: 600;">{{ r.apptsF }}</span>
+<span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{ r.soldF }}</span>
 </div>
-</sc-for>
+</template>
 </div>
 </div>
-<sc-if value="{{rep.hasMore}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 18px 14px;"><button type="button" class="rp-chip is-on" onClick="{{rep.toggleMore}}">{{rep.moreLabel}}</button></div></sc-if>
+<template v-if="v.rep.hasMore"><div style="padding: 10px 18px 14px;"><button type="button" class="rp-chip is-on" @click="v.rep.toggleMore">{{ v.rep.moreLabel }}</button></div></template>
 </div>
 </div>
 
@@ -527,7 +437,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 <div class="wrap" style="display: flex; flex-direction: column; gap: 40px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px;">
-<img src="assets/convergence-logo-white.png" alt="Convergence" style="height: 32px; width: auto; align-self: flex-start;">
+<img src="/assets/convergence-logo-white.png" alt="Convergence" style="height: 32px; width: auto; align-self: flex-start;">
 <p style="margin: 0; font-size: 14px; line-height: 22px; max-width: 300px;">Automotive direct messaging for dealerships and dealer groups.</p>
 </div>
 <nav aria-label="Footer" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
@@ -549,34 +459,27 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 </div>
 </footer>
 </main>
-<sc-if value="{{vm.show}}" hint-placeholder-val="{{ false }}">
+<template v-if="v.vm.show">
 <div class="vm-wrap" style="position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
-<button type="button" class="vm-scrim" aria-label="Close video" onClick="{{vm.close}}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.78); cursor: pointer;"></button>
-<div class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title" tabIndex="-1" ref="{{vm.focus}}" onKeyDown="{{vm.keys}}" style="position: relative; width: 100%; max-width: 980px; max-height: 100%; overflow: auto; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.5); outline: none;">
+<button type="button" class="vm-scrim" aria-label="Close video" @click="v.vm.close" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.78); cursor: pointer;"></button>
+<div class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title" tabIndex="-1" :ref="v.vm.focus" @keydown="v.vm.keys" style="position: relative; width: 100%; max-width: 980px; max-height: 100%; overflow: auto; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.5); outline: none;">
 <div style="display: flex; align-items: center; gap: 16px;">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
-<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">{{vm.step}}</span>
-<h3 id="vm-title" style="margin: 0; font: 600 24px/32px Rubik, sans-serif; color: #f4f2ee;">{{vm.title}}</h3>
+<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">{{ v.vm.step }}</span>
+<h3 id="vm-title" style="margin: 0; font: 600 24px/32px Rubik, sans-serif; color: #f4f2ee;">{{ v.vm.title }}</h3>
 </div>
-<button type="button" class="vm-x" aria-label="Close video" onClick="{{vm.close}}" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2b2836; background: transparent; color: #f4f2ee; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button type="button" class="vm-x" aria-label="Close video" @click="v.vm.close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2b2836; background: transparent; color: #f4f2ee; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
-<video class="vm-video" src="{{vm.src}}" controls="{{vm.yes}}" autoPlay="{{vm.yes}}" muted="{{vm.yes}}" playsInline="{{vm.yes}}" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000;"></video>
+<video class="vm-video" :src="v.vm.src" :controls="v.vm.yes" :autoplay="v.vm.yes" :muted="v.vm.yes" :playsinline="v.vm.yes" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000;"></video>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
-<p style="margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 22px; color: #aca7b8;">{{vm.desc}}</p>
+<p style="margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 22px; color: #aca7b8;">{{ v.vm.desc }}</p>
 <div style="display: flex; gap: 8px;">
-<button type="button" class="btn-ghost vm-nav" onClick="{{vm.prev}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font: 500 14px/20px Inter, sans-serif; cursor: pointer;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>{{vm.prevName}}</button>
-<button type="button" class="btn-neon vm-nav" onClick="{{vm.next}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: 8px; border: 0; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; cursor: pointer;">{{vm.nextName}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="btn-ghost vm-nav" @click="v.vm.prev" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font: 500 14px/20px Inter, sans-serif; cursor: pointer;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>{{ v.vm.prevName }}</button>
+<button type="button" class="btn-neon vm-nav" @click="v.vm.next" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: 8px; border: 0; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; cursor: pointer;">{{ v.vm.nextName }}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </div>
 </div>
 </div>
-</sc-if>
+</template>
 </div>
-</script>
-<script src="vendor/morphdom.min.js"></script>
-<script src="vendor/lottie.min.js"></script>
-<script src="runtime.js"></script>
-<script src="component.js"></script>
-<script src="main.js"></script>
-</body>
-</html>
+</template>

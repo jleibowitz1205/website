@@ -1,11 +1,15 @@
-/* Page logic: state, scroll-spy, counters, stepper, sample report and video modal. */
+/* Homepage logic: state, scroll-spy, counters, stepper, sample report and video modal.
+ * Server rendering (Nuxt): values that need the browser (screen size, the intro rotation, reduced motion)
+ * wait for state.mounted, which pages/index.vue sets once the page is running in the browser. */
+import { DCLogic } from './dclogic.js'
+
 // Intro videos, rotated one per visit (each with its opening frame as the thumbnail)
 const INTROS = [
-  { src: 'assets/video/intro.mp4', poster: 'assets/intro-poster.jpg', dur: '0:11' },
-  { src: 'assets/video/intro-car.mp4', poster: 'assets/intro-car-poster.jpg', dur: '0:10' },
-  { src: 'assets/video/intro-ferrari.mp4', poster: 'assets/intro-ferrari-poster.jpg', dur: '0:17' },
-  { src: 'assets/video/intro-lambo.mp4', poster: 'assets/intro-lambo-poster.jpg', dur: '0:14' },
-  { src: 'assets/video/intro-speedometer.mp4', poster: 'assets/intro-speedometer-poster.jpg', dur: '0:15' }
+  { src: '/assets/video/intro.mp4', poster: '/assets/intro-poster.jpg', dur: '0:11' },
+  { src: '/assets/video/intro-car.mp4', poster: '/assets/intro-car-poster.jpg', dur: '0:10' },
+  { src: '/assets/video/intro-ferrari.mp4', poster: '/assets/intro-ferrari-poster.jpg', dur: '0:17' },
+  { src: '/assets/video/intro-lambo.mp4', poster: '/assets/intro-lambo-poster.jpg', dur: '0:14' },
+  { src: '/assets/video/intro-speedometer.mp4', poster: '/assets/intro-speedometer-poster.jpg', dur: '0:15' }
 ];
 function pickIntro() {
   try {
@@ -15,7 +19,7 @@ function pickIntro() {
     return next;
   } catch (e) { return Math.floor(Math.random() * INTROS.length); }
 }
-class Component extends DCLogic {
+export class Component extends DCLogic {
   componentDidMount() {
     this.p = 1;
     this.introStart();
@@ -241,10 +245,10 @@ class Component extends DCLogic {
     hw.prev = () => this.stepTo(step - 1);
     hw.next = () => this.stepTo(step + 1);
     const VIDS = [
-      { k: 'pipelines', t: 'Pipelines', src: 'assets/video/pipelines.mp4', d: 'Connects to your DMS and ingests your customer, vehicle, sales and service data.' },
-      { k: 'profiles', t: 'Profiles', src: 'assets/video/profiles.mp4', d: 'Refines the data Pipelines ingests into audience segments built around your goals.' },
-      { k: 'touchpoints', t: 'TouchPoints', src: 'assets/video/touchpoints.mp4', d: 'Reaches customers by text first, and email too, with AI and human agents handling every reply.' },
-      { k: 'trafficgauge', t: 'TrafficGauge', src: 'assets/video/trafficgauge.mp4', d: 'The reporting stack that gauges how every executed campaign performed.' }
+      { k: 'pipelines', t: 'Pipelines', src: '/assets/video/pipelines.mp4', d: 'Connects to your DMS and ingests your customer, vehicle, sales and service data.' },
+      { k: 'profiles', t: 'Profiles', src: '/assets/video/profiles.mp4', d: 'Refines the data Pipelines ingests into audience segments built around your goals.' },
+      { k: 'touchpoints', t: 'TouchPoints', src: '/assets/video/touchpoints.mp4', d: 'Reaches customers by text first, and email too, with AI and human agents handling every reply.' },
+      { k: 'trafficgauge', t: 'TrafficGauge', src: '/assets/video/trafficgauge.mp4', d: 'The reporting stack that gauges how every executed campaign performed.' }
     ];
     const mk = this.state && this.state.modal;
     const vi = VIDS.findIndex((v) => v.k === mk);
@@ -305,16 +309,17 @@ class Component extends DCLogic {
         });
       };
     }
-    const reduceIntro = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let ih = typeof window !== 'undefined' ? window.innerHeight : 900;
-    const iw = typeof window !== 'undefined' ? (document.documentElement.clientWidth || window.innerWidth) : 1440;
+    const live = !!st.mounted;
+    const reduceIntro = live && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ih = live ? window.innerHeight : 900;
+    const iw = live ? (document.documentElement.clientWidth || window.innerWidth) : 1440;
     if (ih > 2400) ih = 900;   // design canvas: the frame is the whole page tall, so cover just the first screen
     const vidW = Math.round(Math.min(iw, ih * 16 / 9)), vidH = Math.round(vidW * 9 / 16);
-    if (this.introIdx === undefined) this.introIdx = typeof window !== 'undefined' ? pickIntro() : 0;
-    const clip = INTROS[this.introIdx];
+    if (this.introIdx === undefined && live) this.introIdx = pickIntro();
+    const clip = INTROS[this.introIdx ?? 0];
     const soundOn = st.sound !== false;
     const intro = {
-      on: !reduceIntro && st.intro !== 'done', hideCtl: !!st.flying, yes: true,
+      on: live && !reduceIntro && st.intro !== 'done', hideCtl: !!st.flying, yes: true,
       h: ih, w: vidW, vh: vidH, muted: !soundOn,
       go: (reduceIntro || st.go) ? 'go' : '',
       thumb: (reduceIntro || st.landed) ? '' : 'is-landing',
