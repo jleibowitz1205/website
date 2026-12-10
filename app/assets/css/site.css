@@ -114,3 +114,26 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
    Hidden for visitors who prefer reduced motion (they skip the intro) and when JavaScript is off (see nuxt.config). */
 .intro-cover{position:fixed;inset:0;z-index:200;background:#000}
 @media (prefers-reduced-motion:reduce){.intro-cover{display:none}}
+
+/* Desktop sidebar fits the window height with no scrollbar.
+   --side-u is one "design pixel": the window height, less the parts that don't scale (~82px of gaps plus a little slack,
+   the Company label line and the phone line), shared out over the ~712px that do. Every row, gap and the
+   button take their design size times --side-u, capped at the design size and floored at a readable minimum.
+   It fits windows down to about 530px tall; shorter than that (heavy zoom) it still scrolls, without a bar. */
+@media (min-width:1024px){
+  .side-sticky{
+    --side-u:calc((100vh - 96px) / 712);
+    --side-row:clamp(26px,calc(var(--side-u) * 40),40px);
+    --side-sub:clamp(22px,calc(var(--side-u) * 34),34px);
+    --side-pad:clamp(6px,calc(var(--side-u) * 16),16px);
+    --side-gap:clamp(6px,calc(var(--side-u) * 16),16px);
+    --side-logo:clamp(28px,calc(var(--side-u) * 40),40px);
+    --side-lab:clamp(8px,calc(var(--side-u) * 16),16px);
+    --side-btn:clamp(32px,calc(var(--side-u) * 44),44px);
+    --side-ft:clamp(6px,calc(var(--side-u) * 12),12px);
+    scrollbar-width:none
+  }
+  .side-sticky::-webkit-scrollbar{display:none}
+  .side-item{height:var(--side-row)}
+  .side-sub a{height:var(--side-sub);line-height:var(--side-sub)}
+}
