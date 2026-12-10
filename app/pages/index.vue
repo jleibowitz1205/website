@@ -1,11 +1,18 @@
 <script setup>
 // Homepage. The markup below was converted from the original page template; the logic lives in ~/logic/home.js.
-import { computed, onMounted, onBeforeUnmount } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { Component } from '~/logic/home.js'
 
 const comp = new Component()
 const v = computed(() => comp.renderVals())
 const mounted = computed(() => !!comp.state.mounted)
+
+// "Talk to our team" inquiry form (components/InquiryModal.vue)
+const inquiry = ref(false)
+function openInquiry() {
+  comp.setState({ nav: false }) // close the mobile menu if it's open
+  inquiry.value = true
+}
 
 useSeoMeta({
   title: 'Convergence | Automotive direct messaging for dealerships',
@@ -72,6 +79,7 @@ onBeforeUnmount(() => {
 <li><a :class="`side-item ${v.act.winback}`" href="#winback" @click="v.go.winback"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Re-engagement</span></a></li>
 <li><a :class="`side-item ${v.act.portal}`" href="#portal" @click="v.go.portal"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Client portal</span></a></li>
 <li style="padding: 16px 12px 4px; font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Company</li>
+<li><a class="side-item" href="#contact" @click.prevent="openInquiry" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Talk to our team</span></a></li>
 <li><a :class="`side-item ${v.act.contact}`" href="#contact" @click="v.go.contact"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Contact</span></a></li>
 <li><a :class="`side-item ${v.act.about}`" href="#about" @click="v.go.about"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h16"/><path d="M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">About</span></a></li>
 <li><a class="side-item" href="https://portal.convergenceauto.com" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span style="flex: 1;">Portal log in</span></a></li>
@@ -310,7 +318,7 @@ onBeforeUnmount(() => {
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Customer re-engagement</span>
 <h2 id="winback-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">We're all about connections.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 28px; color: #aca7b8;">Customers drift to the shop down the street. We find them in your data and give them a reason to come back.</p>
-<a class="btn-ghost" href="#contact" style="align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font-weight: 500; text-decoration: none;">Talk to our team</a>
+<a class="btn-ghost" href="#contact" @click.prevent="openInquiry" aria-haspopup="dialog" style="align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font-weight: 500; text-decoration: none;">Talk to our team</a>
 </div>
 <ul style="flex: 1 1 420px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px;">
 <li style="display: flex; gap: 16px; align-items: flex-start; background: #16141c; border: 1px solid #2b2836; border-radius: 12px; padding: 24px;"><span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #80e55c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span style="display: flex; flex-direction: column; gap: 4px;"><strong style="font: 500 18px/26px Rubik, sans-serif;">Precision timing</strong><span style="font-size: 15px; line-height: 22px; color: #aca7b8;">Messages go out when the customer is most likely to act.</span></span></li>
@@ -482,4 +490,5 @@ onBeforeUnmount(() => {
 </div>
 </template>
 </div>
+<InquiryModal v-model="inquiry" />
 </template>

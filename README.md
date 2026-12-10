@@ -6,6 +6,7 @@ The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt
 | --- | --- |
 | `app/pages/index.vue` | The homepage: markup, page titles and social tags, and the journey animation |
 | `app/logic/home.js` | Page logic: scroll-spy nav, metric counters, "How it works" stepper, intro video, sample TrafficGauge report, product video modal |
+| `app/components/InquiryModal.vue` | "Talk to our team" inquiry form (modal), opened from the re-engagement section and the sidebar's Company list |
 | `app/logic/dclogic.js` | Small base class that makes the page logic's `setState()` reactive |
 | `app/assets/css/site.css` | Homepage styles |
 | `public/` | Files served as-is: logo, intro and product videos, the journey Lottie, favicons, `robots.txt`, `sitemap.xml` |
@@ -13,6 +14,12 @@ The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt
 | `vercel.json` | Build settings and the no-index rule for the temporary domains |
 
 All report figures in the Client portal section are sample data.
+
+## Inquiry form
+
+"Talk to our team" opens `InquiryModal.vue`. Answers are saved to the shared form **Convergence Website** in Convergence Base (database.convergenceauto.ai) through its website-only endpoint `POST /api/public/website-inquiry` (`server/api/public/website-inquiry.ts` in `convergence-base`), keyed by each form field's key (`first_name`, `email`…). Each response becomes a record in that form's table, and any automation on "When a form is submitted" runs as usual. The endpoint accepts only this site's domains (and its Vercel previews). To add a field, add it to the form in Convergence Base, then to the modal with the same key.
+
+The consent text links to the privacy and SMS policies on the current www.convergenceauto.com; bring those pages over before the domain moves.
 
 ## Convergence UI
 

@@ -7,9 +7,10 @@ export default defineNuxtConfig({
 
   css: [
     // Convergence UI brand tokens (--primary, --surface, --space-4 ...). Dark theme matches the site.
-    // When a page starts using <cv-*> components, also add '@jleibowitz1205/ui-components/styles.css' here
-    // and import the components it uses from '@jleibowitz1205/ui-components' (only those get bundled).
+    // Component styles: pages import only the components they use from '@jleibowitz1205/ui-components'
+    // (only those get bundled); the inquiry form uses TextField, TextArea and Checkbox.
     '@jleibowitz1205/ui-components/tokens.css',
+    '@jleibowitz1205/ui-components/styles.css',
     '~/assets/css/site.css',
   ],
 
@@ -30,6 +31,13 @@ export default defineNuxtConfig({
       ],
       // Without JavaScript the intro never plays, so don't cover the page.
       noscript: [{ innerHTML: '<style>.intro-cover{display:none}</style>' }],
+    },
+  },
+
+  runtimeConfig: {
+    public: {
+      // Convergence Base endpoint that saves "Talk to our team" inquiries (website-only CORS)
+      inquiryEndpoint: 'https://database.convergenceauto.ai/api/public/website-inquiry',
     },
   },
 
