@@ -27,3 +27,7 @@ Hosted on Vercel (team: Convergence, project: `website`), deployed straight from
 Preview links are hidden from search engines automatically. To undo a bad release, use **Instant Rollback** on the deployment in the Vercel dashboard.
 
 convergenceauto.com will move to this project later; until then the live site is website.convergenceauto.ai.
+
+## Search engines
+
+`vercel.json` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai and every `*.vercel.app` address, so nothing is indexed before the move. The rule matches by host name, so once convergenceauto.com is added to the project it is indexable with no further change. Don't add a `robots.txt` that blocks crawling: Google has to be able to fetch a page to see its noindex header.
