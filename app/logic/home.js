@@ -254,7 +254,8 @@ export class Component extends DCLogic {
     const vi = VIDS.findIndex((v) => v.k === mk);
     const cur = VIDS[vi] || VIDS[0];
     const pv = VIDS[(vi + 3) % 4], nx = VIDS[(vi + 1) % 4];
-    if (!this.focusVm) this.focusVm = (el) => { if (el && el !== this.vmEl) { this.vmEl = el; el.focus(); } if (!el) this.vmEl = null; };
+    // Vue calls this ref before the dialog is attached to the page, so focus it on the next tick (else the browser ignores it).
+    if (!this.focusVm) this.focusVm = (el) => { if (el && el !== this.vmEl) { this.vmEl = el; setTimeout(() => { if (el.isConnected && !el.contains(document.activeElement)) el.focus(); }, 0); } if (!el) this.vmEl = null; };
     const vm = {
       show: vi > -1, yes: true, focus: this.focusVm,
       title: cur.t, desc: cur.d, src: cur.src, step: 'Step ' + (vi + 1) + ' of 4 · 30-second overview',
