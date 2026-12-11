@@ -136,8 +136,12 @@ export class Component extends DCLogic {
     const scale = { '6': 6, '12': 12, '24': 24 }[range];
     let rows = [];
     CL.forEach((c, ci) => {
+      // Keep ~60% of templates at random, but always keep each client's best-scoring template of every type,
+      // so no dealership shows all zeros when a campaign-type filter is on.
+      const best = {};
+      TPL.forEach((t) => { const s = rnd(c.id + t[0]); if (!best[t[1]] || s > best[t[1]].s) best[t[1]] = { s, n: t[0] }; });
       TPL.forEach((t, ti) => {
-        if (rnd(c.id + t[0]) < 0.4) return;
+        if (rnd(c.id + t[0]) < 0.4 && best[t[1]].n !== t[0]) return;
         const r = rnd(c.id + t[0] + 'x'), sent = Math.round((900 + r * 2600) * scale * (0.9 + rnd(range + c.id + ti) * 0.2));
         const rate = 0.11 + rnd(t[0] + c.id + 'r') * 0.12, replies = Math.round(sent * rate);
         const appts = Math.round(replies * (0.22 + rnd(c.id + ti + 'a') * 0.18));
