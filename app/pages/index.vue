@@ -483,7 +483,7 @@ onBeforeUnmount(() => {
 </div>
 <button type="button" class="vm-x" aria-label="Close video" @click="v.vm.close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2b2836; background: transparent; color: #f4f2ee; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
-<video class="vm-video" :src="v.vm.src" :controls="v.vm.yes" :autoplay="v.vm.yes" :muted="v.vm.yes" :playsinline="v.vm.yes" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000;"></video>
+<video class="vm-video" :src="v.vm.src" :controls="v.vm.yes" :playsinline="v.vm.yes" preload="auto" @loadeddata="v.vm.start" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000;"></video>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
 <p style="margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 22px; color: #aca7b8;">{{ v.vm.desc }}</p>
 <div style="display: flex; gap: 8px;">
