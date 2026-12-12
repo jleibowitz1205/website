@@ -266,6 +266,14 @@ export class Component extends DCLogic {
       prevName: pv.t, nextName: nx.t,
       prev: () => this.openVideo(pv.k), next: () => this.openVideo(nx.k),
       close: () => this.setState({ modal: null }),
+      // The product videos are narrated. Opening one is a click, so browsers allow playing with sound;
+      // if a browser still refuses, play muted (the controls' speaker button turns the narration on).
+      start: (e) => {
+        const el = e && e.target; if (!el) return;
+        el.muted = false;
+        const p = el.play();
+        if (p && p.catch) p.catch(() => { el.muted = true; const q = el.play(); if (q && q.catch) q.catch(() => {}); });
+      },
       keys: (e) => { if (e.key === 'Escape') this.setState({ modal: null }); },
       open: {}
     };
