@@ -1,7 +1,7 @@
 <script setup>
 // "How it works": pick a campaign type (Sales, Service, Recall) and walk the four steps as one text conversation.
 // Each step adds its part of the thread to the phone, one message at a time; earlier steps stay above, dimmed.
-// Content lives in ~/logic/howItWorks.js. The page is pre-rendered with step 1 already shown in full (so it reads
+// Picking a campaign runs the four steps automatically. Content lives in ~/logic/howItWorks.js. The page is pre-rendered with step 1 already shown in full (so it reads
 // without JavaScript); the typing animation starts the first time the section scrolls into view.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ScrollArea } from '@jleibowitz1205/ui-components'
@@ -37,11 +37,21 @@ function scrollDown(smooth = true) {
   })
 }
 
-// Reveal the current step's messages one by one, with typing dots before each text bubble.
+// Autoplay: once running, each step reveals its messages one by one (typing dots before each text bubble),
+// holds for a moment so the visitor can read, then moves to the next step on its own. It stops after step 4.
+// Picking a campaign or a step (re)starts it from there; the Pause button stops it and shows the step in full.
+const auto = ref(false) // running through the steps on its own
+const finished = ref(false) // reached the end of step 4
+const stepMs = ref(0) // how long the current step runs, for the tab's progress bar
+const runId = ref(0) // restarts the progress bar animation
+const HOLD = 3200 // pause on a finished step before moving on
+
 function play() {
   clearTimers()
   typing.value = null
-  if (reduce) { shown.value = Infinity; scrollDown(false); return }
+  finished.value = false
+  runId.value++
+  if (reduce || !auto.value) { shown.value = Infinity; stepMs.value = 0; scrollDown(false); return }
   shown.value = 0
   scrollDown(false)
   let t = 350
@@ -54,11 +64,19 @@ function play() {
     timers.push(setTimeout(() => { typing.value = null; shown.value = i + 1; scrollDown() }, t))
     t += text ? 650 : 750
   })
+  if (step.value < 3) {
+    t += HOLD
+    timers.push(setTimeout(() => { step.value += 1; play() }, t))
+  } else {
+    timers.push(setTimeout(() => { auto.value = false; finished.value = true }, t))
+  }
+  stepMs.value = t
 }
 
-function goStep(i) { step.value = (i + 4) % 4; play() }
-function goCampaign(i) { ci.value = (i + CAMPAIGNS.length) % CAMPAIGNS.length; step.value = 0; play() }
-function skip() { clearTimers(); typing.value = null; shown.value = Infinity; scrollDown() }
+function start(i) { auto.value = !reduce; step.value = i; play() }
+function goStep(i) { start((i + 4) % 4) }
+function goCampaign(i) { ci.value = (i + CAMPAIGNS.length) % CAMPAIGNS.length; start(0) }
+function pause() { auto.value = false; play() }
 function pickerKeys(e) {
   const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
   if (!d) return
@@ -66,20 +84,14 @@ function pickerKeys(e) {
   goCampaign(ci.value + d)
   nextTick(() => sectionEl.value?.querySelector('.hiw-camp[aria-checked="true"]')?.focus())
 }
-
-// What the button under the step text does next.
-const nextAction = computed(() => {
-  if (step.value < 3) return { label: 'Next: ' + STEPS[step.value + 1], run: () => goStep(step.value + 1) }
-  const n = (ci.value + 1) % CAMPAIGNS.length
-  return { label: 'See a ' + CAMPAIGNS[n].name + ' campaign', run: () => goCampaign(n) }
-})
+const nextCampaign = computed(() => CAMPAIGNS[(ci.value + 1) % CAMPAIGNS.length])
 
 onMounted(() => {
   reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   scrollDown(false)
   if (reduce || !('IntersectionObserver' in window) || !sectionEl.value) return
   io = new IntersectionObserver((entries) => {
-    if (entries.some((en) => en.isIntersecting)) { io.disconnect(); io = null; play() }
+    if (entries.some((en) => en.isIntersecting)) { io.disconnect(); io = null; if (!auto.value) start(step.value) }
   }, { threshold: 0.35 })
   io.observe(sectionEl.value)
 })
@@ -120,7 +132,7 @@ const ICONS = {
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px;">
   <div role="group" aria-label="Steps" style="flex: 1 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px 24px;">
     <button v-for="(name, i) in STEPS" :key="name" type="button" :class="['hw-tab', i === step ? 'is-on' : (i < step ? 'is-done' : '')]" :aria-pressed="i === step ? 'true' : 'false'" :data-track="'how-step-' + (i + 1)" @click="goStep(i)" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
-      <span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span style="display: block; height: 100%; background: #80e55c;"></span></span>
+      <span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span :key="i === step ? 'r' + runId : 'x'" :class="{ 'is-timed': i === step && auto }" :style="i === step && auto ? `animation-duration: ${stepMs}ms` : undefined" style="display: block; height: 100%; background: #80e55c;"></span></span>
       <span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">{{ pad(i + 1) }}</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">{{ name }}</span></span>
     </button>
   </div>
@@ -146,8 +158,12 @@ const ICONS = {
     </Transition>
   </div>
   <div class="hiw-actions">
-      <button type="button" class="btn-ghost hiw-next" :data-track="'how-next-' + (step + 1)" @click="nextAction.run()">{{ nextAction.label }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button v-if="playing" type="button" class="hiw-skip" @click="skip">Show the whole step</button>
+    <button v-if="auto" type="button" class="btn-ghost hiw-next" data-track="how-pause" @click="pause"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause</button>
+    <template v-else-if="finished">
+      <button type="button" class="btn-ghost hiw-next" :data-track="'how-campaign-next-' + nextCampaign.id" @click="goCampaign(ci + 1)">See a {{ nextCampaign.name }} campaign<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="hiw-skip" data-track="how-replay" @click="start(0)">Replay {{ campaign.name }}</button>
+    </template>
+    <button v-else type="button" class="btn-ghost hiw-next" data-track="how-play" @click="start(step)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>{{ step === 0 ? 'Play the walkthrough' : 'Resume' }}</button>
   </div>
 
   <div class="hiw-side">
