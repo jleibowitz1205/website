@@ -1,6 +1,6 @@
 <script setup>
 // "Talk to our team" inquiry form. Opens as a modal over the homepage (from the
-// re-engagement section's button and the sidebar's Company list).
+// How it works section's button and the sidebar's Company list).
 // Answers are saved to the shared form "Convergence Website" in Convergence Base
 // through its website-only endpoint (POST /api/public/website-inquiry), keyed by
 // each form field's key. Fields come from Convergence UI, which in the dark theme
