@@ -190,3 +190,54 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
   --cv-scroll-size:5px
 }
 .cv-scroll::-webkit-scrollbar-thumb,html.cv-scroll-page::-webkit-scrollbar-thumb{border-width:1px}
+
+/* ----- Home <-> About views (logic/home.js switchView) ----- */
+/* Curtain: a dark panel with a neon leading edge sweeps left to right across the main column, the view swaps
+   underneath while it covers the screen, then it carries on off the right side to reveal the new view. */
+.vt{position:fixed;top:0;right:0;bottom:0;z-index:55;overflow:hidden;cursor:progress}
+.vt-panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0a10;transform:translateX(-101%);will-change:transform}
+.vt-panel::before{content:"";position:absolute;top:0;bottom:0;right:0;width:45%;background:linear-gradient(90deg,rgba(94,16,188,0),rgba(94,16,188,.5));pointer-events:none}
+.vt-panel::after{content:"";position:absolute;top:0;bottom:0;right:-1px;width:3px;background:#80e55c;box-shadow:0 0 28px 6px rgba(128,229,92,.45)}
+.vt.is-out .vt-panel::before{right:auto;left:0;background:linear-gradient(270deg,rgba(94,16,188,0),rgba(94,16,188,.5))}
+.vt.is-out .vt-panel::after{right:auto;left:-1px}
+.vt.is-in .vt-panel{animation:vtIn .5s cubic-bezier(.76,0,.24,1) forwards}
+.vt.is-out .vt-panel{transform:none;animation:vtOut .56s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes vtIn{from{transform:translateX(-101%)}to{transform:none}}
+@keyframes vtOut{from{transform:none}to{transform:translateX(101%)}}
+.vt-label{position:relative;z-index:1;padding:0 24px;font:600 clamp(28px,4vw,52px)/1.1 Rubik,sans-serif;letter-spacing:-.01em;color:#f4f2ee;text-align:center}
+.vt.is-in .vt-label{animation:vtLabelIn .5s ease both}
+.vt.is-out .vt-label{animation:vtLabelOut .25s ease both}
+@keyframes vtLabelIn{0%,40%{opacity:0;transform:translateX(-24px)}100%{opacity:1;transform:none}}
+@keyframes vtLabelOut{to{opacity:0;transform:translateX(24px)}}
+/* the view that was just revealed settles in (opacity only: a transform here would break fixed/sticky children) */
+.view.vt-enter{animation:vtFade .6s ease both}
+@keyframes vtFade{from{opacity:.4}to{opacity:1}}
+
+/* Leadership Team (components/LeadershipTeam.vue) */
+.lt{min-height:100vh;box-sizing:border-box;background:#000;color:#f4f2ee;padding:96px 0 112px}
+.lt-head{display:flex;flex-direction:column;gap:16px;max-width:720px;margin-bottom:56px}
+.lt-head h2{margin:0;font:600 clamp(40px,5vw,60px)/1.06 Rubik,sans-serif;letter-spacing:-.02em;outline:none}
+.lt-head p{margin:0;font-size:19px;line-height:30px;color:#aca7b8}
+.lt-eyebrow{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;background:#1c1a22;color:#80e55c;font:600 12px/16px 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.lt-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#80e55c}
+.lt-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.lt-card{box-sizing:border-box;flex:0 1 calc((100% - 48px) / 3);min-width:260px;display:flex;flex-direction:column;border:1px solid #2b2836;border-radius:16px;background:#16141c;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.lt-card:hover{transform:translateY(-4px);border-color:#7e54d9;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.lt-photo{position:relative;aspect-ratio:4/5;max-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#1f1c28}
+.lt-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.lt-card:hover .lt-photo img{transform:scale(1.04)}
+.lt-initials{font:600 72px/1 Rubik,sans-serif;letter-spacing:.02em;color:rgba(244,242,238,.9)}
+.lt-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:22px 24px 26px}
+.lt-name-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lt-name{margin:0 0 4px;font:600 22px/28px Rubik,sans-serif;color:#f4f2ee}
+.lt-title{display:block;font:600 12px/16px 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#80e55c}
+.lt-bio{margin:0;font-size:15px;line-height:24px;color:#aca7b8}
+.lt-in{flex:none;width:36px;height:36px;border-radius:10px;background:#231b38;color:#d4c9f4;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.lt-in:hover{background:#80e55c;color:#000}.lt-in:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
+/* cards rise in one after another each time the view opens (the animation restarts when it stops being display:none) */
+.lt-card{animation:ltIn .6s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0) * 80ms + 120ms)}
+@keyframes ltIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.lt-head{animation:ltIn .6s cubic-bezier(.22,1,.36,1) backwards}
+@media (max-width:1100px){.lt-card{flex-basis:calc((100% - 24px) / 2)}}
+@media (max-width:640px){.lt{padding:64px 0 72px}.lt-head{margin-bottom:36px}.lt-head p{font-size:17px;line-height:27px}.lt-card{flex-basis:100%;min-width:0}.lt-photo{aspect-ratio:16/11}}
+@media (prefers-reduced-motion:reduce){.vt{display:none}.view.vt-enter,.lt-card,.lt-head{animation:none}.lt-card,.lt-photo img{transition:none}.lt-card:hover{transform:none}}

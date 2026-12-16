@@ -98,7 +98,8 @@ onBeforeUnmount(() => {
 <button type="button" :class="`nav-scrim ${v.nav.cls}`" aria-label="Close menu" tabIndex="-1" @click="v.nav.close" style="position: fixed; inset: 0; z-index: 65; border: 0; background: rgba(0,0,0,0.6); cursor: pointer;"></button>
 <main style="flex: 999 1 560px; min-width: 0;">
 
-
+<!-- Home view: every section. "About" swaps it for the Leadership Team view below (curtain transition, logic/home.js). -->
+<div v-show="v.view.home" :class="`view ${v.view.homeCls}`">
 <section id="top" data-spy="home" style="background: #000; color: #f4f2ee; padding: 72px 0 96px;">
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px;">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
@@ -310,8 +311,12 @@ onBeforeUnmount(() => {
 </div>
 </div>
 </section>
+</div>
 
-<footer id="about" data-spy="about" style="background: #000; color: #aca7b8; padding: 64px 0 32px;">
+<!-- About view: the Leadership Team (components/LeadershipTeam.vue, people in logic/team.js) -->
+<LeadershipTeam v-show="v.view.about" :class="`view ${v.view.aboutCls}`" />
+
+<footer style="background: #000; color: #aca7b8; padding: 64px 0 32px;">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 40px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px;">
@@ -320,7 +325,7 @@ onBeforeUnmount(() => {
 </div>
 <nav aria-label="Footer" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f4f2ee;">Company</span>
-<a href="#about" style="color: #aca7b8; text-decoration: none;">About</a><a href="#how" style="color: #aca7b8; text-decoration: none;">How it works</a><a href="#contact" style="color: #aca7b8; text-decoration: none;">Knowledge base</a><a href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Portal log in</a>
+<a href="#about" @click="v.go.about" style="color: #aca7b8; text-decoration: none;">About</a><a href="#how" @click="v.go.how" style="color: #aca7b8; text-decoration: none;">How it works</a><a href="#contact" @click="v.go.contact" style="color: #aca7b8; text-decoration: none;">Knowledge base</a><a href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Portal log in</a>
 </nav>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f4f2ee;">Contact</span>
@@ -337,6 +342,8 @@ onBeforeUnmount(() => {
 </div>
 </footer>
 </main>
+<!-- Curtain that sweeps across the main column while the Home and About views swap -->
+<div v-if="v.vt.on" :class="`vt ${v.vt.cls}`" :style="v.vt.style" aria-hidden="true"><div class="vt-panel"><span class="vt-label">{{ v.vt.label }}</span></div></div>
 <template v-if="v.vm.show">
 <div class="vm-wrap" style="position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
 <button type="button" class="vm-scrim" aria-label="Close video" @click="v.vm.close" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.78); cursor: pointer;"></button>
