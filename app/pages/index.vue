@@ -342,8 +342,33 @@ onBeforeUnmount(() => {
 </div>
 </footer>
 </main>
-<!-- Curtain that sweeps across the main column while the Home and About views swap -->
-<div v-if="v.vt.on" :class="`vt ${v.vt.cls}`" :style="v.vt.style" aria-hidden="true"><div class="vt-panel"><span class="vt-label">{{ v.vt.label }}</span></div></div>
+<!-- Car lift that covers the main column while the Home and About views swap (logic/home.js switchView).
+     The garage wall (.vt-door) rides on the lift: it rises with the car into About and comes down with it on the way back. -->
+<div v-if="v.vt.on" :class="`vt ${v.vt.cls}`" :style="v.vt.style" aria-hidden="true">
+<div class="vt-door">
+<span class="vt-label">{{ v.vt.label }}</span>
+<div class="vt-rig">
+<svg class="vt-car" viewBox="0 0 400 124" fill="none">
+<defs>
+<linearGradient id="vtBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9466f0"/><stop offset=".55" stop-color="#5e10bc"/><stop offset="1" stop-color="#3a1a6e"/></linearGradient>
+<linearGradient id="vtGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2836"/><stop offset="1" stop-color="#0b0a10"/></linearGradient>
+</defs>
+<path d="M14 96C10 96 8 92 9 86L12 72C13 66 18 62 26 61L96 54C118 40 146 24 182 20C214 17 250 18 276 26C296 32 316 44 334 54L368 60C382 63 390 70 391 80L392 92C392 96 389 99 385 99L336 99A26 26 0 0 0 284 99L118 99A26 26 0 0 0 66 99Z" fill="url(#vtBody)"/>
+<path d="M110 55C130 42 152 30 184 27L232 26L232 55Z" fill="url(#vtGlass)"/>
+<path d="M240 26C262 27 284 34 304 50L306 55L240 55Z" fill="url(#vtGlass)"/>
+<path d="M30 70L380 66" stroke="#d4c9f4" stroke-opacity=".35" stroke-width="2"/>
+<path d="M236 58L234 96" stroke="#3a1a6e" stroke-width="2"/>
+<rect x="246" y="64" width="16" height="3" rx="1.5" fill="#d4c9f4" fill-opacity=".6"/>
+<path d="M370 66L389 72L388 79L369 75Z" fill="#80e55c"/>
+<path d="M11 74L23 72L23 80L10 81Z" fill="#ff5a4f"/>
+<g class="vt-wheel"><circle cx="92" cy="100" r="23" fill="#0b0a10" stroke="#1f1c28" stroke-width="2"/><circle cx="92" cy="100" r="11" stroke="#aca7b8" stroke-width="7" stroke-dasharray="4.3 2.6"/><circle cx="92" cy="100" r="3" fill="#80e55c"/></g>
+<g class="vt-wheel"><circle cx="310" cy="100" r="23" fill="#0b0a10" stroke="#1f1c28" stroke-width="2"/><circle cx="310" cy="100" r="11" stroke="#aca7b8" stroke-width="7" stroke-dasharray="4.3 2.6"/><circle cx="310" cy="100" r="3" fill="#80e55c"/></g>
+</svg>
+<div class="vt-plat"></div>
+</div>
+</div>
+<span class="vt-post vt-post--l"></span><span class="vt-post vt-post--r"></span><span class="vt-floor"></span>
+</div>
 <template v-if="v.vm.show">
 <div class="vm-wrap" style="position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
 <button type="button" class="vm-scrim" aria-label="Close video" @click="v.vm.close" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.78); cursor: pointer;"></button>

@@ -5,10 +5,15 @@ import { nextTick } from 'vue'
 import { DCLogic } from './dclogic.js'
 
 // The page has two views: 'home' (every section) and 'about' (the Leadership Team).
-// Moving between them plays a curtain wipe that covers the main column, swaps the view, jumps to the section
-// the visitor picked, then uncovers it. Each nav item's id -> the element it lands on.
+// Moving between them plays a car-lift scene over the main column (markup in pages/index.vue, CSS in site.css):
+//   to About:  the garage fades in and the car rolls onto the lift (cover), the view swaps underneath,
+//              then the lift raises the car and the garage wall with it, revealing the Leadership Team (reveal).
+//   from About: the lift lowers the car and the wall down over the page (cover), the view swaps and jumps to
+//              the section the visitor picked, then the car drives off and the garage fades (reveal).
+// Each nav item's id -> the element it lands on.
 const ANCHOR = { home: 'top', metrics: 'metrics', platform: 'platform', pipelines: 'platform', profiles: 'platform', touchpoints: 'platform', trafficgauge: 'platform', how: 'how', portal: 'portal', contact: 'contact', about: 'about' };
-const VT_IN = 500, VT_HOLD = 90, VT_OUT = 560; // ms, match .vt animations in site.css
+// ms per direction, matching the .vt animations in site.css: cover, pause while covered, reveal
+const VT_MS = { up: [600, 120, 880], down: [860, 120, 760] };
 
 // Intro videos, rotated one per visit (each with its opening frame as the thumbnail)
 const INTROS = [
@@ -93,7 +98,8 @@ export class Component extends DCLogic {
     const main = document.querySelector('main');
     const left = main ? Math.max(0, Math.round(main.getBoundingClientRect().left)) : 0;
     this.vt = true;
-    this.setState({ vt: 'in', vtLeft: left, vtLabel: o.label || '' });
+    const dir = view === 'about' ? 'up' : 'down', ms = VT_MS[dir];
+    this.setState({ vt: 'in', vtDir: dir, vtLeft: left, vtLabel: o.label || '' });
     clearTimeout(this.vtT);
     this.vtT = setTimeout(() => {
       this.setState({ view, vtEnter: view });
@@ -105,10 +111,10 @@ export class Component extends DCLogic {
             this.vt = false;
             this.setState({ vt: null, vtEnter: null });
             if (o.after) o.after();
-          }, VT_OUT);
-        }, VT_HOLD);
+          }, ms[2]);
+        }, ms[1]);
       });
-    }, VT_IN);
+    }, ms[0]);
   }
   introStart() {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -409,7 +415,7 @@ export class Component extends DCLogic {
       home: curView === 'home', about: curView === 'about',
       homeCls: st.vtEnter === 'home' ? 'vt-enter' : '', aboutCls: st.vtEnter === 'about' ? 'vt-enter' : ''
     };
-    const vt = { on: !!st.vt, cls: st.vt === 'out' ? 'is-out' : 'is-in', style: 'left: ' + (st.vtLeft || 0) + 'px;', label: st.vtLabel || '' };
+    const vt = { on: !!st.vt, cls: 'vt--' + (st.vtDir || 'up') + ' ' + (st.vt === 'out' ? 'is-out' : 'is-in'), style: 'left: ' + (st.vtLeft || 0) + 'px;', label: st.vtLabel || '' };
     return {
       view: view, vt: vt,
       intro: intro,
