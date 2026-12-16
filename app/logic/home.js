@@ -1,4 +1,4 @@
-/* Homepage logic: state, scroll-spy, counters, stepper, sample report and video modal.
+/* Homepage logic: state, scroll-spy, counters, sample report and video modal.
  * Server rendering (Nuxt): values that need the browser (screen size, the intro rotation, reduced motion)
  * wait for state.mounted, which pages/index.vue sets once the page is running in the browser. */
 import { DCLogic } from './dclogic.js'
@@ -113,9 +113,6 @@ export class Component extends DCLogic {
     this.lockT = setTimeout(() => { this.lock = false; }, 900);
     this.setState({ active: id, nav: false });
   }
-  stepTo(i) {
-    this.setState({ step: (i + 4) % 4 });
-  }
   openVideo(k) {
     this.pick(k);
     this.setState({ modal: k });
@@ -226,28 +223,14 @@ export class Component extends DCLogic {
     const big = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : Math.round(n).toLocaleString('en-US');
     const f = (target, step) => big(floorTo(target, step) * p) + '+';
     const active = (this.state && this.state.active) || 'home';
-    const names = { home: 'Home', metrics: 'By the numbers', platform: 'Platform', pipelines: 'Pipelines', profiles: 'Profiles', touchpoints: 'TouchPoints', trafficgauge: 'TrafficGauge', how: 'How it works', winback: 'Re-engagement', portal: 'Client portal', contact: 'Contact', about: 'About' };
+    const names = { home: 'Home', metrics: 'By the numbers', platform: 'Platform', pipelines: 'Pipelines', profiles: 'Profiles', touchpoints: 'TouchPoints', trafficgauge: 'TrafficGauge', how: 'How it works', portal: 'Client portal', contact: 'Contact', about: 'About' };
     const kids = ['pipelines', 'profiles', 'touchpoints', 'trafficgauge'];
     const act = {}, go = {};
-    ['home','metrics','platform','pipelines','profiles','touchpoints','trafficgauge','how','winback','portal','contact','about'].forEach((id) => {
+    ['home','metrics','platform','pipelines','profiles','touchpoints','trafficgauge','how','portal','contact','about'].forEach((id) => {
       act[id] = id === active ? 'is-active' : '';
       go[id] = () => this.pick(id);
     });
     if (kids.indexOf(active) > -1) act.platform = 'is-parent';
-    const step = (this.state && typeof this.state.step === 'number') ? this.state.step : 0;
-    const hw = { cls: {}, hid: {}, tab: {}, sel: {}, go: {} };
-    [0, 1, 2, 3].forEach((i) => {
-      const k = 's' + (i + 1);
-      hw.cls[k] = i === step ? 'is-on' : '';
-      hw.hid[k] = i === step ? 'false' : 'true';
-      hw.tab[k] = i === step ? 'is-on' : (i < step ? 'is-done' : '');
-      hw.sel[k] = i === step ? 'true' : 'false';
-      hw.go[k] = () => this.stepTo(i);
-    });
-    hw.track = 'translateX(-' + (step * 100) + '%)';
-    hw.num = '0' + (step + 1);
-    hw.prev = () => this.stepTo(step - 1);
-    hw.next = () => this.stepTo(step + 1);
     const VIDS = [
       { k: 'pipelines', t: 'Pipelines', src: '/assets/video/pipelines.mp4', d: 'Connects to your DMS and ingests your customer, vehicle, sales and service data.' },
       { k: 'profiles', t: 'Profiles', src: '/assets/video/profiles.mp4', d: 'Refines the data Pipelines ingests into audience segments built around your goals.' },
@@ -350,7 +333,6 @@ export class Component extends DCLogic {
       nav: nav,
       rep: this.report(),
       vm: vm,
-      hw: hw,
       act: act, go: go, crumb: names[active] || 'Home',
       setEl: this.setEl,
       texts: f(this.props.texts ?? 9508095, 100000),
