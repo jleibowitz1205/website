@@ -195,12 +195,12 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 /* .vt covers the main column. .vt-door is the garage wall; the lift platform (.vt-plat) and the car sit on its bottom
    edge, so raising the door lifts the car and reveals the page underneath. The posts and floor stay put.
    Timings must match VT_MS in logic/home.js. */
-.vt{position:fixed;top:0;right:0;bottom:0;z-index:55;overflow:hidden;cursor:progress;--rig:min(640px,86%);--post:clamp(14px,2vw,26px)}
+.vt{position:fixed;top:0;right:0;bottom:0;z-index:55;overflow:hidden;cursor:progress;--rig:min(720px,88%);--post:clamp(14px,2vw,26px)}
 .vt-door{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0) 0 95px,rgba(255,255,255,.035) 95px 96px),radial-gradient(120% 90% at 50% 100%,#1f1c28 0%,#0b0a10 65%);will-change:transform}
 .vt-label{position:absolute;left:0;right:0;top:24%;padding:0 24px;text-align:center;font:600 clamp(28px,4vw,52px)/1.1 Rubik,sans-serif;letter-spacing:-.01em;color:#f4f2ee}
 .vt-label::before{content:"";display:block;width:48px;height:4px;margin:0 auto 18px;border-radius:2px;background:#80e55c}
 .vt-rig{position:absolute;left:50%;bottom:0;width:var(--rig);transform:translateX(-50%)}
-.vt-car{display:block;width:78%;height:auto;margin:0 auto;overflow:visible}
+.vt-car{display:block;width:92%;height:auto;margin:0 auto -2px;overflow:visible}
 .vt-wheel{transform-box:fill-box;transform-origin:center}
 .vt-plat{height:14px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(-45deg,#f7e74b 0 12px,#16141c 12px 24px);box-shadow:0 -2px 0 #57535f inset,0 -18px 40px rgba(94,16,188,.35)}
 .vt-post{position:absolute;top:12%;bottom:0;width:var(--post);border-radius:4px 4px 0 0;background:linear-gradient(90deg,#1f1c28,#57535f 45%,#2b2836);box-shadow:0 0 0 1px #0b0a10}
