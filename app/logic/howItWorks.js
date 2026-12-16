@@ -52,7 +52,7 @@ export const CAMPAIGNS = [
       { s: 0, k: 'in', text: "I am, and I'm interested in what you can do. But I refuse to go upside down." },
 
       { s: 1, k: 'out', by: 'Convergence BDC · replied in 35 sec', text: "Totally understand, and that's a smart approach. Palisades like yours are holding solid value right now, so the numbers may be better than you'd expect. A quick appraisal shows exactly where you stand, no pressure. Would a weekday or Saturday work better?" },
-      { s: 1, k: 'in', text: "Weekdays are tough, I'm a single mom. Saturdays are best." },
+      { s: 1, k: 'in', text: 'Weekdays are tough with my work schedule. Saturdays are best.' },
       { s: 1, k: 'out', by: 'Convergence BDC', text: "Saturday it is! We're open 9 to 6. Would 10:00 AM or 1:00 PM work better?" },
       { s: 1, k: 'in', text: '10?' },
 
