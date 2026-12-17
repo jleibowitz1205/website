@@ -200,8 +200,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 .vt-label{position:absolute;left:0;right:0;top:24%;padding:0 24px;text-align:center;font:600 clamp(28px,4vw,52px)/1.1 Rubik,sans-serif;letter-spacing:-.01em;color:#f4f2ee}
 .vt-label::before{content:"";display:block;width:48px;height:4px;margin:0 auto 18px;border-radius:2px;background:#80e55c}
 .vt-rig{position:absolute;left:50%;bottom:0;width:var(--rig);transform:translateX(-50%)}
-.vt-car{display:block;width:92%;height:auto;margin:0 auto -2px;overflow:visible}
-.vt-wheel{transform-box:fill-box;transform-origin:center}
+.vt-car{display:block;width:94%;height:auto;margin:0 auto -1px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.7))}
 .vt-plat{height:14px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(-45deg,#f7e74b 0 12px,#16141c 12px 24px);box-shadow:0 -2px 0 #57535f inset,0 -18px 40px rgba(94,16,188,.35)}
 .vt-post{position:absolute;top:12%;bottom:0;width:var(--post);border-radius:4px 4px 0 0;background:linear-gradient(90deg,#1f1c28,#57535f 45%,#2b2836);box-shadow:0 0 0 1px #0b0a10}
 .vt-post::before{content:"";position:absolute;left:50%;top:10px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#80e55c;box-shadow:0 0 10px 2px rgba(128,229,92,.7)}
@@ -211,7 +210,6 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 /* up to About: garage fades in, car rolls onto the lift, then the lift raises car + wall */
 .vt--up.is-in{animation:vtFadeIn .22s ease both}
 .vt--up.is-in .vt-car{animation:vtRollIn .6s cubic-bezier(.2,.75,.3,1) both}
-.vt--up.is-in .vt-wheel{animation:vtSpin .6s cubic-bezier(.2,.75,.3,1) both}
 .vt--up.is-in .vt-label{animation:vtLabelIn .5s .1s ease both}
 .vt--up.is-out .vt-door{animation:vtLiftUp .88s cubic-bezier(.55,0,.3,1) forwards}
 .vt--up.is-out .vt-car{animation:vtSquat .3s ease}
@@ -221,14 +219,12 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 .vt--down.is-in .vt-post,.vt--down.is-in .vt-floor{animation:vtFadeIn .2s ease both}
 .vt--down.is-in .vt-car{animation:vtSettle .3s .8s ease}
 .vt--down.is-out .vt-car{animation:vtDriveOff .55s cubic-bezier(.55,0,.85,.35) forwards}
-.vt--down.is-out .vt-wheel{animation:vtSpin .55s cubic-bezier(.55,0,.85,.35) both}
 .vt--down.is-out .vt-label{animation:vtFadeOut .2s ease forwards}
 .vt--down.is-out{animation:vtFadeOut .26s .48s ease forwards}
 @keyframes vtFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes vtFadeOut{to{opacity:0}}
-@keyframes vtRollIn{from{transform:translateX(-120vw)}to{transform:none}}
-@keyframes vtDriveOff{to{transform:translateX(120vw)}}
-@keyframes vtSpin{from{transform:rotate(-900deg)}to{transform:none}}
+@keyframes vtRollIn{from{transform:translateX(-120vw);filter:blur(6px) drop-shadow(0 10px 14px rgba(0,0,0,.7))}70%{filter:blur(1px) drop-shadow(0 10px 14px rgba(0,0,0,.7))}to{transform:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.7))}}
+@keyframes vtDriveOff{30%{filter:drop-shadow(0 10px 14px rgba(0,0,0,.7))}to{transform:translateX(120vw);filter:blur(6px) drop-shadow(0 10px 14px rgba(0,0,0,.7))}}
 @keyframes vtLiftUp{0%{transform:none}12%{transform:translateY(4px)}100%{transform:translateY(-100%)}}
 @keyframes vtLower{from{transform:translateY(-100%)}to{transform:none}}
 @keyframes vtSquat{0%,100%{transform:none}40%{transform:translateY(3px)}}

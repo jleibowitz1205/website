@@ -348,50 +348,7 @@ onBeforeUnmount(() => {
 <div class="vt-door">
 <span class="vt-label">{{ v.vt.label }}</span>
 <div class="vt-rig">
-<svg class="vt-car" viewBox="0 0 600 172" fill="none">
-<defs>
-<linearGradient id="vtPaint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48cff"/><stop offset=".35" stop-color="#7a2cf0"/><stop offset=".7" stop-color="#4b12a8"/><stop offset="1" stop-color="#26085c"/></linearGradient>
-<linearGradient id="vtSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".78" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="vtGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3548"/><stop offset=".5" stop-color="#121018"/><stop offset="1" stop-color="#050408"/></linearGradient>
-<linearGradient id="vtCarbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2836"/><stop offset="1" stop-color="#0b0a10"/></linearGradient>
-<radialGradient id="vtHead" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4fff0"/><stop offset="1" stop-color="#80e55c" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="305" cy="170" rx="280" ry="5" fill="#000" fill-opacity=".55"/>
-<path d="M64 92L76 46L86 46L80 92Z" fill="url(#vtCarbon)"/>
-<path d="M98 86L104 46L112 46L108 86Z" fill="#16141c"/>
-<path d="M14 42L128 34L132 42L18 52Z" fill="url(#vtCarbon)"/>
-<path d="M14 42L128 34L129 37L15 45Z" fill="#7a2cf0"/>
-<path d="M24 146L18 120L22 104L64 92L104 84L184 66L252 56L316 53L346 60L408 90L500 110L562 122L593 132L596 142L586 146L516 146L516 132A46 46 0 0 0 424 132L424 146L186 146L186 132A46 46 0 0 0 94 132L94 146Z" fill="url(#vtPaint)"/>
-<path d="M24 146L18 120L22 104L64 92L104 84L184 66L252 56L316 53L346 60L408 90L500 110L562 122L593 132L596 142L586 146L516 146L516 132A46 46 0 0 0 424 132L424 146L186 146L186 132A46 46 0 0 0 94 132L94 146Z" fill="url(#vtSheen)"/>
-<path d="M186 146L186 128L300 118L424 124L424 146Z" fill="#1a0540" fill-opacity=".55"/>
-<path d="M194 100L258 90L236 122L194 124Z" fill="#07060a"/>
-<path d="M204 104L246 98M202 111L240 106M200 118L234 114" stroke="#2b2836" stroke-width="2"/>
-<path d="M104 88L252 60" stroke="#e6dcff" stroke-opacity=".45" stroke-width="1.5"/>
-<path d="M412 96L590 134" stroke="#e6dcff" stroke-opacity=".35" stroke-width="1.5"/>
-<path d="M300 96L292 140" stroke="#26085c" stroke-width="2"/>
-<path d="M262 100L420 104" stroke="#26085c" stroke-opacity=".7" stroke-width="1.5"/>
-<path d="M262 62L316 57L342 63L394 91L300 93L256 86Z" fill="url(#vtGlass)"/>
-<path d="M300 60L330 61L368 84L344 85Z" fill="#fff" fill-opacity=".08"/>
-<path d="M292 60L288 92" stroke="#26085c" stroke-width="3"/>
-<path d="M386 90L398 82L412 84L404 93Z" fill="#4b12a8"/>
-<path d="M546 121L591 131L588 135L550 127Z" fill="#f4fff0"/>
-<ellipse cx="575" cy="130" rx="26" ry="8" fill="url(#vtHead)" fill-opacity=".7"/>
-<path d="M18 110L44 102L44 106L20 115Z" fill="#ff3b30"/>
-<path d="M18 110L44 102L44 106L20 115Z" fill="#ff3b30" style="filter: blur(2px);" fill-opacity=".8"/>
-<path d="M516 146L598 144L598 150L516 152Z" fill="#0b0a10"/>
-<path d="M20 140L94 142L94 151L26 151Z" fill="#0b0a10"/>
-<path d="M36 142V151M52 142V151M68 142V151M82 142V151" stroke="#2b2836" stroke-width="2"/>
-<g>
-<circle cx="140" cy="132" r="38" fill="#0b0a0e"/><circle cx="140" cy="132" r="35" stroke="#1f1c28" stroke-width="3"/>
-<circle cx="140" cy="132" r="27" fill="#2b2836"/><rect x="152" y="110" width="9" height="22" rx="4" fill="#80e55c"/>
-<g class="vt-wheel"><circle cx="140" cy="132" r="28" stroke="#d9d4e6" stroke-width="3"/><circle cx="140" cy="132" r="18" stroke="#c9c4d6" stroke-width="16" stroke-dasharray="3 8.3"/><circle cx="140" cy="132" r="7" fill="#16141c" stroke="#c9c4d6" stroke-width="2"/></g>
-</g>
-<g>
-<circle cx="470" cy="132" r="38" fill="#0b0a0e"/><circle cx="470" cy="132" r="35" stroke="#1f1c28" stroke-width="3"/>
-<circle cx="470" cy="132" r="27" fill="#2b2836"/><rect x="482" y="110" width="9" height="22" rx="4" fill="#80e55c"/>
-<g class="vt-wheel"><circle cx="470" cy="132" r="28" stroke="#d9d4e6" stroke-width="3"/><circle cx="470" cy="132" r="18" stroke="#c9c4d6" stroke-width="16" stroke-dasharray="3 8.3"/><circle cx="470" cy="132" r="7" fill="#16141c" stroke="#c9c4d6" stroke-width="2"/></g>
-</g>
-</svg>
+<img class="vt-car" src="/assets/lift-car.webp" alt="" width="1232" height="274" decoding="async">
 <div class="vt-plat"></div>
 </div>
 </div>
