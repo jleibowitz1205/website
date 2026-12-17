@@ -430,7 +430,7 @@ onBeforeUnmount(() => {
 <template v-if="v.vm.show">
 <div class="vm-wrap" style="position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
 <button type="button" class="vm-scrim" aria-label="Close video" @click="v.vm.close" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.78); cursor: pointer;"></button>
-<ScrollArea class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title" tabindex="-1" :ref="vmBoxRef" @keydown="v.vm.keys" style="position: relative; width: 100%; max-width: 980px; max-height: 100%; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.5); outline: none;">
+<ScrollArea class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title" tabindex="-1" :ref="vmBoxRef" @keydown="v.vm.keys" style="position: relative; width: 100%; max-width: 1180px; max-height: 100%; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.5); outline: none;">
 <div style="display: flex; align-items: center; gap: 16px;">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">{{ v.vm.step }}</span>
@@ -438,9 +438,17 @@ onBeforeUnmount(() => {
 </div>
 <button type="button" class="vm-x" aria-label="Close video" @click="v.vm.close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2b2836; background: transparent; color: #f4f2ee; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
+<div class="vm-body">
 <video class="vm-video" :src="v.vm.src" :controls="v.vm.yes" :playsinline="v.vm.yes" preload="auto" @loadeddata="v.vm.start" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000;"></video>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
-<p style="margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 22px; color: #aca7b8;">{{ v.vm.desc }}</p>
+<div class="vm-copy">
+<p class="vm-tag">{{ v.vm.tag }}</p>
+<p class="vm-desc">{{ v.vm.desc }}</p>
+<ul class="vm-points">
+<li v-for="t in v.vm.points" :key="t"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>{{ t }}</li>
+</ul>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 24px;">
 <div style="display: flex; gap: 8px;">
 <button type="button" class="btn-ghost vm-nav" @click="v.vm.prev" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font: 500 14px/20px Inter, sans-serif; cursor: pointer;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>{{ v.vm.prevName }}</button>
 <button type="button" class="btn-neon vm-nav" @click="v.vm.next" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: 8px; border: 0; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; cursor: pointer;">{{ v.vm.nextName }}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>

@@ -3,6 +3,7 @@
  * wait for state.mounted, which pages/index.vue sets once the page is running in the browser. */
 import { nextTick } from 'vue'
 import { DCLogic } from './dclogic.js'
+import { PRODUCTS } from './products.js'
 
 // The page has two views: 'home' (every section) and 'about' (the Leadership Team).
 // Moving between them plays a car-lift scene over the main column (markup in pages/index.vue, CSS in site.css):
@@ -330,12 +331,7 @@ export class Component extends DCLogic {
       go[id] = (e) => this.navTo(id, e);
     });
     if (kids.indexOf(active) > -1) act.platform = 'is-parent';
-    const VIDS = [
-      { k: 'pipelines', t: 'Pipelines', src: '/assets/video/pipelines.mp4', d: 'Connects to your DMS and ingests your customer, vehicle, sales and service data.' },
-      { k: 'profiles', t: 'Profiles', src: '/assets/video/profiles.mp4', d: 'Refines the data Pipelines ingests into audience segments built around your goals.' },
-      { k: 'touchpoints', t: 'TouchPoints', src: '/assets/video/touchpoints.mp4', d: 'Reaches customers by text first, and email too, with AI and human agents handling every reply.' },
-      { k: 'trafficgauge', t: 'TrafficGauge', src: '/assets/video/trafficgauge.mp4', d: 'The reporting stack that gauges how every executed campaign performed.' }
-    ];
+    const VIDS = PRODUCTS.map((p) => ({ k: p.k, t: p.name, src: p.video, tag: p.tagline, d: p.intro, pts: p.points }));
     const mk = this.state && this.state.modal;
     const vi = VIDS.findIndex((v) => v.k === mk);
     const cur = VIDS[vi] || VIDS[0];
@@ -344,7 +340,7 @@ export class Component extends DCLogic {
     if (!this.focusVm) this.focusVm = (el) => { if (el && el !== this.vmEl) { this.vmEl = el; setTimeout(() => { if (el.isConnected && !el.contains(document.activeElement)) el.focus(); }, 0); } if (!el) this.vmEl = null; };
     const vm = {
       show: vi > -1, yes: true, focus: this.focusVm,
-      title: cur.t, desc: cur.d, src: cur.src, step: 'Step ' + (vi + 1) + ' of 4 · 30-second overview',
+      title: cur.t, tag: cur.tag, desc: cur.d, points: cur.pts, src: cur.src, step: 'Step ' + (vi + 1) + ' of 4 · 30-second overview',
       prevName: pv.t, nextName: nx.t,
       prev: () => this.openVideo(pv.k), next: () => this.openVideo(nx.k),
       close: () => this.setState({ modal: null }),
