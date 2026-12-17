@@ -348,7 +348,7 @@ onBeforeUnmount(() => {
 <div class="vt-door">
 <span class="vt-label">{{ v.vt.label }}</span>
 <div class="vt-rig">
-<img class="vt-car" src="/assets/lift-car.webp" alt="" width="1232" height="274" decoding="async">
+<div class="vt-car"><img class="vt-car-img" src="/assets/lift-car.webp" alt="" width="1232" height="274" decoding="async"><img class="vt-wheel" src="/assets/lift-car-wheel-rear.webp" alt="" style="left: 11.688%; top: 38.321%; width: 11.039%; transform-origin: 50% 50%;"><img class="vt-wheel" src="/assets/lift-car-wheel-front.webp" alt="" style="left: 76.299%; top: 44.526%; width: 11.039%; transform-origin: 50.37% 50%;"></div>
 <div class="vt-plat"></div>
 </div>
 </div>
