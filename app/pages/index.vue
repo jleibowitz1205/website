@@ -19,17 +19,58 @@ function openInquiry() {
   inquiry.value = true
 }
 
+// Search and social tags. SITE is the address Google should treat as the real one once the domain moves
+// (www, matching what Google already has indexed for the current convergenceauto.com).
+const SITE = 'https://www.convergenceauto.com'
 useSeoMeta({
   title: 'Convergence | Automotive direct messaging for dealerships',
-  description: 'Convergence turns your DMS and CRM data into personal texts and emails that bring sales and service customers back, answered by our own BDC and booked straight into your CRM and service scheduler.',
+  description: 'Convergence turns dealership DMS and CRM data into personal texts that bring sales and service customers back, answered by our BDC and booked into your CRM.',
   ogTitle: 'Convergence | Automotive direct messaging',
   ogDescription: "Your data is the fuel. We're the engine. Pipelines, Profiles, TouchPoints and TrafficGauge: one customer journey.",
   ogType: 'website',
-  ogUrl: 'https://convergenceauto.com/',
+  ogUrl: `${SITE}/`,
   ogSiteName: 'Convergence',
   twitterCard: 'summary',
 })
-useHead({ link: [{ rel: 'canonical', href: 'https://convergenceauto.com/' }] })
+// Structured data: tells Google who the company is (name, logo, address, phone, social profiles),
+// which feeds the brand knowledge panel and rich results.
+const ORG = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#organization`,
+  name: 'Convergence',
+  alternateName: 'Convergence Auto',
+  url: `${SITE}/`,
+  logo: `${SITE}/icon-192.png`,
+  description: 'Automotive direct messaging for dealerships and dealer groups: personal texts built from DMS and CRM data, answered by a dedicated BDC and booked into the CRM and service scheduler.',
+  telephone: '+1-410-384-6518',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '11350 McCormick Road, EP2 Suite 701',
+    addressLocality: 'Hunt Valley',
+    addressRegion: 'MD',
+    postalCode: '21031',
+    addressCountry: 'US',
+  },
+  contactPoint: [{
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: '+1-410-384-6518',
+    areaServed: 'US',
+    availableLanguage: 'English',
+    hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' },
+  }],
+  sameAs: ['https://www.linkedin.com/company/107691546', 'https://www.youtube.com/@ConvergenceAuto'],
+}
+useHead({
+  link: [{ rel: 'canonical', href: `${SITE}/` }],
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [ORG, { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Convergence', publisher: { '@id': `${SITE}/#organization` } }],
+    }),
+  }],
+})
 
 let anim = null
 onMounted(async () => {
@@ -199,7 +240,7 @@ onBeforeUnmount(() => {
 
 <HowItWorks @inquire="openInquiry" />
 
-<section id="portal" data-spy="portal" aria-labelledby="portal-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 96px 0;">
+<section id="portal" data-spy="portal" aria-labelledby="portal-h" data-nosnippet style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 96px 0;">
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px;">
 <div style="flex: 1 1 0; min-width: 240px; display: flex; flex-direction: column; gap: 16px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Client portal</span>
@@ -324,7 +365,7 @@ onBeforeUnmount(() => {
 </div>
 <nav aria-label="Footer" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f4f2ee;">Company</span>
-<a href="#about" @click="v.go.about" style="color: #aca7b8; text-decoration: none;">About</a><a href="#how" @click="v.go.how" style="color: #aca7b8; text-decoration: none;">How it works</a><a href="#contact" @click="v.go.contact" style="color: #aca7b8; text-decoration: none;">Knowledge base</a><a href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Portal log in</a>
+<a href="#about" @click="v.go.about" style="color: #aca7b8; text-decoration: none;">About</a><a href="#how" @click="v.go.how" style="color: #aca7b8; text-decoration: none;">How it works</a><a href="https://info.convergenceauto.com/knowledgebase" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Knowledge base</a><a href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Portal log in</a>
 </nav>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f4f2ee;">Contact</span>
