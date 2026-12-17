@@ -4,9 +4,11 @@ The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt
 
 | Path | What |
 | --- | --- |
-| `app/pages/index.vue` | The homepage, also served at `/about` (opens on the Leadership Team view; moving between the two plays the car-lift transition without reloading): markup, page titles and social tags, and the journey animation |
-| `app/router.options.ts` | Keeps the router from scrolling when moving between `/` and `/about` (the page logic does it) |
-| `app/logic/home.js` | Page logic: scroll-spy nav, metric counters, "How it works" stepper, intro video, sample TrafficGauge report, product video modal |
+| `app/pages/index.vue` | The whole site: one page with a view per address (Home, Platform, each product, How it works, Client portal, About). Only the current view is rendered, so every address pre-renders as its own page for search engines; moving between them changes the address without reloading (car-lift transition to and from About, a quick fade otherwise). Also the head tags and the journey animation |
+| `app/logic/pages.js` | Every address: its path, search title and description. Add a page here, in `definePageMeta` in `index.vue`, in `nuxt.config.ts` prerender routes and in `public/sitemap.xml` |
+| `app/logic/products.js` | The four products' page copy and videos (`components/ProductPage.vue` shows them at `/platform/<product>`) |
+| `app/router.options.ts` | Keeps the router from scrolling between the site's addresses (the page logic does it) |
+| `app/logic/home.js` | Page logic: views and nav, scroll-spy, metric counters, intro video (Home only), sample TrafficGauge report |
 | `app/analytics/tracker.js` | Analytics tracker: visitors, sessions, page views, clicks, calls, forms, scroll, video (see "Analytics") |
 | `app/plugins/analytics.client.ts` | Starts the tracker in the browser and reports route changes |
 | `app/components/InquiryModal.vue` | "Talk to our team" inquiry form (modal), opened from the re-engagement section and the sidebar's Company list |

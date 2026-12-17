@@ -1,25 +1,28 @@
 <script setup>
-// Homepage. The markup below was converted from the original page template; the logic lives in ~/logic/home.js.
-import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
+// The whole site. Every address (logic/pages.js) is a view of this one page: Home, Platform, each product,
+// How it works, Client portal and About. Only the current view is rendered, so each address pre-renders as its own
+// page for search engines; moving between them changes the address without a reload. Logic: ~/logic/home.js.
+import { computed, nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { ScrollArea } from '@jleibowitz1205/ui-components'
-import { Component, INTROS, isAboutPath } from '~/logic/home.js'
+import { Component, INTROS } from '~/logic/home.js'
+import { PAGES, SITE, pageForPath } from '~/logic/pages.js'
+import { PRODUCTS } from '~/logic/products.js'
 
-// This page also answers at /about, where it opens on the Leadership Team view. One page (same key) for both
-// addresses, so moving between them plays the car-lift transition instead of reloading the page.
-definePageMeta({ alias: ['/about'], key: 'home' })
+// One page (same key) for every address. Keep this list in step with logic/pages.js.
+definePageMeta({
+  alias: ['/platform', '/platform/pipelines', '/platform/profiles', '/platform/touchpoints', '/platform/trafficgauge', '/how-it-works', '/client-portal', '/about'],
+  key: 'home',
+})
 const route = useRoute()
 const router = useRouter()
 
 const comp = new Component()
 comp.router = router
-if (isAboutPath(route.path)) comp.setState({ view: 'about', active: 'about' })
-const isAbout = computed(() => comp.state.view === 'about')
+const startView = pageForPath(route.path)
+if (startView !== 'home') comp.setState({ view: startView, active: startView })
+const page = computed(() => PAGES[comp.state.view || 'home'])
 const v = computed(() => comp.renderVals())
 const mounted = computed(() => !!comp.state.mounted)
-
-// Every box that can scroll is a Convergence UI ScrollArea, so its scrollbar is the branded one.
-// The video dialog's focus hook needs the element, not the component; a stable function keeps Vue from re-running it each render.
-const vmBoxRef = (c) => v.value.vm.focus(c ? c.$el : null)
 
 // "Talk to our team" inquiry form (components/InquiryModal.vue)
 const inquiry = ref(false)
@@ -28,20 +31,15 @@ function openInquiry() {
   inquiry.value = true
 }
 
-// Search and social tags. SITE is the address Google should treat as the real one once the domain moves
-// (www, matching what Google already has indexed for the current convergenceauto.com).
-const SITE = 'https://www.convergenceauto.com'
+// Search and social tags for the current view. SITE (logic/pages.js) is the address Google should treat as the real
+// one once the domain moves (www, matching what Google already has indexed for the current convergenceauto.com).
 useSeoMeta({
-  title: () => isAbout.value ? 'Leadership Team | Convergence' : 'Convergence | Automotive direct messaging for dealerships',
-  description: () => isAbout.value
-    ? 'Meet the Convergence leadership team: dealership operators, data engineers and BDC leaders who bring sales and service customers back to the store.'
-    : 'Convergence turns dealership DMS and CRM data into personal texts that bring sales and service customers back, answered by our BDC and booked into your CRM.',
-  ogTitle: () => isAbout.value ? 'Leadership Team | Convergence' : 'Convergence | Automotive direct messaging',
-  ogDescription: () => isAbout.value
-    ? 'The people behind every Convergence program.'
-    : "Your data is the fuel. We're the engine. Pipelines, Profiles, TouchPoints and TrafficGauge: one customer journey.",
+  title: () => page.value.title,
+  description: () => page.value.description,
+  ogTitle: () => page.value.title,
+  ogDescription: () => page.value.description,
   ogType: 'website',
-  ogUrl: () => `${SITE}${isAbout.value ? '/about' : '/'}`,
+  ogUrl: () => SITE + page.value.path,
   ogSiteName: 'Convergence',
   // Link-preview image (LinkedIn, texts, Slack...): the Convergence primary logo (purple mark beside the wordmark, wordmark in white) on black, 1200x630 (public/og-image.png)
   ogImage: `${SITE}/og-image.png`,
@@ -81,7 +79,7 @@ const ORG = {
   sameAs: ['https://www.linkedin.com/company/107691546', 'https://www.youtube.com/@ConvergenceAuto'],
 }
 useHead({
-  link: [{ rel: 'canonical', href: () => `${SITE}${isAbout.value ? '/about' : '/'}` }],
+  link: [{ rel: 'canonical', href: () => SITE + page.value.path }],
   script: [{
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
@@ -97,26 +95,32 @@ useHead({
 const POSTERS = JSON.stringify(INTROS.map((c) => c.poster))
 useHead({
   script: [{
-    // Old links to /#about (before About had its own address) go to /about
-    key: 'about-redirect',
-    innerHTML: `if(location.hash==='#about'&&location.pathname==='/')location.replace('/about')`,
+    // Old links to sections that are now their own pages (/#about, /#how ...) go to those pages
+    key: 'old-section-links',
+    innerHTML: `(function(){var m={'#about':'/about','#platform':'/platform','#how':'/how-it-works','#portal':'/client-portal'};if(location.pathname==='/'&&m[location.hash])location.replace(m[location.hash])})()`,
   }, {
     key: 'intro-cover',
-    innerHTML: `(function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var P=${POSTERS},n=P.length,l=parseInt(localStorage.getItem('cv-intro'),10),i=isNaN(l)?Math.floor(Math.random()*n):(l+1)%n;localStorage.setItem('cv-intro',String(i));window.__cvIntro=i;document.documentElement.style.setProperty('--intro-poster','url('+P[i]+')')}catch(e){}})()`,
+    innerHTML: `(function(){try{if(location.pathname!=='/'||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var P=${POSTERS},n=P.length,l=parseInt(localStorage.getItem('cv-intro'),10),i=isNaN(l)?Math.floor(Math.random()*n):(l+1)%n;localStorage.setItem('cv-intro',String(i));window.__cvIntro=i;document.documentElement.style.setProperty('--intro-poster','url('+P[i]+')')}catch(e){}})()`,
   }],
 })
 
+// Journey animation (Lottie) on the Platform view, loaded only in the browser, whenever that view is shown
 let anim = null
-onMounted(async () => {
-  comp.setState({ mounted: true })
-  comp.componentDidMount()
-  // Journey animation (Lottie), loaded only in the browser
+async function journey() {
   const el = document.getElementById('journey-lottie')
-  if (!el) return
+  if (!el) { anim?.destroy(); anim = null; return }
+  if (anim && el.contains(anim.renderer?.svgElement)) return
+  anim?.destroy()
   const { default: lottie } = await import('lottie-web/build/player/lottie_light')
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: !reduce, autoplay: !reduce, path: '/assets/convergence-journey-dark.json' })
   if (reduce) anim.addEventListener('DOMLoaded', () => anim.goToAndStop(395, true))
+}
+watch(() => comp.state.view, () => nextTick(journey))
+onMounted(() => {
+  comp.setState({ mounted: true })
+  comp.componentDidMount()
+  journey()
 })
 onBeforeUnmount(() => {
   comp.componentWillUnmount()
@@ -125,7 +129,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-<div v-if="!mounted" class="intro-cover" aria-hidden="true"></div>
+<div v-if="!mounted && startView === 'home'" class="intro-cover" aria-hidden="true"></div>
 <div style="width: 100%; display: flex; flex-wrap: wrap; align-items: stretch; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #f4f2ee; background: #000;">
 <template v-if="v.intro.on">
 <div class="intro" :ref="v.intro.wrapRef" role="dialog" aria-label="Convergence intro video" :style="`height: ${v.intro.h}px;`">
@@ -138,28 +142,28 @@ onBeforeUnmount(() => {
 </template>
 <div class="mbar" style="position: sticky; top: 0; z-index: 60; flex: 1 1 100%; align-items: center; gap: 8px; height: 60px; padding: 0 16px 0 8px; box-sizing: border-box; background: rgba(0,0,0,0.92); border-bottom: 1px solid #1c1a22; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);">
 <button type="button" class="mbar-btn" :ref="v.nav.btnRef" aria-label="Open menu" :aria-expanded="v.nav.exp" aria-controls="site-nav" @click="v.nav.toggle" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a href="/#top" @click="v.go.home" style="display: flex; align-items: center; min-width: 0;"><img src="/assets/convergence-logo-white.png" alt="Convergence" style="height: 22px; width: auto; max-width: 100%;"></a>
+<a href="/" @click="v.go.home" style="display: flex; align-items: center; min-width: 0;"><img src="/assets/convergence-logo-white.png" alt="Convergence" style="height: 22px; width: auto; max-width: 100%;"></a>
 <a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="margin-left: auto; flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 8px; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; text-decoration: none; white-space: nowrap;">Book a demo</a>
 </div>
 <aside id="site-nav" :class="`side ${v.nav.cls}`" aria-label="Site navigation" @keydown="v.nav.keys" style="flex: 1 1 256px; max-width: 100%; background: #000; color: #f4f2ee;">
 <ScrollArea class="side-sticky" tone="nav" fade label="Site navigation" style="position: sticky; top: 0; display: flex; flex-direction: column; gap: var(--side-gap, 16px); padding: var(--side-pad, 16px) 12px; box-sizing: border-box;">
-<div style="display: flex; align-items: center; gap: 8px;"><a href="/#top" @click="v.go.home" style="flex: 1; min-width: 0; display: flex; align-items: center; height: var(--side-logo, 40px); padding: 0 8px;"><img src="/assets/convergence-logo-white.png" alt="Convergence" style="height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left;"></a><button type="button" class="side-x" :ref="v.nav.xRef" aria-label="Close menu" @click="v.nav.close" style="flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="display: flex; align-items: center; gap: 8px;"><a href="/" @click="v.go.home" style="flex: 1; min-width: 0; display: flex; align-items: center; height: var(--side-logo, 40px); padding: 0 8px;"><img src="/assets/convergence-logo-white.png" alt="Convergence" style="height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left;"></a><button type="button" class="side-x" :ref="v.nav.xRef" aria-label="Close menu" @click="v.nav.close" style="flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav aria-label="Sections">
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;">
-<li><a :class="`side-item ${v.act.home}`" href="/#top" @click="v.go.home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Home</span></a></li>
+<li><a :class="`side-item ${v.act.home}`" href="/" @click="v.go.home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Home</span></a></li>
 <li><a :class="`side-item ${v.act.metrics}`" href="/#metrics" @click="v.go.metrics"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">By the numbers</span></a></li>
-<li><a :class="`side-item ${v.act.platform}`" href="/#platform" @click="v.go.platform"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Platform</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M6 9l6 6 6-6"/></svg></a></li>
+<li><a :class="`side-item ${v.act.platform}`" href="/platform" @click="v.go.platform"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Platform</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M6 9l6 6 6-6"/></svg></a></li>
 <li><ul class="side-sub" style="list-style: none; margin: 2px 0 4px; padding: 0 0 0 32px; display: flex; flex-direction: column; gap: 2px;">
-<li><a :class="v.act.pipelines" href="/#platform" @click="v.vm.open.pipelines" style="display: flex; align-items: center; justify-content: space-between;">Pipelines<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
-<li><a :class="v.act.profiles" href="/#platform" @click="v.vm.open.profiles" style="display: flex; align-items: center; justify-content: space-between;">Profiles<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
-<li><a :class="v.act.touchpoints" href="/#platform" @click="v.vm.open.touchpoints" style="display: flex; align-items: center; justify-content: space-between;">TouchPoints<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
-<li><a :class="v.act.trafficgauge" href="/#platform" @click="v.vm.open.trafficgauge" style="display: flex; align-items: center; justify-content: space-between;">TrafficGauge<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a :class="v.act.pipelines" href="/platform/pipelines" @click="v.go.pipelines" style="display: flex; align-items: center; justify-content: space-between;">Pipelines<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a :class="v.act.profiles" href="/platform/profiles" @click="v.go.profiles" style="display: flex; align-items: center; justify-content: space-between;">Profiles<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a :class="v.act.touchpoints" href="/platform/touchpoints" @click="v.go.touchpoints" style="display: flex; align-items: center; justify-content: space-between;">TouchPoints<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
+<li><a :class="v.act.trafficgauge" href="/platform/trafficgauge" @click="v.go.trafficgauge" style="display: flex; align-items: center; justify-content: space-between;">TrafficGauge<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity: .7;"><path d="M8 5v14l11-7z"/></svg></a></li>
 </ul></li>
-<li><a :class="`side-item ${v.act.how}`" href="/#how" @click="v.go.how"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">How it works</span></a></li>
-<li><a :class="`side-item ${v.act.portal}`" href="/#portal" @click="v.go.portal"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Client portal</span></a></li>
+<li><a :class="`side-item ${v.act.how}`" href="/how-it-works" @click="v.go.how"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">How it works</span></a></li>
+<li><a :class="`side-item ${v.act.portal}`" href="/client-portal" @click="v.go.portal"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Client portal</span></a></li>
 <li style="padding: var(--side-lab, 16px) 12px 4px; font: 600 11px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #aca7b8;">Company</li>
-<li><a class="side-item" href="/#contact" @click.prevent="openInquiry" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Talk to our team</span></a></li>
-<li><a :class="`side-item ${v.act.contact}`" href="/#contact" @click="v.go.contact"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Contact</span></a></li>
+<li><a class="side-item" href="#contact" @click.prevent="openInquiry" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Talk to our team</span></a></li>
+<li><a :class="`side-item ${v.act.contact}`" href="#contact" @click="v.go.contact"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">Contact</span></a></li>
 <li><a :class="`side-item ${v.act.about}`" href="/about" @click="v.go.about"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h16"/><path d="M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01"/></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis;">About</span></a></li>
 <li><a class="side-item" href="https://portal.convergenceauto.com" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span style="flex: 1;">Portal log in</span></a></li>
 </ul>
@@ -173,8 +177,9 @@ onBeforeUnmount(() => {
 <button type="button" :class="`nav-scrim ${v.nav.cls}`" aria-label="Close menu" tabIndex="-1" @click="v.nav.close" style="position: fixed; inset: 0; z-index: 65; border: 0; background: rgba(0,0,0,0.6); cursor: pointer;"></button>
 <main style="flex: 999 1 560px; min-width: 0;">
 
-<!-- Home view: every section. "About" swaps it for the Leadership Team view below (curtain transition, logic/home.js). -->
-<div v-show="v.view.home" :class="`view ${v.view.homeCls}`">
+<!-- One view per address (logic/pages.js); only the current one is rendered. Contact and the footer are on every page. -->
+<!-- Home: hero and the numbers -->
+<div v-if="v.view.home" :class="`view ${v.view.cls.home}`">
 <section id="top" data-spy="home" style="background: #000; color: #f4f2ee; padding: 72px 0 96px;">
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px;">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
@@ -183,7 +188,7 @@ onBeforeUnmount(() => {
 <p style="margin: 0; font-size: 19px; line-height: 30px; color: #aca7b8; max-width: 560px;">Convergence turns your DMS and CRM data into personal texts and emails that bring sales and service customers back — answered by our own BDC and booked straight into your CRM and service scheduler.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">
 <a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 28px; border-radius: 8px; background: #80e55c; color: #000; font-weight: 600; font-size: 16px; text-decoration: none;">Book a demo<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn-ghost" href="/#how" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; font-size: 16px; text-decoration: none;">See how it works</a>
+<a class="btn-ghost" href="/how-it-works" @click="v.go.how" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; font-size: 16px; text-decoration: none;">See how it works</a>
 </div>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; color: #f4f2ee;">
 <li style="display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#80e55c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Turnkey — we run it for you</li>
@@ -256,28 +261,41 @@ onBeforeUnmount(() => {
 </div>
 </div>
 </section>
+</div>
 
+<!-- Platform: the four products on one journey -->
+<div v-if="v.view.platform" :class="`view ${v.view.cls.platform}`">
 <section id="platform" data-spy="platform" aria-labelledby="platform-h" style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 96px 0;">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 48px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">The platform</span>
-<h2 id="platform-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">Four products. One customer journey.</h2>
+<h1 id="platform-h" class="sec-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">Four products. One customer journey.</h1>
 <p style="margin: 0; font-size: 18px; line-height: 28px; color: #aca7b8;">From the data you already own to the appointment on the books — each piece hands off to the next.</p>
 </div>
 <figure style="position: relative; margin: 0;">
 <div id="journey-lottie" data-keep="1" role="img" aria-label="Animation of the Convergence journey: customer data flows from your DMS into Pipelines, is refined into segments in Profiles, reaches customers by text and email in TouchPoints and turns into replies, link clicks, inbound calls and sales and service appointments, and is measured in TrafficGauge." style="width: 100%; aspect-ratio: 1200 / 420;"></div>
-<button type="button" class="spot" aria-label="Learn more about Pipelines: play a 30-second video" @click="v.vm.open.pipelines" style="position: absolute; left: 12.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about Profiles: play a 30-second video" @click="v.vm.open.profiles" style="position: absolute; left: 34.58%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TouchPoints: play a 30-second video" @click="v.vm.open.touchpoints" style="position: absolute; left: 56.25%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TrafficGauge: play a 30-second video" @click="v.vm.open.trafficgauge" style="position: absolute; left: 77.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button>
+<button type="button" class="spot" aria-label="Learn more about Pipelines" @click="v.go.pipelines" style="position: absolute; left: 12.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about Profiles" @click="v.go.profiles" style="position: absolute; left: 34.58%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TouchPoints" @click="v.go.touchpoints" style="position: absolute; left: 56.25%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button><button type="button" class="spot" aria-label="Learn more about TrafficGauge" @click="v.go.trafficgauge" style="position: absolute; left: 77.92%; top: 42%; width: 17.5%; height: 52%; border: 0; border-radius: 16px; background: transparent; cursor: pointer;"></button>
 </figure>
+<ol class="pl-cards">
+<li v-for="(pr, i) in PRODUCTS" :key="pr.k"><a class="pl-card" :href="PAGES[pr.k].path" @click="v.go[pr.k]"><span class="pl-num">{{ i + 1 }}</span><span class="pl-name">{{ pr.name }}</span><span class="pl-tag">{{ pr.tagline }}</span><span class="pl-more">Learn more<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+</ol>
 </div>
 </section>
+</div>
 
-<HowItWorks @inquire="openInquiry" />
+<!-- Each product: /platform/pipelines ... (components/ProductPage.vue, copy in logic/products.js) -->
+<ProductPage v-if="v.view.product" :product="v.view.product" :class="`view ${v.view.cls[v.view.product]}`" @go="(k, e) => v.go[k](e)" />
 
+<!-- How it works -->
+<HowItWorks v-if="v.view.how" :class="`view ${v.view.cls.how}`" @inquire="openInquiry" />
+
+<!-- Client portal: the sample report -->
+<div v-if="v.view.portal" :class="`view ${v.view.cls.portal}`">
 <section id="portal" data-spy="portal" aria-labelledby="portal-h" data-nosnippet style="background: #000; color: #f4f2ee; border-top: 1px solid #1c1a22; padding: 96px 0;">
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px;">
 <div style="flex: 1 1 0; min-width: 240px; display: flex; flex-direction: column; gap: 16px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">Client portal</span>
-<h2 id="portal-h" style="margin: 0; font: 600 36px/44px Rubik, sans-serif; letter-spacing: -0.01em;">Track performance. Measure ROI.</h2>
+<h1 id="portal-h" class="sec-h" style="margin: 0; font: 600 36px/44px Rubik, sans-serif; letter-spacing: -0.01em;">Track performance. Measure ROI.</h1>
 <p style="margin: 0; font-size: 17px; line-height: 27px; color: #aca7b8;">Every rooftop sees its own program, and dealer groups see them all side by side.</p>
 <p style="margin: 0; font-size: 15px; line-height: 23px; color: #8e889c;">Try it: switch dealerships, change the date range or filter by campaign type.</p>
 <a class="btn-ghost" href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; color: #f4f2ee; font-weight: 500; text-decoration: none;">Portal log in</a>
@@ -372,6 +390,10 @@ onBeforeUnmount(() => {
 </div>
 </div>
 </section>
+</div>
+
+<!-- About: the Leadership Team (components/LeadershipTeam.vue, people in logic/team.js) -->
+<LeadershipTeam v-if="v.view.about" :class="`view ${v.view.cls.about}`" />
 
 <section id="contact" data-spy="contact" class="cx" style="background: #5e10bc; color: #fff; padding: 0;">
 <div class="cx-copy">
@@ -380,14 +402,10 @@ onBeforeUnmount(() => {
 </div>
 <nav class="cx-panels" aria-label="Get in touch">
 <a class="cx-p cx-demo" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" data-track="contact-book-demo"><span class="cx-in"><span class="cx-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M16 3v4M8 3v4M3 10h18"/><g class="cx-grid"><circle cx="6.5" cy="13.5" r=".4" fill="currentColor"/><circle cx="10" cy="13.5" r=".4" fill="currentColor"/><circle cx="14" cy="13.5" r=".4" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".4" fill="currentColor"/><circle cx="6.5" cy="17.5" r=".4" fill="currentColor"/><circle cx="10" cy="17.5" r=".4" fill="currentColor"/><circle cx="14" cy="17.5" r=".4" fill="currentColor"/><circle cx="17.5" cy="17.5" r=".4" fill="currentColor"/></g><path class="cx-check" d="M9 15.5l2 2 4-4"/></svg></span><span class="cx-lbl">Book a demo</span><span class="cx-sub">20-minute walkthrough</span><svg class="cx-arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-<a class="cx-p cx-talk" href="/#contact" data-track="contact-talk-to-team" aria-haspopup="dialog" @click.prevent="openInquiry"><span class="cx-in"><span class="cx-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><g class="cx-dots"><circle cx="8.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="12" cy="10.5" r=".5" fill="currentColor"/><circle cx="15.5" cy="10.5" r=".5" fill="currentColor"/></g></svg></span><span class="cx-lbl">Talk to our team</span><span class="cx-sub">Send us a message</span><svg class="cx-arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a class="cx-p cx-talk" href="#contact" data-track="contact-talk-to-team" aria-haspopup="dialog" @click.prevent="openInquiry"><span class="cx-in"><span class="cx-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><g class="cx-dots"><circle cx="8.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="12" cy="10.5" r=".5" fill="currentColor"/><circle cx="15.5" cy="10.5" r=".5" fill="currentColor"/></g></svg></span><span class="cx-lbl">Talk to our team</span><span class="cx-sub">Send us a message</span><svg class="cx-arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 <a class="cx-p cx-call" href="tel:4103846518" data-track="contact-call"><span class="cx-in"><span class="cx-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path class="cx-wave" d="M14.5 2.5a8 8 0 0 1 7 7"/><path class="cx-wave cx-wave2" d="M14.5 6a4.5 4.5 0 0 1 3.5 3.5"/></svg></span><span class="cx-lbl">Call</span><span class="cx-sub cx-num">(410) 384-6518</span><svg class="cx-arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </nav>
 </section>
-</div>
-
-<!-- About view: the Leadership Team (components/LeadershipTeam.vue, people in logic/team.js) -->
-<LeadershipTeam v-show="v.view.about" :class="`view ${v.view.aboutCls}`" />
 
 <footer style="background: #000; color: #aca7b8; padding: 64px 0 32px;">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 40px;">
@@ -398,7 +416,7 @@ onBeforeUnmount(() => {
 </div>
 <nav aria-label="Footer" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f4f2ee;">Company</span>
-<a href="/about" @click="v.go.about" style="color: #aca7b8; text-decoration: none;">About</a><a href="/#how" @click="v.go.how" style="color: #aca7b8; text-decoration: none;">How it works</a><a href="https://info.convergenceauto.com/knowledgebase" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Knowledge base</a><a href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Portal log in</a>
+<a href="/about" @click="v.go.about" style="color: #aca7b8; text-decoration: none;">About</a><a href="/how-it-works" @click="v.go.how" style="color: #aca7b8; text-decoration: none;">How it works</a><a href="https://info.convergenceauto.com/knowledgebase" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Knowledge base</a><a href="https://portal.convergenceauto.com" target="_blank" rel="noopener" style="color: #aca7b8; text-decoration: none;">Portal log in</a>
 </nav>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px;">
 <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f4f2ee;">Contact</span>
@@ -415,7 +433,7 @@ onBeforeUnmount(() => {
 </div>
 </footer>
 </main>
-<!-- Car lift that covers the main column while the Home and About views swap (logic/home.js switchView).
+<!-- Car lift that covers the main column while a view swaps with About (logic/home.js switchView).
      The garage wall (.vt-door) rides on the lift: it rises with the car into About and comes down with it on the way back. -->
 <div v-if="v.vt.on" :class="`vt ${v.vt.cls}`" :style="v.vt.style" aria-hidden="true">
 <div class="vt-door">
@@ -427,28 +445,7 @@ onBeforeUnmount(() => {
 </div>
 <span class="vt-post vt-post--l"></span><span class="vt-post vt-post--r"></span><span class="vt-floor"></span>
 </div>
-<template v-if="v.vm.show">
-<div class="vm-wrap" style="position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
-<button type="button" class="vm-scrim" aria-label="Close video" @click="v.vm.close" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.78); cursor: pointer;"></button>
-<ScrollArea class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title" tabindex="-1" :ref="vmBoxRef" @keydown="v.vm.keys" style="position: relative; width: 100%; max-width: 980px; max-height: 100%; background: #16141c; border: 1px solid #2b2836; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.5); outline: none;">
-<div style="display: flex; align-items: center; gap: 16px;">
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
-<span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">{{ v.vm.step }}</span>
-<h3 id="vm-title" style="margin: 0; font: 600 24px/32px Rubik, sans-serif; color: #f4f2ee;">{{ v.vm.title }}</h3>
-</div>
-<button type="button" class="vm-x" aria-label="Close video" @click="v.vm.close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2b2836; background: transparent; color: #f4f2ee; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
-<video class="vm-video" :src="v.vm.src" :controls="v.vm.yes" :playsinline="v.vm.yes" preload="auto" @loadeddata="v.vm.start" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000;"></video>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
-<p style="margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 22px; color: #aca7b8;">{{ v.vm.desc }}</p>
-<div style="display: flex; gap: 8px;">
-<button type="button" class="btn-ghost vm-nav" @click="v.vm.prev" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font: 500 14px/20px Inter, sans-serif; cursor: pointer;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>{{ v.vm.prevName }}</button>
-<button type="button" class="btn-neon vm-nav" @click="v.vm.next" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: 8px; border: 0; background: #80e55c; color: #000; font: 600 14px/20px Inter, sans-serif; cursor: pointer;">{{ v.vm.nextName }}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-</div>
-</div>
-</ScrollArea>
-</div>
-</template>
+
 </div>
 <InquiryModal v-model="inquiry" />
 </template>
