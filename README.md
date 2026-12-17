@@ -4,14 +4,15 @@ The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt
 
 | Path | What |
 | --- | --- |
-| `app/pages/index.vue` | The homepage: markup, page titles and social tags, and the journey animation |
+| `app/pages/index.vue` | The homepage, also served at `/about` (opens on the Leadership Team view; moving between the two plays the car-lift transition without reloading): markup, page titles and social tags, and the journey animation |
+| `app/router.options.ts` | Keeps the router from scrolling when moving between `/` and `/about` (the page logic does it) |
 | `app/logic/home.js` | Page logic: scroll-spy nav, metric counters, "How it works" stepper, intro video, sample TrafficGauge report, product video modal |
 | `app/analytics/tracker.js` | Analytics tracker: visitors, sessions, page views, clicks, calls, forms, scroll, video (see "Analytics") |
 | `app/plugins/analytics.client.ts` | Starts the tracker in the browser and reports route changes |
 | `app/components/InquiryModal.vue` | "Talk to our team" inquiry form (modal), opened from the re-engagement section and the sidebar's Company list |
 | `app/logic/dclogic.js` | Small base class that makes the page logic's `setState()` reactive |
 | `app/assets/css/site.css` | Homepage styles |
-| `public/` | Files served as-is: logo, intro and product videos, the journey Lottie, favicons, `robots.txt`, `sitemap.xml` |
+| `public/` | Files served as-is: logo, link-preview image (`og-image.png`), intro and product videos, the journey Lottie, favicons, `robots.txt`, `sitemap.xml` |
 | `nuxt.config.ts` | Site-wide head (fonts, favicons, dark theme), Convergence UI tokens, pre-rendering |
 | `vercel.json` | Build settings and the no-index rule for the temporary domains |
 
@@ -91,4 +92,4 @@ convergenceauto.com will move to this project later; until then the live site is
 
 ## Search engines
 
-`vercel.json` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai and every `*.vercel.app` address, so nothing is indexed before the move. The rule matches by host name, so once convergenceauto.com is added to the project it is indexable with no further change. The page's canonical tag, `robots.txt` and `sitemap.xml` already point at convergenceauto.com. Don't make `robots.txt` block crawling: Google has to be able to fetch a page to see its noindex header.
+`vercel.json` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai and every `*.vercel.app` address, so nothing is indexed before the move. The rule matches by host name, so once convergenceauto.com is added to the project it is indexable with no further change. The page's canonical tag, structured data (Organization JSON-LD in `app/pages/index.vue`), `robots.txt` and `sitemap.xml` already point at https://www.convergenceauto.com, the address Google has indexed today; when the domain moves, make www the primary domain in Vercel and redirect the bare convergenceauto.com to it. `vercel.json` also 301-redirects the old WordPress post, category and author URLs to the homepage so their links aren't lost. Don't make `robots.txt` block crawling: Google has to be able to fetch a page to see its noindex header.

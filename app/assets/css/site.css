@@ -148,9 +148,11 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.phone .m,.phone .chip,.dot{animation:none!important;max-height:none!important;opacity:1!important}.tdots{display:none}}
 
-/* Server-rendered page: a black cover stands in for the intro video until the page is running in the browser.
+/* Server-rendered page: a cover stands in for the intro video until the page is running in the browser.
+   It shows the first frame of this visit's intro (--intro-poster, set by the head script in pages/index.vue),
+   sized like the video (fit inside the window), on black. Plain black if that script couldn't run.
    Hidden for visitors who prefer reduced motion (they skip the intro) and when JavaScript is off (see nuxt.config). */
-.intro-cover{position:fixed;inset:0;z-index:200;background:#000}
+.intro-cover{position:fixed;inset:0;z-index:200;background:#000 var(--intro-poster,none) center/contain no-repeat}
 @media (prefers-reduced-motion:reduce){.intro-cover{display:none}}
 
 /* Desktop sidebar fits the window height with no scrollbar.
@@ -297,3 +299,13 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 .cx-p,.cx-p:last-child{flex-grow:1;align-items:flex-start}.cx-in{gap:10px;padding:24px 4px}.cx-ico svg{width:min(56px,13vw);height:min(56px,13vw);stroke-width:1.5}.cx-ico circle{stroke-width:2}.cx-ico .cx-check{stroke-width:.65}.cx-ico .cx-grid circle{stroke-width:1.2}
 .cx-lbl{font-size:min(15px,3.7vw);line-height:1.25}.cx-sub{margin-top:-6px;font-size:min(12px,3vw);line-height:1.3}.cx-lbl{font-size:min(15px,3.7vw)}.cx-arr{display:none}}
 @media (prefers-reduced-motion:reduce){.cx-p::before,.cx-ico,.cx-arr,.cx-check{transition:none}.cx-p:hover .cx-ico,.cx-p:focus-visible .cx-ico{transform:none}.cx-talk:hover .cx-dots circle,.cx-call:hover .cx-ico svg,.cx-call:hover .cx-wave{animation:none}}
+/* Product video pop-up: video beside the product's description on wide screens, stacked below it on narrow ones. */
+.vm-body{display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:900px){.vm-body{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.vm-copy{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vm-tag{margin:0;font:600 18px/26px Rubik,sans-serif;color:#f4f2ee}
+.vm-desc{margin:0;font-size:15px;line-height:23px;color:#aca7b8}
+.vm-points{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.vm-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:22px;color:#e6e2ee}
+.vm-points svg{flex:none;margin-top:2px}
+@media (max-height:600px){.vm-body{grid-template-columns:minmax(0,1fr)}}

@@ -46,6 +46,6 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    prerender: { routes: ['/'], crawlLinks: true },
+    prerender: { routes: ['/', '/about'], crawlLinks: true },
   },
 })
