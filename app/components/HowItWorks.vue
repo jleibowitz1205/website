@@ -158,11 +158,9 @@ const ICONS = {
   </div>
   <div class="hiw-actions">
     <button v-if="auto" type="button" class="btn-ghost hiw-next" data-track="how-pause" @click="pause"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause</button>
-    <template v-else-if="finished">
-      <a class="btn-ghost hiw-next" href="#contact" data-track="how-talk-to-team" aria-haspopup="dialog" @click.prevent="emit('inquire')" style="text-decoration: none; color: #f4f2ee;">Talk to our team<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button type="button" class="hiw-skip" data-track="how-replay" @click="start(0)">Replay {{ campaign.name }}</button>
-    </template>
+    <button v-else-if="finished" type="button" class="btn-ghost hiw-next" data-track="how-replay" @click="start(0)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay {{ campaign.name }}</button>
     <button v-else type="button" class="btn-ghost hiw-next" data-track="how-play" @click="start(step)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>{{ step === 0 ? 'Play the walkthrough' : 'Resume' }}</button>
+    <a class="btn-yellow hiw-next" href="#contact" data-track="how-talk-to-team" aria-haspopup="dialog" @click.prevent="emit('inquire')" style="background: #f7e74b; border-color: #f7e74b; color: #000; font-weight: 600; text-decoration: none;">Talk to our team<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 
   <div class="hiw-side">
