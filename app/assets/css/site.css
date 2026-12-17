@@ -275,7 +275,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 .cx-p::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--w) 70%);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .cx-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 16px;transform:skewX(calc(var(--sk) * -1));text-align:center}
 .cx-ico{display:flex;align-items:center;justify-content:center;color:var(--Jet,#000);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.cx-ico svg{width:88px;height:88px;stroke-width:1.4}
+.cx-ico svg{width:84px;height:84px;stroke-width:1.75;stroke-linecap:butt;stroke-linejoin:miter}.cx-ico svg *{vector-effect:non-scaling-stroke}.cx-ico circle{stroke-width:2.5;stroke-linecap:round}.cx-ico .cx-check{vector-effect:none;stroke-width:.5}
 .cx-lbl{font-weight:600;font-size:21px;line-height:26px;letter-spacing:-.005em}
 .cx-sub{margin-top:-8px;font-size:14px;line-height:20px;color:rgba(0,0,0,.66)}.cx-num{white-space:nowrap;font-weight:600}
 .cx-arr{opacity:0;transform:translateX(-8px);transition:opacity .3s ease,transform .3s ease}
@@ -293,6 +293,6 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 @media (max-width:1100px){#contact.cx{grid-template-columns:1fr;min-height:0}.cx-copy{padding:48px 20px 28px;max-width:none}
 .cx-panels{--sk:-10deg;margin:0 -28px;align-items:stretch;min-height:170px}
 .cx-p:first-child .cx-in{padding-left:34px}.cx-p:last-child .cx-in{padding-right:34px}
-.cx-p,.cx-p:last-child{flex-grow:1;align-items:flex-start}.cx-in{gap:10px;padding:24px 4px}.cx-ico svg{width:min(56px,13vw);height:min(56px,13vw);stroke-width:1.5}
+.cx-p,.cx-p:last-child{flex-grow:1;align-items:flex-start}.cx-in{gap:10px;padding:24px 4px}.cx-ico svg{width:min(56px,13vw);height:min(56px,13vw);stroke-width:1.5}.cx-ico circle{stroke-width:2}.cx-ico .cx-check{stroke-width:.65}
 .cx-lbl{font-size:min(15px,3.7vw);line-height:1.25}.cx-sub{margin-top:-6px;font-size:min(12px,3vw);line-height:1.3}.cx-lbl{font-size:min(15px,3.7vw)}.cx-arr{display:none}}
 @media (prefers-reduced-motion:reduce){.cx-p::before,.cx-ico,.cx-arr,.cx-check{transition:none}.cx-p:hover .cx-ico,.cx-p:focus-visible .cx-ico{transform:none}.cx-talk:hover .cx-dots circle,.cx-call:hover .cx-ico svg{animation:none}}
