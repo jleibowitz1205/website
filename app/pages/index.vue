@@ -305,9 +305,10 @@ onBeforeUnmount(() => {
 <h2 style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">Put your data to work.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 28px; color: #d4c9f4;">See what a Convergence program could bring back to your store in a 20-minute demo.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
-<a class="btn-neon" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 56px; padding: 0 32px; border-radius: 8px; background: #80e55c; color: #000; font-weight: 600; font-size: 17px; text-decoration: none;">Book a demo</a>
-<a href="tel:4103846518" style="color: #fff; font-weight: 500; font-size: 17px; text-decoration: none;">or call (410) 384-6518</a>
+<div class="cta-pill" role="group" aria-label="Get in touch">
+<a class="cta-seg cta-demo" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" data-track="contact-book-demo">Book a demo</a>
+<a class="cta-seg cta-talk" href="#contact" data-track="contact-talk-to-team" aria-haspopup="dialog" @click.prevent="openInquiry">Talk to our team</a>
+<a class="cta-seg cta-call" href="tel:4103846518" data-track="contact-call">Call (410) 384-6518</a>
 </div>
 </div>
 </section>

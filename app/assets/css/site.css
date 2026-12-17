@@ -264,3 +264,13 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 @media (max-width:1100px){.lt-card{flex-basis:calc((100% - 24px) / 2)}}
 @media (max-width:640px){.lt{padding:64px 0 72px}.lt-head{margin-bottom:36px}.lt-head p{font-size:17px;line-height:27px}.lt-card{flex-basis:100%;min-width:0}.lt-photo{aspect-ratio:16/11}}
 @media (prefers-reduced-motion:reduce){.vt{display:none}.view.vt-enter,.lt-card,.lt-head{animation:none}.lt-card,.lt-photo img{transition:none}.lt-card:hover{transform:none}}
+/* Contact CTA: one pill split into Book a demo / Talk to our team / Call */
+.cta-pill{display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.cta-seg{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 26px;font-weight:600;font-size:16px;color:var(--Jet,#000);text-decoration:none;white-space:nowrap;transition:filter .18s ease,background-color .18s ease}
+.cta-seg+.cta-seg{border-left:1px solid rgba(0,0,0,.18)}
+.cta-demo{background:var(--Neon,#80e55c)}.cta-demo:hover{background:var(--secondary_green,#adf792)}
+.cta-talk{background:var(--Citrine,#f7e74b)}.cta-talk:hover{filter:brightness(1.06)}
+.cta-call{background:#fff}.cta-call:hover{background:#f1ecfb}
+.cta-seg:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (max-width:640px){.cta-pill{display:flex;width:100%}.cta-seg{flex:1 1 auto;height:44px;padding:0 min(14px,1.9vw);font-size:min(14px,3.1vw);letter-spacing:-.01em}.cta-seg:first-child{padding-left:min(20px,3.4vw)}.cta-seg:last-child{padding-right:min(20px,3.4vw)}}
+@media (prefers-reduced-motion:reduce){.cta-seg{transition:none}}
