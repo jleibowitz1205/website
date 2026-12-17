@@ -23,6 +23,8 @@ export const INTROS = [
   { src: '/assets/video/intro-lambo.mp4', poster: '/assets/intro-lambo-poster.jpg', dur: '0:14' },
   { src: '/assets/video/intro-speedometer.mp4', poster: '/assets/intro-speedometer-poster.jpg', dur: '0:15' }
 ];
+// The Leadership Team's address (with or without a trailing slash)
+export function isAboutPath(path) { return /^\/about\/?$/.test(path || ''); }
 function pickIntro() {
   // The head script in pages/index.vue already picked this visit's intro (to show its first frame on the cover)
   if (typeof window.__cvIntro === 'number') return window.__cvIntro;
@@ -55,14 +57,28 @@ export class Component extends DCLogic {
   }
   // ----- Home <-> About views -----
   viewStart() {
-    // A link straight to /#about opens the Leadership Team; Back / Forward move between the views too.
-    if (window.location.hash === '#about') this.setState({ view: 'about', active: 'about' });
+    // About has its own address (/about); every Home section lives at / (with #section).
+    // (Old /#about links are sent to /about by a head script in pages/index.vue, before the app starts.)
+    // Back / Forward move between the views too.
     this.onPop = () => {
       const h = window.location.hash.slice(1);
-      const want = h === 'about' ? 'about' : 'home';
-      if (want !== this.view()) this.switchView(want, h || 'top', { push: false, label: want === 'about' ? 'Leadership Team' : null });
+      const want = isAboutPath(window.location.pathname) ? 'about' : 'home';
+      if (want !== this.view()) this.switchView(want, want === 'about' ? 'top' : (h || 'top'), { push: false, label: want === 'about' ? 'Leadership Team' : null });
     };
     window.addEventListener('popstate', this.onPop);
+  }
+  // Changes the address bar. pages/index.vue sets this.router (Nuxt's router) so route changes count as
+  // page views in analytics; plain history calls are the fallback.
+  url(to, replace) {
+    try {
+      if (this.router) {
+        // force: / and /about are the same page to the router, which would otherwise skip the change as a duplicate
+        const [path, hash] = to.split('#');
+        this.router[replace ? 'replace' : 'push']({ path, hash: hash ? '#' + hash : '', force: true });
+        return;
+      }
+      window.history[replace ? 'replaceState' : 'pushState'](null, '', to);
+    } catch (e) {}
   }
   view() { return (this.state && this.state.view) || 'home'; }
   // Every nav link: same view -> the browser's own smooth scroll to the section; other view -> the curtain transition.
@@ -82,7 +98,7 @@ export class Component extends DCLogic {
   }
   switchView(view, anchor, opts) {
     const o = opts || {};
-    if (o.push) { try { window.history.pushState(null, '', '#' + anchor); } catch (e) {} }
+    if (o.push) this.url(view === 'about' ? '/about' : (anchor === 'top' ? '/' : '/#' + anchor));
     const land = () => {
       const el = document.getElementById(anchor);
       let top = 0;

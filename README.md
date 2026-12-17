@@ -4,7 +4,8 @@ The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt
 
 | Path | What |
 | --- | --- |
-| `app/pages/index.vue` | The homepage: markup, page titles and social tags, and the journey animation |
+| `app/pages/index.vue` | The homepage, also served at `/about` (opens on the Leadership Team view; moving between the two plays the car-lift transition without reloading): markup, page titles and social tags, and the journey animation |
+| `app/router.options.ts` | Keeps the router from scrolling when moving between `/` and `/about` (the page logic does it) |
 | `app/logic/home.js` | Page logic: scroll-spy nav, metric counters, "How it works" stepper, intro video, sample TrafficGauge report, product video modal |
 | `app/analytics/tracker.js` | Analytics tracker: visitors, sessions, page views, clicks, calls, forms, scroll, video (see "Analytics") |
 | `app/plugins/analytics.client.ts` | Starts the tracker in the browser and reports route changes |
