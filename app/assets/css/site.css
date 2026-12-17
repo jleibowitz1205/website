@@ -105,8 +105,8 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 /* Buttons: brand-shade swap + slight lift and glow on hover */
 .btn-neon,.btn-electric,.btn-ghost{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .btn-neon:hover{background:#adf792!important;border-color:#adf792!important;box-shadow:0 6px 20px rgba(128,229,92,.3);transform:translateY(-1px)}
-.btn-yellow{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}.btn-yellow svg{transition:transform .18s ease}
-.btn-yellow:hover{background:#faf08a!important;border-color:#faf08a!important;color:#000!important;box-shadow:0 6px 20px rgba(247,231,75,.3);transform:translateY(-1px)}.btn-yellow:hover svg,.btn-neon:hover svg{transform:translateX(3px)}.btn-yellow:focus-visible{outline:2px solid #f7e74b;outline-offset:3px}
+.btn-citrine{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}.btn-citrine svg{transition:transform .18s ease}
+.btn-citrine:hover{background:var(--Citrine)!important;border-color:var(--Citrine)!important;color:var(--Jet)!important;filter:brightness(1.06);box-shadow:0 6px 20px rgba(247,231,75,.3);transform:translateY(-1px)}.btn-citrine:hover svg,.btn-neon:hover svg{transform:translateX(3px)}.btn-citrine:focus-visible{outline:2px solid var(--Citrine);outline-offset:3px}
 .btn-electric:hover{background:#7e54d9!important;box-shadow:0 6px 22px rgba(126,84,217,.45);transform:translateY(-1px)}
 .btn-ghost:hover{border-color:#d4c9f4!important;background:rgba(212,201,244,.08)!important;box-shadow:0 6px 18px rgba(0,0,0,.45);transform:translateY(-1px)}
 .btn-neon:active,.btn-electric:active,.btn-ghost:active{transform:translateY(0);box-shadow:none}
