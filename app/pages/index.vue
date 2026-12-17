@@ -299,18 +299,16 @@ onBeforeUnmount(() => {
 </div>
 </section>
 
-<section id="contact" data-spy="contact" style="background: #5e10bc; color: #fff; padding: 0;">
-<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding-top: 72px; padding-bottom: 72px;">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px;">
+<section id="contact" data-spy="contact" class="cx" style="background: #5e10bc; color: #fff; padding: 0;">
+<div class="cx-copy">
 <h2 style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">Put your data to work.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 28px; color: #d4c9f4;">See what a Convergence program could bring back to your store in a 20-minute demo.</p>
 </div>
-<div class="cta-pill" role="group" aria-label="Get in touch">
-<a class="cta-seg cta-demo" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" data-track="contact-book-demo">Book a demo</a>
-<a class="cta-seg cta-talk" href="#contact" data-track="contact-talk-to-team" aria-haspopup="dialog" @click.prevent="openInquiry">Talk to our team</a>
-<a class="cta-seg cta-call" href="tel:4103846518" data-track="contact-call">Call (410) 384-6518</a>
-</div>
-</div>
+<nav class="cx-panels" aria-label="Get in touch">
+<a class="cx-p cx-demo" href="https://app.fyxer.com/e/jim-daly-42f/30?scribe_click_id=7a0909ee-ab26-4c1a-be29-b2227b31884c" target="_blank" rel="noopener" data-track="contact-book-demo"><span class="cx-in"><span class="cx-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M16 3v4M8 3v4M3 10h18"/><g class="cx-grid"><circle cx="6.5" cy="13.5" r=".4" fill="currentColor"/><circle cx="10" cy="13.5" r=".4" fill="currentColor"/><circle cx="14" cy="13.5" r=".4" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".4" fill="currentColor"/><circle cx="6.5" cy="17.5" r=".4" fill="currentColor"/><circle cx="10" cy="17.5" r=".4" fill="currentColor"/><circle cx="14" cy="17.5" r=".4" fill="currentColor"/><circle cx="17.5" cy="17.5" r=".4" fill="currentColor"/></g><path class="cx-check" d="M9 15.5l2 2 4-4"/></svg></span><span class="cx-lbl">Book a demo</span><span class="cx-sub">20-minute walkthrough</span><svg class="cx-arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a class="cx-p cx-talk" href="#contact" data-track="contact-talk-to-team" aria-haspopup="dialog" @click.prevent="openInquiry"><span class="cx-in"><span class="cx-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><g class="cx-dots"><circle cx="8.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="12" cy="10.5" r=".5" fill="currentColor"/><circle cx="15.5" cy="10.5" r=".5" fill="currentColor"/></g></svg></span><span class="cx-lbl">Talk to our team</span><span class="cx-sub">Send us a message</span><svg class="cx-arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a class="cx-p cx-call" href="tel:4103846518" data-track="contact-call"><span class="cx-in"><span class="cx-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path class="cx-wave" d="M14.5 2.5a8 8 0 0 1 7 7"/><path class="cx-wave cx-wave2" d="M14.5 6a4.5 4.5 0 0 1 3.5 3.5"/></svg></span><span class="cx-lbl">Call</span><span class="cx-sub cx-num">(410) 384-6518</span><svg class="cx-arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</nav>
 </section>
 </div>
 
