@@ -1,7 +1,19 @@
 /* Homepage logic: state, scroll-spy, counters, sample report and video modal.
  * Server rendering (Nuxt): values that need the browser (screen size, the intro rotation, reduced motion)
  * wait for state.mounted, which pages/index.vue sets once the page is running in the browser. */
+import { nextTick } from 'vue'
 import { DCLogic } from './dclogic.js'
+
+// The page has two views: 'home' (every section) and 'about' (the Leadership Team).
+// Moving between them plays a car-lift scene over the main column (markup in pages/index.vue, CSS in site.css):
+//   to About:  the garage fades in and the car rolls onto the lift (cover), the view swaps underneath,
+//              then the lift raises the car and the garage wall with it, revealing the Leadership Team (reveal).
+//   from About: the lift lowers the car and the wall down over the page (cover), the view swaps and jumps to
+//              the section the visitor picked, then the car drives off and the garage fades (reveal).
+// Each nav item's id -> the element it lands on.
+const ANCHOR = { home: 'top', metrics: 'metrics', platform: 'platform', pipelines: 'platform', profiles: 'platform', touchpoints: 'platform', trafficgauge: 'platform', how: 'how', portal: 'portal', contact: 'contact', about: 'about' };
+// ms per direction, matching the .vt animations in site.css: cover, pause while covered, reveal
+const VT_MS = { up: [600, 120, 880], down: [860, 120, 760] };
 
 // Intro videos, rotated one per visit (each with its opening frame as the thumbnail)
 const INTROS = [
@@ -22,6 +34,7 @@ function pickIntro() {
 export class Component extends DCLogic {
   componentDidMount() {
     this.p = 1;
+    this.viewStart();
     this.introStart();
     this.spy();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,6 +50,71 @@ export class Component extends DCLogic {
     } else {
       this.count();
     }
+  }
+  // ----- Home <-> About views -----
+  viewStart() {
+    // A link straight to /#about opens the Leadership Team; Back / Forward move between the views too.
+    if (window.location.hash === '#about') this.setState({ view: 'about', active: 'about' });
+    this.onPop = () => {
+      const h = window.location.hash.slice(1);
+      const want = h === 'about' ? 'about' : 'home';
+      if (want !== this.view()) this.switchView(want, h || 'top', { push: false, label: want === 'about' ? 'Leadership Team' : null });
+    };
+    window.addEventListener('popstate', this.onPop);
+  }
+  view() { return (this.state && this.state.view) || 'home'; }
+  // Every nav link: same view -> the browser's own smooth scroll to the section; other view -> the curtain transition.
+  navTo(id, e, after) {
+    const want = id === 'about' ? 'about' : 'home';
+    if (want === this.view() && !this.vt) {
+      this.pick(id);
+      if (want === 'about') { if (e) e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      if (after) after();
+      return;
+    }
+    if (e) e.preventDefault();
+    if (this.vt) return; // one transition at a time
+    this.pick(id);
+    const names = { about: 'Leadership Team', home: 'Home', metrics: 'By the numbers', platform: 'Platform', pipelines: 'Platform', profiles: 'Platform', touchpoints: 'Platform', trafficgauge: 'Platform', how: 'How it works', portal: 'Client portal', contact: 'Contact' };
+    this.switchView(want, ANCHOR[id] || 'top', { push: true, label: names[id], after });
+  }
+  switchView(view, anchor, opts) {
+    const o = opts || {};
+    if (o.push) { try { window.history.pushState(null, '', '#' + anchor); } catch (e) {} }
+    const land = () => {
+      const el = document.getElementById(anchor);
+      let top = 0;
+      if (el && anchor !== 'top') top = el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      if (view === 'about') { const h = document.getElementById('about-h'); if (h) h.focus({ preventScroll: true }); }
+    };
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      this.setState({ view, active: view === 'about' ? 'about' : (this.state.active === 'about' ? 'home' : this.state.active) });
+      nextTick(() => { land(); if (o.after) o.after(); });
+      return;
+    }
+    // the curtain covers only the main column, so the sidebar stays put on desktop
+    const main = document.querySelector('main');
+    const left = main ? Math.max(0, Math.round(main.getBoundingClientRect().left)) : 0;
+    this.vt = true;
+    const dir = view === 'about' ? 'up' : 'down', ms = VT_MS[dir];
+    this.setState({ vt: 'in', vtDir: dir, vtLeft: left, vtLabel: o.label || '' });
+    clearTimeout(this.vtT);
+    this.vtT = setTimeout(() => {
+      this.setState({ view, vtEnter: view });
+      nextTick(() => {
+        land();
+        this.vtT = setTimeout(() => {
+          this.setState({ vt: 'out' });
+          this.vtT = setTimeout(() => {
+            this.vt = false;
+            this.setState({ vt: null, vtEnter: null });
+            if (o.after) o.after();
+          }, ms[2]);
+        }, ms[1]);
+      });
+    }, ms[0]);
   }
   introStart() {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -96,14 +174,15 @@ export class Component extends DCLogic {
     if (this.onIntroResize) window.removeEventListener('resize', this.onIntroResize);
     if (this.io) this.io.disconnect();
     if (this.spyIo) this.spyIo.disconnect();
-    clearTimeout(this.lockT);
+    if (this.onPop) window.removeEventListener('popstate', this.onPop);
+    clearTimeout(this.lockT); clearTimeout(this.vtT);
     if (this.raf) cancelAnimationFrame(this.raf);
   }
   spy() {
     if (!('IntersectionObserver' in window) || !document.querySelectorAll) return;
     const els = document.querySelectorAll('[data-spy]');
     this.spyIo = new IntersectionObserver((entries) => {
-      if (this.lock) return;
+      if (this.lock || this.view() === 'about') return; // home sections are hidden while About is open
       entries.forEach((en) => { if (en.isIntersecting) this.setState({ active: en.target.getAttribute('data-spy') }); });
     }, { rootMargin: '-30% 0px -65% 0px' });
     els.forEach((el) => this.spyIo.observe(el));
@@ -113,7 +192,9 @@ export class Component extends DCLogic {
     this.lockT = setTimeout(() => { this.lock = false; }, 900);
     this.setState({ active: id, nav: false });
   }
-  openVideo(k) {
+  openVideo(k, e) {
+    // from the About view, go back to the Platform section first, then play the video
+    if (this.view() === 'about' || this.vt) { this.navTo(k, e, () => this.setState({ modal: k })); return; }
     this.pick(k);
     this.setState({ modal: k });
   }
@@ -228,7 +309,7 @@ export class Component extends DCLogic {
     const act = {}, go = {};
     ['home','metrics','platform','pipelines','profiles','touchpoints','trafficgauge','how','portal','contact','about'].forEach((id) => {
       act[id] = id === active ? 'is-active' : '';
-      go[id] = () => this.pick(id);
+      go[id] = (e) => this.navTo(id, e);
     });
     if (kids.indexOf(active) > -1) act.platform = 'is-parent';
     const VIDS = [
@@ -260,7 +341,7 @@ export class Component extends DCLogic {
       keys: (e) => { if (e.key === 'Escape') this.setState({ modal: null }); },
       open: {}
     };
-    VIDS.forEach((v) => { vm.open[v.k] = () => this.openVideo(v.k); });
+    VIDS.forEach((v) => { vm.open[v.k] = (e) => this.openVideo(v.k, e); });
     const navOpen = !!(this.state && this.state.nav);
     if (!this.navRefs) {
       this.navRefs = true;
@@ -328,7 +409,15 @@ export class Component extends DCLogic {
       skip: () => this.introFly(),
       replay: () => this.introReplay()
     };
+    // ----- Home / About views and the curtain between them -----
+    const curView = st.view || 'home';
+    const view = {
+      home: curView === 'home', about: curView === 'about',
+      homeCls: st.vtEnter === 'home' ? 'vt-enter' : '', aboutCls: st.vtEnter === 'about' ? 'vt-enter' : ''
+    };
+    const vt = { on: !!st.vt, cls: 'vt--' + (st.vtDir || 'up') + ' ' + (st.vt === 'out' ? 'is-out' : 'is-in'), style: 'left: ' + (st.vtLeft || 0) + 'px;', label: st.vtLabel || '' };
     return {
+      view: view, vt: vt,
       intro: intro,
       nav: nav,
       rep: this.report(),

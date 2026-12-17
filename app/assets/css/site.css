@@ -189,3 +189,82 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
   --cv-scroll-size:5px
 }
 .cv-scroll::-webkit-scrollbar-thumb,html.cv-scroll-page::-webkit-scrollbar-thumb{border-width:1px}
+
+/* ----- Home <-> About views (logic/home.js switchView): the car lift ----- */
+/* .vt covers the main column. .vt-door is the garage wall; the lift platform (.vt-plat) and the car sit on its bottom
+   edge, so raising the door lifts the car and reveals the page underneath. The posts and floor stay put.
+   Timings must match VT_MS in logic/home.js. */
+.vt{position:fixed;top:0;right:0;bottom:0;z-index:55;overflow:hidden;cursor:progress;--rig:min(720px,88%);--post:clamp(14px,2vw,26px)}
+.vt-door{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0) 0 95px,rgba(255,255,255,.035) 95px 96px),radial-gradient(120% 90% at 50% 100%,#1f1c28 0%,#0b0a10 65%);will-change:transform}
+.vt-label{position:absolute;left:0;right:0;top:24%;padding:0 24px;text-align:center;font:600 clamp(28px,4vw,52px)/1.1 Rubik,sans-serif;letter-spacing:-.01em;color:#f4f2ee}
+.vt-label::before{content:"";display:block;width:48px;height:4px;margin:0 auto 18px;border-radius:2px;background:#80e55c}
+.vt-rig{position:absolute;left:50%;bottom:0;width:var(--rig);transform:translateX(-50%)}
+.vt-car{position:relative;display:block;width:94%;height:auto;margin:0 auto -1px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.vt-car-img{display:block;width:100%;height:auto}
+/* the wheels are cut from the same photo and laid exactly over it; they spin while the car rolls on and drives off */
+.vt-wheel{position:absolute;height:auto;will-change:transform}
+.vt-plat{height:14px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(-45deg,#f7e74b 0 12px,#16141c 12px 24px);box-shadow:0 -2px 0 #57535f inset,0 -18px 40px rgba(94,16,188,.35)}
+.vt-post{position:absolute;top:12%;bottom:0;width:var(--post);border-radius:4px 4px 0 0;background:linear-gradient(90deg,#1f1c28,#57535f 45%,#2b2836);box-shadow:0 0 0 1px #0b0a10}
+.vt-post::before{content:"";position:absolute;left:50%;top:10px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#80e55c;box-shadow:0 0 10px 2px rgba(128,229,92,.7)}
+.vt-post--l{left:calc(50% - var(--rig) / 2 - var(--post))}
+.vt-post--r{left:calc(50% + var(--rig) / 2)}
+.vt-floor{position:absolute;left:0;right:0;bottom:0;height:3px;background:#2b2836}
+/* up to About: garage fades in, car rolls onto the lift, then the lift raises car + wall */
+.vt--up.is-in{animation:vtFadeIn .22s ease both}
+.vt--up.is-in .vt-car{animation:vtRollIn .6s cubic-bezier(.2,.75,.3,1) both}
+.vt--up.is-in .vt-wheel{animation:vtSpinIn .6s cubic-bezier(.2,.75,.3,1) both}
+.vt--up.is-in .vt-label{animation:vtLabelIn .5s .1s ease both}
+.vt--up.is-out .vt-door{animation:vtLiftUp .88s cubic-bezier(.55,0,.3,1) forwards}
+.vt--up.is-out .vt-car{animation:vtSquat .3s ease}
+.vt--up.is-out .vt-post,.vt--up.is-out .vt-floor{animation:vtFadeOut .3s .55s ease forwards}
+/* down from About: the lift lowers car + wall over the page, the car settles, drives off, the garage fades */
+.vt--down.is-in .vt-door{animation:vtLower .86s cubic-bezier(.45,0,.25,1) both}
+.vt--down.is-in .vt-post,.vt--down.is-in .vt-floor{animation:vtFadeIn .2s ease both}
+.vt--down.is-in .vt-car{animation:vtSettle .3s .8s ease}
+.vt--down.is-out .vt-car{animation:vtDriveOff .55s cubic-bezier(.55,0,.85,.35) forwards}
+.vt--down.is-out .vt-wheel{animation:vtSpinOut .55s cubic-bezier(.55,0,.85,.35) forwards}
+.vt--down.is-out .vt-label{animation:vtFadeOut .2s ease forwards}
+.vt--down.is-out{animation:vtFadeOut .26s .48s ease forwards}
+@keyframes vtSpinIn{from{transform:rotate(-2880deg)}to{transform:none}}
+@keyframes vtSpinOut{to{transform:rotate(2880deg)}}
+@keyframes vtFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes vtFadeOut{to{opacity:0}}
+@keyframes vtRollIn{from{transform:translateX(-120vw);filter:blur(6px) drop-shadow(0 10px 14px rgba(0,0,0,.7))}70%{filter:blur(1px) drop-shadow(0 10px 14px rgba(0,0,0,.7))}to{transform:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.7))}}
+@keyframes vtDriveOff{30%{filter:drop-shadow(0 10px 14px rgba(0,0,0,.7))}to{transform:translateX(120vw);filter:blur(6px) drop-shadow(0 10px 14px rgba(0,0,0,.7))}}
+@keyframes vtLiftUp{0%{transform:none}12%{transform:translateY(4px)}100%{transform:translateY(-100%)}}
+@keyframes vtLower{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes vtSquat{0%,100%{transform:none}40%{transform:translateY(3px)}}
+@keyframes vtSettle{0%,100%{transform:none}35%{transform:translateY(4px)}70%{transform:translateY(-1px)}}
+@keyframes vtLabelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* the view that was just revealed settles in (opacity only: a transform here would break fixed/sticky children) */
+.view.vt-enter{animation:vtFade .6s ease both}
+@keyframes vtFade{from{opacity:.4}to{opacity:1}}
+
+/* Leadership Team (components/LeadershipTeam.vue) */
+.lt{min-height:100vh;box-sizing:border-box;background:#000;color:#f4f2ee;padding:96px 0 112px}
+.lt-head{display:flex;flex-direction:column;gap:16px;max-width:720px;margin-bottom:56px}
+.lt-head h2{margin:0;font:600 clamp(40px,5vw,60px)/1.06 Rubik,sans-serif;letter-spacing:-.02em;outline:none}
+.lt-head p{margin:0;font-size:19px;line-height:30px;color:#aca7b8}
+.lt-eyebrow{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;background:#1c1a22;color:#80e55c;font:600 12px/16px 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.lt-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#80e55c}
+.lt-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.lt-card{box-sizing:border-box;flex:0 1 calc((100% - 48px) / 3);min-width:260px;display:flex;flex-direction:column;border:1px solid #2b2836;border-radius:16px;background:#16141c;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.lt-card:hover{transform:translateY(-4px);border-color:#7e54d9;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.lt-photo{position:relative;aspect-ratio:4/5;max-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#1f1c28}
+.lt-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.lt-card:hover .lt-photo img{transform:scale(1.04)}
+.lt-initials{font:600 72px/1 Rubik,sans-serif;letter-spacing:.02em;color:rgba(244,242,238,.9)}
+.lt-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:22px 24px 26px}
+.lt-name-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lt-name{margin:0 0 4px;font:600 22px/28px Rubik,sans-serif;color:#f4f2ee}
+.lt-title{display:block;font:600 12px/16px 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#80e55c}
+.lt-bio{margin:0;font-size:15px;line-height:24px;color:#aca7b8}
+.lt-in{flex:none;width:36px;height:36px;border-radius:10px;background:#231b38;color:#d4c9f4;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.lt-in:hover{background:#80e55c;color:#000}.lt-in:focus-visible{outline:2px solid #80e55c;outline-offset:2px}
+/* cards rise in one after another each time the view opens (the animation restarts when it stops being display:none) */
+.lt-card{animation:ltIn .6s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0) * 80ms + 120ms)}
+@keyframes ltIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.lt-head{animation:ltIn .6s cubic-bezier(.22,1,.36,1) backwards}
+@media (max-width:1100px){.lt-card{flex-basis:calc((100% - 24px) / 2)}}
+@media (max-width:640px){.lt{padding:64px 0 72px}.lt-head{margin-bottom:36px}.lt-head p{font-size:17px;line-height:27px}.lt-card{flex-basis:100%;min-width:0}.lt-photo{aspect-ratio:16/11}}
+@media (prefers-reduced-motion:reduce){.vt{display:none}.view.vt-enter,.lt-card,.lt-head{animation:none}.lt-card,.lt-photo img{transition:none}.lt-card:hover{transform:none}}
