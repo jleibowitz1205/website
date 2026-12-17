@@ -1,13 +1,13 @@
 /* Leadership Team (components/LeadershipTeam.vue), shown when a visitor opens "About".
  * Jared Leibowitz is real; the other four are made-up PLACEHOLDERS until the real team is ready.
- * photo: a path under /public (e.g. '/assets/team/jared-leibowitz.webp'); the card crops it to 4:5, centered.
+ * photo: a path under /public (e.g. '/assets/team/jared-leibowitz-v2.webp'); the card shows it square, centered.
  *        Leave it null and the card shows the person's initials instead.
  * linkedin: full profile URL, or null to hide the icon. */
 export const TEAM = [
   {
     name: 'Jared Leibowitz',
     title: 'Chief Executive Officer',
-    photo: '/assets/team/jared-leibowitz.webp',
+    photo: '/assets/team/jared-leibowitz-v2.webp',
     linkedin: null,
   },
   {
