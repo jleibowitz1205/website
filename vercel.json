@@ -4,6 +4,23 @@
   "installCommand": "npm install",
   "buildCommand": "npm run generate",
   "outputDirectory": ".output/public",
+  "redirects": [
+    {
+      "source": "/:post(caroffer|chatgpt|gmb-inventory|important-facebook-dealer-updates-watch-to-learn-more|our-statement-regarding-covid-19|let-isotech-take-your-website-to-the-next-level|automotive-headwinds|navigating-the-new-normal|helpful-information-for-your-business|a-message-to-our-clients-and-colleagues|elementor-1110)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:post(caroffer|chatgpt|gmb-inventory|important-facebook-dealer-updates-watch-to-learn-more|our-statement-regarding-covid-19|let-isotech-take-your-website-to-the-next-level|automotive-headwinds|navigating-the-new-normal|helpful-information-for-your-business|a-message-to-our-clients-and-colleagues|elementor-1110)/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:wp(category|author)/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
