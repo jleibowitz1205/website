@@ -84,7 +84,6 @@ function pickerKeys(e) {
   goCampaign(ci.value + d)
   nextTick(() => sectionEl.value?.querySelector('.hiw-camp[aria-checked="true"]')?.focus())
 }
-const nextCampaign = computed(() => CAMPAIGNS[(ci.value + 1) % CAMPAIGNS.length])
 
 onMounted(() => {
   reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -160,7 +159,7 @@ const ICONS = {
   <div class="hiw-actions">
     <button v-if="auto" type="button" class="btn-ghost hiw-next" data-track="how-pause" @click="pause"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause</button>
     <template v-else-if="finished">
-      <button type="button" class="btn-ghost hiw-next" :data-track="'how-campaign-next-' + nextCampaign.id" @click="goCampaign(ci + 1)">See a {{ nextCampaign.name }} campaign<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="btn-ghost hiw-next" href="#contact" data-track="how-talk-to-team" aria-haspopup="dialog" @click.prevent="emit('inquire')" style="text-decoration: none; color: #f4f2ee;">Talk to our team<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <button type="button" class="hiw-skip" data-track="how-replay" @click="start(0)">Replay {{ campaign.name }}</button>
     </template>
     <button v-else type="button" class="btn-ghost hiw-next" data-track="how-play" @click="start(step)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>{{ step === 0 ? 'Play the walkthrough' : 'Resume' }}</button>
@@ -204,11 +203,6 @@ const ICONS = {
       </ScrollArea>
     </div>
   </div>
-</div>
-
-<div class="hiw-cta">
-  <p style="margin: 0; font-size: 16px; line-height: 24px; color: #aca7b8;">Customers drift to the shop down the street. We find them in your data and give them a reason to come back.</p>
-  <a class="btn-ghost" href="#contact" @click.prevent="emit('inquire')" aria-haspopup="dialog" style="flex: none; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #6f697e; background: transparent; color: #f4f2ee; font-weight: 500; text-decoration: none;">Talk to our team</a>
 </div>
 
 </div>
