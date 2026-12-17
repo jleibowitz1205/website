@@ -21,7 +21,6 @@ const visible = computed(() => {
   return past.concat(stepMsgs.value.slice(0, shown.value))
 })
 const playing = computed(() => shown.value < stepMsgs.value.length)
-const pad = (n) => '0' + n
 
 const sectionEl = ref(null)
 const threadCmp = ref(null)
@@ -39,19 +38,16 @@ function scrollDown(smooth = true) {
 
 // Autoplay: once running, each step reveals its messages one by one (typing dots before each text bubble),
 // holds for a moment so the visitor can read, then moves to the next step on its own. It stops after step 4.
-// Picking a campaign or a step (re)starts it from there; the Pause button stops it and shows the step in full.
+// Picking a campaign (re)starts it from step 1; the Pause button stops it and shows the step in full.
 const auto = ref(false) // running through the steps on its own
 const finished = ref(false) // reached the end of step 4
-const stepMs = ref(0) // how long the current step runs, for the tab's progress bar
-const runId = ref(0) // restarts the progress bar animation
 const HOLD = 3200 // pause on a finished step before moving on
 
 function play() {
   clearTimers()
   typing.value = null
   finished.value = false
-  runId.value++
-  if (reduce || !auto.value) { shown.value = Infinity; stepMs.value = 0; scrollDown(false); return }
+  if (reduce || !auto.value) { shown.value = Infinity; scrollDown(false); return }
   shown.value = 0
   scrollDown(false)
   let t = 350
@@ -70,11 +66,9 @@ function play() {
   } else {
     timers.push(setTimeout(() => { auto.value = false; finished.value = true }, t))
   }
-  stepMs.value = t
 }
 
 function start(i) { auto.value = !reduce; step.value = i; play() }
-function goStep(i) { start((i + 4) % 4) }
 function goCampaign(i) { ci.value = (i + CAMPAIGNS.length) % CAMPAIGNS.length; start(0) }
 function pause() { auto.value = false; play() }
 function pickerKeys(e) {
@@ -125,21 +119,6 @@ const ICONS = {
     </span>
     <span class="hiw-camp-dot" aria-hidden="true"></span>
   </button>
-</div>
-
-<!-- Steps -->
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px;">
-  <div role="group" aria-label="Steps" style="flex: 1 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px 24px;">
-    <button v-for="(name, i) in STEPS" :key="name" type="button" :class="['hw-tab', i === step ? 'is-on' : (i < step ? 'is-done' : '')]" :aria-pressed="i === step ? 'true' : 'false'" :data-track="'how-step-' + (i + 1)" @click="goStep(i)" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 0 4px; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: Inter, sans-serif;">
-      <span class="hw-bar" style="display: block; height: 3px; border-radius: 9999px; background: #2b2836; overflow: hidden;"><span :key="i === step ? 'r' + runId : 'x'" :class="{ 'is-timed': i === step && auto }" :style="i === step && auto ? `animation-duration: ${stepMs}ms` : undefined" style="display: block; height: 100%; background: #80e55c;"></span></span>
-      <span style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 600 13px/20px Rubik, sans-serif;">{{ pad(i + 1) }}</span><span style="font-size: 15px; font-weight: 500; line-height: 20px;">{{ name }}</span></span>
-    </button>
-  </div>
-  <div style="display: flex; align-items: center; gap: 12px;">
-    <span aria-live="polite" style="font: 500 14px/20px Rubik, sans-serif; color: #aca7b8; font-variant-numeric: tabular-nums; min-width: 56px; text-align: right;"><span style="color: #f4f2ee;">{{ pad(step + 1) }}</span> / 04</span>
-    <button type="button" class="btn-ghost hw-nav" aria-label="Previous step" @click="goStep(step - 1)" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #57535f; background: transparent; color: #f4f2ee; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <button type="button" class="btn-neon hw-nav" aria-label="Next step" @click="goStep(step + 1)" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #80e55c; background: #80e55c; color: #000; cursor: pointer;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-  </div>
 </div>
 
 <!-- Stage: step text + phone -->
