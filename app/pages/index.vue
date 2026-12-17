@@ -30,7 +30,7 @@ useSeoMeta({
   ogType: 'website',
   ogUrl: `${SITE}/`,
   ogSiteName: 'Convergence',
-  // Link-preview image (LinkedIn, texts, Slack...): the Convergence logo on black, 1200x630 (public/og-image.png)
+  // Link-preview image (LinkedIn, texts, Slack...): the Convergence primary logo (purple mark, reversed for dark backgrounds) on black, 1200x630 (public/og-image.png)
   ogImage: `${SITE}/og-image.png`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
