@@ -272,5 +272,5 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 .cta-talk{background:var(--Citrine,#f7e74b)}.cta-talk:hover{filter:brightness(1.06)}
 .cta-call{background:#fff}.cta-call:hover{background:#f1ecfb}
 .cta-seg:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-@media (max-width:640px){.cta-pill{display:flex;flex-direction:column;width:100%;border-radius:28px}.cta-seg+.cta-seg{border-left:0;border-top:1px solid rgba(0,0,0,.18)}}
+@media (max-width:640px){.cta-pill{display:flex;width:100%}.cta-seg{flex:1 1 auto;height:44px;padding:0 min(14px,1.9vw);font-size:min(14px,3.1vw);letter-spacing:-.01em}.cta-seg:first-child{padding-left:min(20px,3.4vw)}.cta-seg:last-child{padding-right:min(20px,3.4vw)}}
 @media (prefers-reduced-motion:reduce){.cta-seg{transition:none}}
