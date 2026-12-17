@@ -2,13 +2,13 @@
  * Jared Leibowitz is real; the other four are made-up PLACEHOLDERS until the real team is ready.
  * photo: a path under /public (e.g. '/assets/team/jared-leibowitz-v3.webp'); the card shows it square, centered.
  *        Leave it null and the card shows the person's initials instead.
- * linkedin: full profile URL, or null to hide the icon. */
+ * linkedin: full profile URL. null keeps the icon but it goes nowhere (placeholder). */
 export const TEAM = [
   {
     name: 'Jared Leibowitz',
     title: 'Chief Executive Officer',
     photo: '/assets/team/jared-leibowitz-v3.webp',
-    linkedin: null,
+    linkedin: 'https://www.linkedin.com/in/jaredleibowitz',
   },
   {
     name: 'Morgan Ellis',
