@@ -253,7 +253,7 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 .lt-card:hover .lt-photo img{transform:scale(1.04)}
 .lt-initials{font:600 72px/1 Rubik,sans-serif;letter-spacing:.02em;color:rgba(244,242,238,.9)}
 .lt-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:20px 24px 22px}
-.lt-name-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lt-name-row{flex:1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .lt-name{margin:0 0 4px;font:600 22px/28px Rubik,sans-serif;color:#f4f2ee}
 .lt-title{display:block;font:600 12px/16px 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#80e55c}
 .lt-in{flex:none;width:36px;height:36px;border-radius:10px;background:#231b38;color:#d4c9f4;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}

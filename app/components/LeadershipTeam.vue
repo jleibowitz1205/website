@@ -36,6 +36,7 @@ const people = TEAM.map((p, i) => ({ ...p, initials: initials(p.name), tone: TON
 <span class="lt-title">{{ p.title }}</span>
 </div>
 <a v-if="p.linkedin" class="lt-in" :href="p.linkedin" target="_blank" rel="noopener" :aria-label="`${p.name} on LinkedIn`"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
+<a v-else class="lt-in" href="#" :aria-label="`${p.name} on LinkedIn (coming soon)`" @click.prevent><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
 </div>
 </div>
 </div>
