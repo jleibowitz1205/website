@@ -109,6 +109,8 @@ const ICONS = {
   </div>
 </div>
 
+<!-- One card: campaign picker on top, then the stage (step text + phone) -->
+<div class="hiw-card">
 <!-- Campaign picker -->
 <div role="radiogroup" aria-label="Campaign type" class="hiw-camps" @keydown="pickerKeys">
   <button v-for="(c, i) in CAMPAIGNS" :key="c.id" type="button" role="radio" :class="['hiw-camp', { 'is-on': i === ci }]" :aria-checked="i === ci ? 'true' : 'false'" :tabindex="i === ci ? 0 : -1" :data-track="'how-campaign-' + c.id" @click="goCampaign(i)">
@@ -180,6 +182,7 @@ const ICONS = {
       </ScrollArea>
     </div>
   </div>
+</div>
 </div>
 
 </div>
