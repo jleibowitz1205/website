@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Every address in app/logic/pages.js -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.convergenceauto.com/</loc></url>
-  <url><loc>https://www.convergenceauto.com/platform</loc></url>
-  <url><loc>https://www.convergenceauto.com/platform/pipelines</loc></url>
-  <url><loc>https://www.convergenceauto.com/platform/profiles</loc></url>
-  <url><loc>https://www.convergenceauto.com/platform/touchpoints</loc></url>
-  <url><loc>https://www.convergenceauto.com/platform/trafficgauge</loc></url>
-  <url><loc>https://www.convergenceauto.com/how-it-works</loc></url>
-  <url><loc>https://www.convergenceauto.com/client-portal</loc></url>
   <url><loc>https://www.convergenceauto.com/about</loc></url>
 </urlset>

@@ -104,7 +104,7 @@ const ICONS = {
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px;">
     <span style="font: 600 12px/16px 'Inter Tight', Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #80e55c;">How it works</span>
-    <h1 id="how-h" class="sec-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">You share the data. We handle the conversation.</h1>
+    <h2 id="how-h" style="margin: 0; font: 600 44px/52px Rubik, sans-serif; letter-spacing: -0.01em;">You share the data. We handle the conversation.</h2>
     <p style="margin: 0; font-size: 18px; line-height: 28px; color: #aca7b8;">Pick a campaign and follow one customer from the first text to the next conversation, months later.</p>
   </div>
 </div>
@@ -141,7 +141,7 @@ const ICONS = {
     <button v-if="auto" type="button" class="btn-ghost hiw-next" data-track="how-pause" @click="pause"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause</button>
     <button v-else-if="finished" type="button" class="btn-ghost hiw-next" data-track="how-replay" @click="start(0)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay {{ campaign.name }}</button>
     <button v-else type="button" class="btn-ghost hiw-next" data-track="how-play" @click="start(step)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>{{ step === 0 ? 'Play the walkthrough' : 'Resume' }}</button>
-    <a class="btn-citrine hiw-next" href="#contact" data-track="how-talk-to-team" aria-haspopup="dialog" @click.prevent="emit('inquire')" style="background: var(--Citrine, #f7e74b); border-color: var(--Citrine, #f7e74b); color: var(--Jet, #000); font-weight: 600; text-decoration: none;">Talk to our team<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn-citrine hiw-next" href="/#contact" data-track="how-talk-to-team" aria-haspopup="dialog" @click.prevent="emit('inquire')" style="background: var(--Citrine, #f7e74b); border-color: var(--Citrine, #f7e74b); color: var(--Jet, #000); font-weight: 600; text-decoration: none;">Talk to our team<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 
   <div class="hiw-side">

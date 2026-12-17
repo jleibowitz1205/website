@@ -46,6 +46,6 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    prerender: { routes: ['/', '/platform', '/platform/pipelines', '/platform/profiles', '/platform/touchpoints', '/platform/trafficgauge', '/how-it-works', '/client-portal', '/about'], crawlLinks: true },
+    prerender: { routes: ['/', '/about'], crawlLinks: true },
   },
 })

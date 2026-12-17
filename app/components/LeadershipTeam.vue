@@ -20,7 +20,7 @@ const people = TEAM.map((p, i) => ({ ...p, initials: initials(p.name), tone: TON
 <div class="wrap">
 <div class="lt-head">
 <span class="lt-eyebrow"><span class="lt-eyebrow-dot"></span>About Convergence</span>
-<h1 id="about-h" tabindex="-1">Leadership Team</h1>
+<h2 id="about-h" tabindex="-1">Leadership Team</h2>
 <p>The people behind every program: dealership operators, data engineers and BDC leaders who have spent their careers bringing customers back to the store.</p>
 </div>
 <div class="lt-grid">

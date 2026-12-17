@@ -1,15 +1,13 @@
 import type { RouterConfig } from '@nuxt/schema'
-import { PAGES } from '~/logic/pages.js'
 
-// Every address in logic/pages.js is one page with a view per address. Moving between them (and to a #section),
-// logic/home.js runs the transition and scrolls to the right spot itself, so the router must not scroll.
-// Anything else (the 404 page): Back/Forward restore where you were, otherwise start at the top.
-const SITE_PATHS = new Set(Object.values(PAGES).map((p) => p.path))
-const onSite = (path: string) => SITE_PATHS.has(path.replace(/\/+$/, '') || '/')
+// Home (/) and About (/about) are one page with two views. Moving between them, logic/home.js runs the
+// car-lift transition and lands on the right spot itself, so the router must not scroll. Otherwise: Back/Forward
+// restore where you were, a #section scrolls to that section, and anything else starts at the top.
+const HOME_PAGE = /^\/(about\/?)?$/
 
 export default <RouterConfig>{
   scrollBehavior(to, from, saved) {
-    if (onSite(to.path) && onSite(from.path)) return false
+    if (to.path !== from.path && HOME_PAGE.test(to.path) && HOME_PAGE.test(from.path)) return false
     if (saved) return saved
     if (to.hash) return { el: to.hash }
     return { top: 0 }

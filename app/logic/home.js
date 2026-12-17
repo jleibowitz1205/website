@@ -1,26 +1,17 @@
-/* Site logic: views (one per address), nav, scroll-spy, counters, sample report and the intro video.
+/* Homepage logic: state, scroll-spy, counters, sample report and video modal.
  * Server rendering (Nuxt): values that need the browser (screen size, the intro rotation, reduced motion)
  * wait for state.mounted, which pages/index.vue sets once the page is running in the browser. */
 import { nextTick } from 'vue'
 import { DCLogic } from './dclogic.js'
-import { PAGES, pageForPath } from './pages.js'
 
-// The site is one page with a view per address (logic/pages.js): Home (hero, numbers, contact), Platform, each
-// product, How it works, Client portal and About. Only the current view is rendered, so each address is its own page
-// for search engines. Moving between views changes the address without reloading:
-//   to or from About: a car-lift scene covers the main column (markup in pages/index.vue, CSS in site.css) while the
-//                     view swaps underneath; the lift raises the car into About and lowers it on the way back.
-//   between the others: a quick fade.
-// Each nav item -> [the view it opens (null: stay on the current one), the element it lands on].
-const NAV = {
-  home: ['home', 'top'], metrics: ['home', 'metrics'], contact: [null, 'contact'], about: ['about', 'top'],
-  platform: ['platform', 'top'], pipelines: ['pipelines', 'top'], profiles: ['profiles', 'top'], touchpoints: ['touchpoints', 'top'], trafficgauge: ['trafficgauge', 'top'],
-  how: ['how', 'top'], portal: ['portal', 'top']
-};
-// The nav item that is lit for a view and the spot it landed on
-const activeFor = (view, anchor) => view === 'home' ? (anchor === 'top' ? 'home' : anchor) : (anchor === 'contact' ? 'contact' : view);
-// The address for a view and spot
-const addr = (view, anchor) => PAGES[view].path + (anchor && anchor !== 'top' ? '#' + anchor : '');
+// The page has two views: 'home' (every section) and 'about' (the Leadership Team).
+// Moving between them plays a car-lift scene over the main column (markup in pages/index.vue, CSS in site.css):
+//   to About:  the garage fades in and the car rolls onto the lift (cover), the view swaps underneath,
+//              then the lift raises the car and the garage wall with it, revealing the Leadership Team (reveal).
+//   from About: the lift lowers the car and the wall down over the page (cover), the view swaps and jumps to
+//              the section the visitor picked, then the car drives off and the garage fades (reveal).
+// Each nav item's id -> the element it lands on.
+const ANCHOR = { home: 'top', metrics: 'metrics', platform: 'platform', pipelines: 'platform', profiles: 'platform', touchpoints: 'platform', trafficgauge: 'platform', how: 'how', portal: 'portal', contact: 'contact', about: 'about' };
 // ms per direction, matching the .vt animations in site.css: cover, pause while covered, reveal
 const VT_MS = { up: [600, 120, 880], down: [860, 120, 760] };
 
@@ -32,6 +23,8 @@ export const INTROS = [
   { src: '/assets/video/intro-lambo.mp4', poster: '/assets/intro-lambo-poster.jpg', dur: '0:14' },
   { src: '/assets/video/intro-speedometer.mp4', poster: '/assets/intro-speedometer-poster.jpg', dur: '0:15' }
 ];
+// The Leadership Team's address (with or without a trailing slash)
+export function isAboutPath(path) { return /^\/about\/?$/.test(path || ''); }
 function pickIntro() {
   // The head script in pages/index.vue already picked this visit's intro (to show its first frame on the cover)
   if (typeof window.__cvIntro === 'number') return window.__cvIntro;
@@ -50,40 +43,36 @@ export class Component extends DCLogic {
     this.spy();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
-    if ('IntersectionObserver' in window) {
+    if (this.el && 'IntersectionObserver' in window) {
       this.io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
           if (en.isIntersecting && !this.running) this.count();
           else if (!en.isIntersecting && !this.running) this.setState({ p: 0 });
         });
       }, { threshold: 0.35 });
-      if (this.el) this.io.observe(this.el);
+      this.io.observe(this.el);
     } else {
       this.count();
     }
   }
-  // ----- Views -----
+  // ----- Home <-> About views -----
   viewStart() {
+    // About has its own address (/about); every Home section lives at / (with #section).
     // (Old /#about links are sent to /about by a head script in pages/index.vue, before the app starts.)
-    // Arriving on an address with a #section: go to it (the router leaves scrolling to this page).
-    const h0 = window.location.hash.slice(1);
-    if (h0) nextTick(() => this.land(this.view(), h0, false));
     // Back / Forward move between the views too.
     this.onPop = () => {
-      // Back/Forward during the car lift: finish it first, then catch up with the address
-      if (this.vt) { this.popPending = true; return; }
-      const want = pageForPath(window.location.pathname), h = window.location.hash.slice(1) || 'top';
-      if (want !== this.view()) this.switchView(want, h, { push: false, label: PAGES[want].label });
-      else { this.setState({ active: activeFor(want, h) }); this.land(want, h, true); }
+      const h = window.location.hash.slice(1);
+      const want = isAboutPath(window.location.pathname) ? 'about' : 'home';
+      if (want !== this.view()) this.switchView(want, want === 'about' ? 'top' : (h || 'top'), { push: false, label: want === 'about' ? 'Leadership Team' : null });
     };
     window.addEventListener('popstate', this.onPop);
   }
-  // Changes the address bar. pages/index.vue sets this.router (Nuxt's router) so new addresses count as
+  // Changes the address bar. pages/index.vue sets this.router (Nuxt's router) so route changes count as
   // page views in analytics; plain history calls are the fallback.
   url(to, replace) {
     try {
       if (this.router) {
-        // force: every address is this same page to the router, which would otherwise skip the change as a duplicate
+        // force: / and /about are the same page to the router, which would otherwise skip the change as a duplicate
         const [path, hash] = to.split('#');
         this.router[replace ? 'replace' : 'push']({ path, hash: hash ? '#' + hash : '', force: true });
         return;
@@ -92,42 +81,34 @@ export class Component extends DCLogic {
     } catch (e) {}
   }
   view() { return (this.state && this.state.view) || 'home'; }
-  // Scrolls to a spot on the current view ('top' = the top of the page)
-  land(view, anchor, smooth) {
-    const el = anchor && anchor !== 'top' ? document.getElementById(anchor) : null;
-    let top = 0;
-    if (el) top = el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
-    window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'instant' });
-  }
-  // Every nav link: same view -> smooth scroll to the spot; other view -> switch views (new address).
+  // Every nav link: same view -> the browser's own smooth scroll to the section; other view -> the curtain transition.
   navTo(id, e, after) {
-    // let Cmd/Ctrl/Shift/middle clicks open the link the browser's way (new tab or window)
-    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
-    if (e) e.preventDefault();
-    if (this.vt) return; // one transition at a time
-    const nav = NAV[id] || NAV.home, want = nav[0] || this.view(), anchor = nav[1];
-    this.pick(id);
-    if (want === this.view()) {
-      this.url(addr(want, anchor), true);
-      this.land(want, anchor, true);
+    const want = id === 'about' ? 'about' : 'home';
+    if (want === this.view() && !this.vt) {
+      this.pick(id);
+      if (want === 'about') { if (e) e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       if (after) after();
       return;
     }
-    this.switchView(want, anchor, { push: true, label: PAGES[want].label, after });
+    if (e) e.preventDefault();
+    if (this.vt) return; // one transition at a time
+    this.pick(id);
+    const names = { about: 'Leadership Team', home: 'Home', metrics: 'By the numbers', platform: 'Platform', pipelines: 'Platform', profiles: 'Platform', touchpoints: 'Platform', trafficgauge: 'Platform', how: 'How it works', portal: 'Client portal', contact: 'Contact' };
+    this.switchView(want, ANCHOR[id] || 'top', { push: true, label: names[id], after });
   }
   switchView(view, anchor, opts) {
-    const o = opts || {}, from = this.view();
-    if (o.push) this.url(addr(view, anchor));
+    const o = opts || {};
+    if (o.push) this.url(view === 'about' ? '/about' : (anchor === 'top' ? '/' : '/#' + anchor));
     const land = () => {
-      this.land(view, anchor, false);
+      const el = document.getElementById(anchor);
+      let top = 0;
+      if (el && anchor !== 'top') top = el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
       if (view === 'about') { const h = document.getElementById('about-h'); if (h) h.focus({ preventScroll: true }); }
-      this.spy(); // the new view's sections
     };
-    const active = activeFor(view, anchor);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || (view !== 'about' && from !== 'about')) {
-      // a quick fade (none for reduced motion) between pages other than About
-      this.setState({ view, active, fade: reduce ? null : view });
+    if (reduce) {
+      this.setState({ view, active: view === 'about' ? 'about' : (this.state.active === 'about' ? 'home' : this.state.active) });
       nextTick(() => { land(); if (o.after) o.after(); });
       return;
     }
@@ -139,7 +120,7 @@ export class Component extends DCLogic {
     this.setState({ vt: 'in', vtDir: dir, vtLeft: left, vtLabel: o.label || '' });
     clearTimeout(this.vtT);
     this.vtT = setTimeout(() => {
-      this.setState({ view, active, vtEnter: view, fade: null });
+      this.setState({ view, vtEnter: view });
       nextTick(() => {
         land();
         this.vtT = setTimeout(() => {
@@ -148,7 +129,6 @@ export class Component extends DCLogic {
             this.vt = false;
             this.setState({ vt: null, vtEnter: null });
             if (o.after) o.after();
-            if (this.popPending) { this.popPending = false; this.onPop(); }
           }, ms[2]);
         }, ms[1]);
       });
@@ -158,8 +138,7 @@ export class Component extends DCLogic {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.onIntroKey = (e) => { if (e.key === 'Escape') this.introFly(); };
     this.onIntroResize = () => this.setState({ vw: window.innerWidth });
-    // The intro plays only when a visit starts on Home (it lands in the hero's phone)
-    if (reduce || this.view() !== 'home') { this.setState({ intro: 'done', go: true, landed: true }); return; }
+    if (reduce) { this.setState({ intro: 'done', go: true, landed: true }); return; }
     if (window.innerHeight < 2400) document.documentElement.style.overflow = 'hidden';
     document.addEventListener('keydown', this.onIntroKey);
     window.addEventListener('resize', this.onIntroResize);
@@ -219,10 +198,9 @@ export class Component extends DCLogic {
   }
   spy() {
     if (!('IntersectionObserver' in window) || !document.querySelectorAll) return;
-    if (this.spyIo) this.spyIo.disconnect();
     const els = document.querySelectorAll('[data-spy]');
     this.spyIo = new IntersectionObserver((entries) => {
-      if (this.lock) return;
+      if (this.lock || this.view() === 'about') return; // home sections are hidden while About is open
       entries.forEach((en) => { if (en.isIntersecting) this.setState({ active: en.target.getAttribute('data-spy') }); });
     }, { rootMargin: '-30% 0px -65% 0px' });
     els.forEach((el) => this.spyIo.observe(el));
@@ -231,6 +209,12 @@ export class Component extends DCLogic {
     this.lock = true; clearTimeout(this.lockT);
     this.lockT = setTimeout(() => { this.lock = false; }, 900);
     this.setState({ active: id, nav: false });
+  }
+  openVideo(k, e) {
+    // from the About view, go back to the Platform section first, then play the video
+    if (this.view() === 'about' || this.vt) { this.navTo(k, e, () => this.setState({ modal: k })); return; }
+    this.pick(k);
+    this.setState({ modal: k });
   }
   report() {
     const st = this.state || {};
@@ -331,8 +315,7 @@ export class Component extends DCLogic {
     this.raf = requestAnimationFrame(step);
   }
   renderVals() {
-    // The numbers section comes and goes with the Home view, so the count-up watches whichever one is on the page
-    if (!this.setEl) this.setEl = (el) => { if (el === this.el) return; if (this.el && this.io) this.io.unobserve(this.el); this.el = el; if (el && this.io) this.io.observe(el); };
+    if (!this.setEl) this.setEl = (el) => { this.el = el; };
     const p = (this.state && typeof this.state.p === 'number') ? this.state.p : 1;
     // Rounded down so the "+" stays true; the count-up runs to the rounded figure.
     const floorTo = (n, step) => Math.floor(n / step) * step;
@@ -347,6 +330,36 @@ export class Component extends DCLogic {
       go[id] = (e) => this.navTo(id, e);
     });
     if (kids.indexOf(active) > -1) act.platform = 'is-parent';
+    const VIDS = [
+      { k: 'pipelines', t: 'Pipelines', src: '/assets/video/pipelines.mp4', d: 'Connects to your DMS and ingests your customer, vehicle, sales and service data.' },
+      { k: 'profiles', t: 'Profiles', src: '/assets/video/profiles.mp4', d: 'Refines the data Pipelines ingests into audience segments built around your goals.' },
+      { k: 'touchpoints', t: 'TouchPoints', src: '/assets/video/touchpoints.mp4', d: 'Reaches customers by text first, and email too, with AI and human agents handling every reply.' },
+      { k: 'trafficgauge', t: 'TrafficGauge', src: '/assets/video/trafficgauge.mp4', d: 'The reporting stack that gauges how every executed campaign performed.' }
+    ];
+    const mk = this.state && this.state.modal;
+    const vi = VIDS.findIndex((v) => v.k === mk);
+    const cur = VIDS[vi] || VIDS[0];
+    const pv = VIDS[(vi + 3) % 4], nx = VIDS[(vi + 1) % 4];
+    // Vue calls this ref before the dialog is attached to the page, so focus it on the next tick (else the browser ignores it).
+    if (!this.focusVm) this.focusVm = (el) => { if (el && el !== this.vmEl) { this.vmEl = el; setTimeout(() => { if (el.isConnected && !el.contains(document.activeElement)) el.focus(); }, 0); } if (!el) this.vmEl = null; };
+    const vm = {
+      show: vi > -1, yes: true, focus: this.focusVm,
+      title: cur.t, desc: cur.d, src: cur.src, step: 'Step ' + (vi + 1) + ' of 4 · 30-second overview',
+      prevName: pv.t, nextName: nx.t,
+      prev: () => this.openVideo(pv.k), next: () => this.openVideo(nx.k),
+      close: () => this.setState({ modal: null }),
+      // The product videos are narrated. Opening one is a click, so browsers allow playing with sound;
+      // if a browser still refuses, play muted (the controls' speaker button turns the narration on).
+      start: (e) => {
+        const el = e && e.target; if (!el) return;
+        el.muted = false;
+        const p = el.play();
+        if (p && p.catch) p.catch(() => { el.muted = true; const q = el.play(); if (q && q.catch) q.catch(() => {}); });
+      },
+      keys: (e) => { if (e.key === 'Escape') this.setState({ modal: null }); },
+      open: {}
+    };
+    VIDS.forEach((v) => { vm.open[v.k] = (e) => this.openVideo(v.k, e); });
     const navOpen = !!(this.state && this.state.nav);
     if (!this.navRefs) {
       this.navRefs = true;
@@ -414,20 +427,19 @@ export class Component extends DCLogic {
       skip: () => this.introFly(),
       replay: () => this.introReplay()
     };
-    // ----- Views and the car-lift curtain (About) -----
+    // ----- Home / About views and the curtain between them -----
     const curView = st.view || 'home';
-    const view = { cls: {} };
-    Object.keys(PAGES).forEach((k) => {
-      view[k] = curView === k;
-      view.cls[k] = st.vtEnter === k ? 'vt-enter' : (st.fade === k ? 'view-fade' : '');
-    });
-    view.product = ['pipelines', 'profiles', 'touchpoints', 'trafficgauge'].indexOf(curView) > -1 ? curView : null;
+    const view = {
+      home: curView === 'home', about: curView === 'about',
+      homeCls: st.vtEnter === 'home' ? 'vt-enter' : '', aboutCls: st.vtEnter === 'about' ? 'vt-enter' : ''
+    };
     const vt = { on: !!st.vt, cls: 'vt--' + (st.vtDir || 'up') + ' ' + (st.vt === 'out' ? 'is-out' : 'is-in'), style: 'left: ' + (st.vtLeft || 0) + 'px;', label: st.vtLabel || '' };
     return {
       view: view, vt: vt,
       intro: intro,
       nav: nav,
       rep: this.report(),
+      vm: vm,
       act: act, go: go, crumb: names[active] || 'Home',
       setEl: this.setEl,
       texts: f(this.props.texts ?? 9508095, 100000),
