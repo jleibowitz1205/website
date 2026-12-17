@@ -16,7 +16,7 @@ const ANCHOR = { home: 'top', metrics: 'metrics', platform: 'platform', pipeline
 const VT_MS = { up: [600, 120, 880], down: [860, 120, 760] };
 
 // Intro videos, rotated one per visit (each with its opening frame as the thumbnail)
-const INTROS = [
+export const INTROS = [
   { src: '/assets/video/intro.mp4', poster: '/assets/intro-poster.jpg', dur: '0:11' },
   { src: '/assets/video/intro-car.mp4', poster: '/assets/intro-car-poster.jpg', dur: '0:10' },
   { src: '/assets/video/intro-ferrari.mp4', poster: '/assets/intro-ferrari-poster.jpg', dur: '0:17' },
@@ -24,6 +24,8 @@ const INTROS = [
   { src: '/assets/video/intro-speedometer.mp4', poster: '/assets/intro-speedometer-poster.jpg', dur: '0:15' }
 ];
 function pickIntro() {
+  // The head script in pages/index.vue already picked this visit's intro (to show its first frame on the cover)
+  if (typeof window.__cvIntro === 'number') return window.__cvIntro;
   try {
     const last = parseInt(window.localStorage.getItem('cv-intro'), 10);
     const next = isNaN(last) ? Math.floor(Math.random() * INTROS.length) : (last + 1) % INTROS.length;

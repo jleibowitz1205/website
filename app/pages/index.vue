@@ -2,7 +2,7 @@
 // Homepage. The markup below was converted from the original page template; the logic lives in ~/logic/home.js.
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { ScrollArea } from '@jleibowitz1205/ui-components'
-import { Component } from '~/logic/home.js'
+import { Component, INTROS } from '~/logic/home.js'
 
 const comp = new Component()
 const v = computed(() => comp.renderVals())
@@ -69,6 +69,17 @@ useHead({
       '@context': 'https://schema.org',
       '@graph': [ORG, { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Convergence', publisher: { '@id': `${SITE}/#organization` } }],
     }),
+  }],
+})
+
+// Loading cover: before the page's scripts run, this tiny head script picks the visit's intro video (same rotation
+// as pickIntro in logic/home.js) and shows that video's first frame on the cover instead of plain black. Visitors see
+// the same thing, but the browser paints a real image right away, so the page counts as loaded sooner (Core Web Vitals).
+const POSTERS = JSON.stringify(INTROS.map((c) => c.poster))
+useHead({
+  script: [{
+    key: 'intro-cover',
+    innerHTML: `(function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var P=${POSTERS},n=P.length,l=parseInt(localStorage.getItem('cv-intro'),10),i=isNaN(l)?Math.floor(Math.random()*n):(l+1)%n;localStorage.setItem('cv-intro',String(i));window.__cvIntro=i;document.documentElement.style.setProperty('--intro-poster','url('+P[i]+')')}catch(e){}})()`,
   }],
 })
 

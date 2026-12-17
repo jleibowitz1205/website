@@ -148,9 +148,11 @@ main section[id]:not(#contact):not(#top){padding-top:64px!important;padding-bott
 @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.phone .m,.phone .chip,.dot{animation:none!important;max-height:none!important;opacity:1!important}.tdots{display:none}}
 
-/* Server-rendered page: a black cover stands in for the intro video until the page is running in the browser.
+/* Server-rendered page: a cover stands in for the intro video until the page is running in the browser.
+   It shows the first frame of this visit's intro (--intro-poster, set by the head script in pages/index.vue),
+   sized like the video (fit inside the window), on black. Plain black if that script couldn't run.
    Hidden for visitors who prefer reduced motion (they skip the intro) and when JavaScript is off (see nuxt.config). */
-.intro-cover{position:fixed;inset:0;z-index:200;background:#000}
+.intro-cover{position:fixed;inset:0;z-index:200;background:#000 var(--intro-poster,none) center/contain no-repeat}
 @media (prefers-reduced-motion:reduce){.intro-cover{display:none}}
 
 /* Desktop sidebar fits the window height with no scrollbar.
