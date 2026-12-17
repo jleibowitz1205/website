@@ -30,7 +30,13 @@ useSeoMeta({
   ogType: 'website',
   ogUrl: `${SITE}/`,
   ogSiteName: 'Convergence',
-  twitterCard: 'summary',
+  // Link-preview image (LinkedIn, texts, Slack...): the Convergence logo on black, 1200x630 (public/og-image.png)
+  ogImage: `${SITE}/og-image.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Convergence',
+  twitterCard: 'summary_large_image',
+  twitterImage: `${SITE}/og-image.png`,
 })
 // Structured data: tells Google who the company is (name, logo, address, phone, social profiles),
 // which feeds the brand knowledge panel and rich results.

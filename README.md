@@ -11,7 +11,7 @@ The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt
 | `app/components/InquiryModal.vue` | "Talk to our team" inquiry form (modal), opened from the re-engagement section and the sidebar's Company list |
 | `app/logic/dclogic.js` | Small base class that makes the page logic's `setState()` reactive |
 | `app/assets/css/site.css` | Homepage styles |
-| `public/` | Files served as-is: logo, intro and product videos, the journey Lottie, favicons, `robots.txt`, `sitemap.xml` |
+| `public/` | Files served as-is: logo, link-preview image (`og-image.png`), intro and product videos, the journey Lottie, favicons, `robots.txt`, `sitemap.xml` |
 | `nuxt.config.ts` | Site-wide head (fonts, favicons, dark theme), Convergence UI tokens, pre-rendering |
 | `vercel.json` | Build settings and the no-index rule for the temporary domains |
 
