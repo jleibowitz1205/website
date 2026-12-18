@@ -12,8 +12,8 @@ const props = defineProps({ modelValue: { type: Boolean, default: false } })
 const emit = defineEmits(['update:modelValue'])
 
 const ENDPOINT = useRuntimeConfig().public.inquiryEndpoint
-const PRIVACY_URL = 'https://www.convergenceauto.com/privacy-policy/'
-const SMS_URL = 'https://www.convergenceauto.com/sms-policy/'
+const PRIVACY_URL = '/privacy-policy'
+const SMS_URL = '/sms-policy'
 
 const blank = () => ({
   first_name: '', last_name: '', position: '', email: '', phone_number: '',
