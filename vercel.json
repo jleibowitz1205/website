@@ -19,6 +19,21 @@
       "source": "/:wp(category|author)/:path*",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/:wp(category|author)/:path*/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

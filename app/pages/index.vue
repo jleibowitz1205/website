@@ -28,18 +28,19 @@ function openInquiry() {
   inquiry.value = true
 }
 
-// Search and social tags. SITE is the address Google should treat as the real one once the domain moves
-// (www, matching what Google already has indexed for the current convergenceauto.com).
+// Search and social tags. SITE is the address Google should treat as the real one (www, matching what Google has indexed).
 const SITE = 'https://www.convergenceauto.com'
+// The home page title and description are carried over word for word from the old WordPress site.
+const HOME_DESCRIPTION = 'Convergence is an industry-leading platform, specializing in text messaging and personalized communication for automotive dealerships.'
 useSeoMeta({
-  title: () => isAbout.value ? 'Leadership Team | Convergence' : 'Convergence | Automotive direct messaging for dealerships',
+  title: () => isAbout.value ? 'Leadership Team | Convergence' : 'Automotive Text Messaging | Convergence',
   description: () => isAbout.value
     ? 'Meet the Convergence leadership team: dealership operators, data engineers and BDC leaders who bring sales and service customers back to the store.'
-    : 'Convergence turns dealership DMS and CRM data into personal texts that bring sales and service customers back, answered by our BDC and booked into your CRM.',
-  ogTitle: () => isAbout.value ? 'Leadership Team | Convergence' : 'Convergence | Automotive direct messaging',
+    : HOME_DESCRIPTION,
+  ogTitle: () => isAbout.value ? 'Leadership Team | Convergence' : 'Automotive Text Messaging | Convergence',
   ogDescription: () => isAbout.value
     ? 'The people behind every Convergence program.'
-    : "Your data is the fuel. We're the engine. Pipelines, Profiles, TouchPoints and TrafficGauge: one customer journey.",
+    : HOME_DESCRIPTION,
   ogType: 'website',
   ogUrl: () => `${SITE}${isAbout.value ? '/about' : '/'}`,
   ogSiteName: 'Convergence',
