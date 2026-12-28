@@ -1,5 +1,9 @@
 // Convergence website (Nuxt). Every page is pre-rendered to plain HTML at build time (`npm run generate`),
 // so Google reads the full content and Vercel serves static files.
+
+// Google Tag Manager container. Its tags are managed at tagmanager.google.com, not here. Skipped in local dev.
+const GTM_ID = 'GTM-PFW96SDQ'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   ssr: true,
@@ -29,8 +33,20 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Rubik:wght@500;600;700&display=swap' },
       ],
-      // Without JavaScript the intro never plays, so don't cover the page.
-      noscript: [{ innerHTML: '<style>.intro-cover{display:none}</style>' }],
+      script: [{
+        key: 'gtm',
+        tagPriority: 'high',
+        innerHTML: `if(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,
+      }],
+      noscript: [
+        // Without JavaScript the intro never plays, so don't cover the page.
+        { innerHTML: '<style>.intro-cover{display:none}</style>' },
+        {
+          key: 'gtm-noscript',
+          tagPosition: 'bodyOpen',
+          innerHTML: `<iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
+        },
+      ],
     },
   },
 
