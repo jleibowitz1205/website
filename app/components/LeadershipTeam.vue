@@ -4,7 +4,7 @@
 import { TEAM } from '~/logic/team.js'
 
 const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
-// Brand gradients for the initials placeholder, so the five cards don't all look the same
+// Brand gradients for the initials placeholder, so cards without a photo don't all look the same
 const TONES = [
   'linear-gradient(150deg, #5e10bc 0%, #231b38 100%)',
   'linear-gradient(150deg, #2b2836 0%, #5e10bc 100%)',
