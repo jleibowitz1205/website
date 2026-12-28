@@ -44,6 +44,7 @@ Every event carries the visitor id (first-party, in `localStorage`, no cookies),
 
 - **Custom events**: `useNuxtApp().$track('event_name', { detail: 'value' })`, `window.cvTrack(...)`, or `window.dataLayer.push({ event: 'event_name', ... })`. Names are snake_case. Add `data-track="label"` to an element to name its clicks.
 - **Leave yourself out**: open the site once with `?cv_optout=1` (per browser; `?cv_optout=0` undoes it). Worth doing on the team's own browsers.
+- **Google Tag Manager**: container `GTM-PFW96SDQ` loads on every page (`GTM_ID` in `nuxt.config.ts`), except in local dev. Its tags are managed at tagmanager.google.com. It shares `window.dataLayer` with this tracker, so `inquiry_submitted` can be used as a GTM trigger.
 - **Local dev** only logs events to the console. Set `analyticsInDev: true` in `nuxt.config.ts` to send them (localhost is an allowed origin).
 
 ## Convergence UI
