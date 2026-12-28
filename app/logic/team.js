@@ -18,7 +18,7 @@ export const TEAM = [
   {
     name: 'Melissa Brink',
     title: 'Director of Operations',
-    photo: '/assets/team/melissa-brink.webp',
+    photo: '/assets/team/melissa-brink-v2.webp',
     linkedin: 'https://www.linkedin.com/in/melissa-brink-7b4308390/',
   },
 ]
