@@ -1,12 +1,12 @@
 /* Leadership Team (components/LeadershipTeam.vue), shown when a visitor opens "About".
- * photo: a path under /public (e.g. '/assets/team/jared-leibowitz-v4.webp'); the card shows it square, centered.
+ * photo: a path under /public (e.g. '/assets/team/jared-leibowitz-v5.webp'); the card shows it square, centered.
  *        Leave it null and the card shows the person's initials instead.
  * linkedin: full profile URL. null keeps the icon but it goes nowhere (placeholder). */
 export const TEAM = [
   {
     name: 'Jared Leibowitz',
     title: 'Chief Executive Officer',
-    photo: '/assets/team/jared-leibowitz-v4.webp',
+    photo: '/assets/team/jared-leibowitz-v5.webp',
     linkedin: 'https://www.linkedin.com/in/jaredleibowitz',
   },
   {
