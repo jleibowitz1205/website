@@ -79,8 +79,8 @@ Hosted on Vercel (team: Convergence, project: `website`), deployed straight from
 
 | Branch | Where it shows up | Who can see it |
 | --- | --- | --- |
-| `main` | https://website.convergenceauto.ai (live site) | Everyone |
-| `staging` | https://website-git-staging-convergence10.vercel.app | Convergence Vercel team members only |
+| `main` | https://www.convergenceauto.com (live site; the bare convergenceauto.com redirects to it) | Everyone |
+| `staging` | https://website.convergenceauto.ai | Anyone with the link, but hidden from search engines |
 | any other branch | its own `website-git-<branch>-convergence10.vercel.app` preview | Convergence Vercel team members only |
 
 1. Push edits to `staging` (or a feature branch). Vercel builds a preview link in about a minute.
@@ -89,8 +89,6 @@ Hosted on Vercel (team: Convergence, project: `website`), deployed straight from
 
 To undo a bad release, use **Instant Rollback** on the deployment in the Vercel dashboard.
 
-convergenceauto.com will move to this project later; until then the live site is website.convergenceauto.ai.
-
 ## Search engines
 
-`vercel.json` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai and every `*.vercel.app` address, so nothing is indexed before the move. The rule matches by host name, so once convergenceauto.com is added to the project it is indexable with no further change. The page's canonical tag, structured data (Organization JSON-LD in `app/pages/index.vue`), `robots.txt` and `sitemap.xml` already point at https://www.convergenceauto.com, the address Google has indexed today; when the domain moves, make www the primary domain in Vercel and redirect the bare convergenceauto.com to it. `vercel.json` also 301-redirects the old WordPress post, category and author URLs to the homepage so their links aren't lost. Don't make `robots.txt` block crawling: Google has to be able to fetch a page to see its noindex header.
+`vercel.json` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai (staging) and every `*.vercel.app` address, so only the live site is indexed. The canonical tag, structured data (Organization JSON-LD in `app/pages/index.vue`), `robots.txt` and `sitemap.xml` all point at https://www.convergenceauto.com. `vercel.json` also 301-redirects the old WordPress post, category, author and feed URLs to the homepage so their links aren't lost. Don't make `robots.txt` block crawling: Google has to be able to fetch a page to see its noindex header.
