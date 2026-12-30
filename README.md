@@ -14,7 +14,8 @@ The Convergence homepage (redesign, Direction A), built with [Nuxt](https://nuxt
 | `app/assets/css/site.css` | Homepage styles |
 | `public/` | Files served as-is: logo, link-preview image (`og-image.png`), intro and product videos, the journey Lottie, favicons, `robots.txt`, `sitemap.xml` |
 | `nuxt.config.ts` | Site-wide head (fonts, favicons, dark theme), Convergence UI tokens, pre-rendering |
-| `vercel.json` | Build settings and the no-index rule for the temporary domains |
+| `vercel.ts` | Build settings, redirects, the no-index rule for the staging and preview domains, and turning on `proxy.ts` for every build except production |
+| `proxy.ts` | Company sign-in for the staging site (see "Staging sign-in"). Checks: `npm test` |
 
 All report figures in the Client portal section are sample data.
 
@@ -80,7 +81,7 @@ Hosted on Vercel (team: Convergence, project: `website`), deployed straight from
 | Branch | Where it shows up | Who can see it |
 | --- | --- | --- |
 | `main` | https://www.convergenceauto.com (live site; the bare convergenceauto.com redirects to it) | Everyone |
-| `staging` | https://website.convergenceauto.ai | Anyone with the link, but hidden from search engines |
+| `staging` | https://website.convergenceauto.ai | Anyone who signs in with an @convergenceauto.com Google account (no Vercel account needed) |
 | any other branch | its own `website-git-<branch>-convergence10.vercel.app` preview | Convergence Vercel team members only |
 
 1. Push edits to `staging` (or a feature branch). Vercel builds a preview link in about a minute.
@@ -89,6 +90,16 @@ Hosted on Vercel (team: Convergence, project: `website`), deployed straight from
 
 To undo a bad release, use **Instant Rollback** on the deployment in the Vercel dashboard.
 
+## Staging sign-in
+
+website.convergenceauto.ai asks for a Google sign-in and lets in only verified @convergenceauto.com accounts, for 12 hours at a time. `proxy.ts` does this before any file is served; `vercel.ts` leaves it out of production builds, so the live site never runs it. If its settings are missing, staging stays closed. It needs three things outside this repo:
+
+1. **Google Cloud Console**: the company OAuth client (the one Convergence Base uses) lists `https://website.convergenceauto.ai/api/auth/callback` as an authorized redirect URI.
+2. **Vercel environment variables**: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, available to this project's Preview builds.
+3. **Vercel > website > Deployment Protection > Exceptions**: website.convergenceauto.ai, so Vercel's own login doesn't show first. Only add it while `proxy.ts` is live on `staging`; without the sign-in, the exception makes staging public.
+
+Other branch previews (`*.vercel.app`) keep Vercel's login and skip this one.
+
 ## Search engines
 
-`vercel.json` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai (staging) and every `*.vercel.app` address, so only the live site is indexed. The canonical tag, structured data (Organization JSON-LD in `app/pages/index.vue`), `robots.txt` and `sitemap.xml` all point at https://www.convergenceauto.com. `vercel.json` also 301-redirects the old WordPress post, category, author and feed URLs to the homepage so their links aren't lost. Don't make `robots.txt` block crawling: Google has to be able to fetch a page to see its noindex header.
+`vercel.ts` sends `X-Robots-Tag: noindex, nofollow` on website.convergenceauto.ai (staging) and every `*.vercel.app` address, so only the live site is indexed. The canonical tag, structured data (Organization JSON-LD in `app/pages/index.vue`), `robots.txt` and `sitemap.xml` all point at https://www.convergenceauto.com. `vercel.ts` also 301-redirects the old WordPress post, category, author and feed URLs to the homepage so their links aren't lost. Don't make `robots.txt` block crawling: Google has to be able to fetch a page to see its noindex header.
