@@ -8,7 +8,9 @@
 //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 // Redirect address registered on that Google OAuth client:
 //   https://website.convergenceauto.ai/api/auth/callback
-import { SignJWT, createRemoteJWKSet, jwtVerify } from 'jose'
+import { SignJWT, base64url, createRemoteJWKSet, jwtVerify } from 'jose'
+
+declare const process: { env: Record<string, string | undefined> }
 
 const ALLOWED_DOMAIN = 'convergenceauto.com'
 const START_PATH = '/api/auth/google'
@@ -64,7 +66,7 @@ async function startSignIn(next: string, callback: string, keys: Keys, chooseAcc
   const state = randomString()
   const nonce = randomString()
   const verifier = randomString()
-  const challenge = base64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)))
+  const challenge = base64url.encode(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))))
 
   const google = new URL('https://accounts.google.com/o/oauth2/v2/auth')
   google.search = new URLSearchParams({
@@ -159,12 +161,8 @@ function setCookie(name: string, value: string, maxAge: number): string {
 
 // ---------- small helpers ----------
 
-function base64url(bytes: ArrayBuffer | Uint8Array): string {
-  return Buffer.from(bytes as Uint8Array).toString('base64url')
-}
-
 function randomString(): string {
-  return base64url(crypto.getRandomValues(new Uint8Array(32)))
+  return base64url.encode(crypto.getRandomValues(new Uint8Array(32)))
 }
 
 function baseHeaders(): Headers {
